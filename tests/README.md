@@ -37,4 +37,4 @@ Usam um servidor simulado em `127.0.0.1` para testar o transporte dos exemplos a
 
 Para validar as respostas de uma implementação real, execute testes de integração em homologação com os dados e as credenciais desse ambiente.
 
-Os testes da implementação da PSP ficam em [`api/tests/`](../api/README.md#testar-a-implementação).
+Os testes da implementação da PSP ficam no repositório [pix-psp](https://github.com/LuisMatheus/pix-psp/tree/main/tests).

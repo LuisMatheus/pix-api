@@ -16,15 +16,9 @@ O branch `master` da API pode ser visualizado __[aqui](https://luismatheus.githu
 
 * A release atual da API Pix pode ser encontrada neste __[link](https://github.com/bacen/pix-api/releases/tag/2.11.0-rc1)__.
 
-## Executar uma PSP de referência
+## PSP de referência
 
-O laboratório em `api/` é um projeto independente. Para executar com o contrato da raiz, passe o caminho do arquivo ao Docker Compose.
-
-```bash
-PIX_OPENAPI="$PWD/openapi.yaml" docker compose -f api/compose.yaml up -d --build --wait
-```
-
-Consulte a saúde em `http://localhost:8787/saude`. Os comandos do laboratório, incluindo os testes em `api/tests/`, estão no [guia da PSP de referência](api/README.md).
+O laboratório e seus testes estão no repositório [pix-psp](https://github.com/LuisMatheus/pix-psp). Para usá-lo com o contrato deste projeto, informe o caminho do `openapi.yaml` em `PIX_OPENAPI` ao iniciar o Docker Compose no `pix-psp`.
 
 ## Desenvolvimento do contrato
 
