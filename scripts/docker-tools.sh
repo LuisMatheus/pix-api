@@ -10,7 +10,7 @@ Executa ferramentas do contrato em um container Docker temporário.
 Comandos:
   bundle        Gera o openapi.yaml da raiz a partir dos arquivos em spec/.
   check:bundle  Confere se o openapi.yaml corresponde às fontes em spec/.
-  preview:docs  Serve o openapi.yaml da raiz com Redoc em http://localhost:8000.
+  preview:docs  Serve o Redoc em http://localhost:8000 e atualiza ao editar spec/.
   lint          Valida as regras ativas e gera um relatório JSON no container.
   lint:full     Exibe no terminal os resultados das regras ativas.
   test          Executa os testes unitários e de requisição.
@@ -46,11 +46,10 @@ esac
 
 project_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 command=$1
-contract_mount="type=bind,source=$project_dir/openapi.yaml,target=/output/openapi.yaml"
-set --
 if [ "$command" = preview:docs ]; then
-    contract_mount="$contract_mount,readonly"
     set -- --init --publish 127.0.0.1:8000:8000 --env PIX_DOCS_HOST=0.0.0.0
+else
+    set -- --mount "type=bind,source=$project_dir/openapi.yaml,target=/output/openapi.yaml"
 fi
 
 exec docker run --rm "$@" \
@@ -58,7 +57,6 @@ exec docker run --rm "$@" \
     --env npm_config_cache=/tmp/npm-cache \
     --env PIX_EXEMPLOS_ESTRITOS \
     --mount "type=bind,source=$project_dir,target=/input,readonly" \
-    --mount "$contract_mount" \
     --workdir /tmp \
     node:22.22.2-bookworm-slim \
     sh -eu -c '
@@ -67,11 +65,10 @@ exec docker run --rm "$@" \
         cp /input/package.json /input/package-lock.json /input/redocly.yaml .
         cp -R /input/scripts /input/tests .
         ln -s /input/spec spec
-        ln -s /output/openapi.yaml openapi.yaml
         npm ci --ignore-scripts --no-audit --no-fund
         if [ "$1" = preview:docs ]; then
-            npm run build:docs
             exec node scripts/preview-docs.mjs
         fi
+        ln -s /output/openapi.yaml openapi.yaml
         exec npm run "$@"
     ' sh "$command"

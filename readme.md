@@ -84,9 +84,9 @@ Para visualizar a documentação local, execute:
 npm run preview:docs
 ```
 
-Abra [http://localhost:8000](http://localhost:8000) e mantenha o servidor em execução enquanto usa a documentação. Para encerrá-lo, pressione `Ctrl+C` no terminal.
+Abra [http://localhost:8000](http://localhost:8000). A prévia gera a documentação diretamente de `spec/` e recarrega a página quando você salva uma alteração. Se a compilação falhar, o erro aparece no terminal e o navegador continua exibindo a última versão válida. Para encerrar, pressione `Ctrl+C`.
 
-O Redoc é gerado em `site/` usando `redocly build-docs`. Para reduzir o HTML, os scripts do Redoc são carregados pela CDN da Redocly. É necessário acesso à CDN para visualizar a documentação.
+O Redoc usa o mesmo gerador da publicação. Os scripts do Redoc são carregados pela CDN da Redocly. Para atualizar o `openapi.yaml` versionado, execute `npm run bundle`.
 
 `check:bundle` confere se o arquivo da raiz corresponde aos módulos atuais em `spec/`.
 
@@ -98,7 +98,7 @@ Para visualizar pelo Docker, execute na raiz:
 ./scripts/docker-tools.sh preview:docs
 ```
 
-Abra [http://localhost:8000](http://localhost:8000). O comando usa o `openapi.yaml` da raiz e gera o Redoc dentro do container com o mesmo script do GitHub Pages. Encerre com `Ctrl+C`. Para visualizar alterações feitas em `spec/`, gere o contrato antes de iniciar a prévia.
+Abra [http://localhost:8000](http://localhost:8000). O container acompanha as alterações da pasta `spec/` do repositório e monta a prévia com a mesma atualização automática. O contrato em uso pela prévia fica disponível em [http://localhost:8000/openapi.yaml](http://localhost:8000/openapi.yaml).
 
 ### Editar os exemplos de `GET /pix` no VS Code
 
