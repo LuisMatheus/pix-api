@@ -92,6 +92,14 @@ O Redoc é gerado em `site/` usando `redocly build-docs`. Para reduzir o HTML, o
 
 Se preferir gerar o contrato pelo Docker, execute `./scripts/docker-tools.sh bundle`. O script usa as dependências de `package-lock.json` em um container temporário e grava o `openapi.yaml` no computador.
 
+Para visualizar pelo Docker, execute na raiz:
+
+```bash
+./scripts/docker-tools.sh preview:docs
+```
+
+Abra [http://localhost:8000](http://localhost:8000). O comando usa o `openapi.yaml` da raiz e gera o Redoc dentro do container com o mesmo script do GitHub Pages. Encerre com `Ctrl+C`. Para visualizar alterações feitas em `spec/`, gere o contrato antes de iniciar a prévia.
+
 ### Editar os exemplos de `GET /pix` no VS Code
 
 Na pasta de exemplos de Pix recebidos, edite `getPix1.yaml` para alterar o exemplo de consulta. Os objetos em `value.pix` são os dados exibidos na resposta. Ao adicionar ou remover itens, ajuste a paginação do exemplo. Abra a prévia da 42Crunch para `spec/openapi.yaml` durante a edição e rode `npm run bundle` antes de abrir o PR.

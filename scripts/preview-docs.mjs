@@ -19,4 +19,6 @@ createServer(async (request, response) => {
   } catch (error) {
     response.writeHead(error.code === 'ENOENT' ? 404 : 500).end('Não foi possível carregar a documentação. Execute npm run build:docs.');
   }
-}).listen(8000, '127.0.0.1', () => console.log('Redoc disponível em http://localhost:8000. Encerre com Ctrl+C.'));
+}).listen(8000, process.env.PIX_DOCS_HOST || '127.0.0.1', () => {
+  console.log('Redoc disponível em http://localhost:8000. Encerre com Ctrl+C.');
+});
