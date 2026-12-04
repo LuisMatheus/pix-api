@@ -56,7 +56,7 @@ Os nomes das pastas seguem os títulos do menu do Redoc. Os prefixos numéricos 
 
 As pastas de operações reúnem `paths/`, `schemas/`, `requestBodies/` e `examples/` conforme necessário. Por exemplo, `spec/09 - Gerenciamento de cobranças para pagamento imediato/paths/cob-txid.yaml` reúne as operações de `/cob/{txid}`. Os callbacks ficam junto da operação que cadastra a URL de notificação. Componentes como paginação, tributos e OAuth2 ficam em `compartilhado/`.
 
-Use `$ref` para reutilizar componentes entre seções. O Redocly preserva como dados os `$ref` dentro de `value` e `example`. Use dados literais nesses campos e referências a exemplos completos nas entradas de `examples`.
+Use `$ref` para reutilizar componentes entre seções ou apontar para um exemplo inteiro em `examples`. Para inserir o conteúdo de um exemplo em outro, escreva `x-pix-exemplo: nomeDoExemplo` como a única chave do objeto a substituir. Durante o bundle, o Redocly substitui esse objeto pelo `value` do exemplo registrado em `spec/openapi.yaml`. Por exemplo, `- x-pix-exemplo: pixResponse1` insere um Pix em uma lista sem duplicar seus dados nas fontes.
 
 ### Execução local (padrão)
 
@@ -102,7 +102,7 @@ Abra [http://localhost:8000](http://localhost:8000). O container acompanha as al
 
 ### Editar os exemplos de `GET /pix` no VS Code
 
-Na pasta de exemplos de Pix recebidos, edite `getPix1.yaml` para alterar o exemplo de consulta. Os objetos em `value.pix` são os dados exibidos na resposta. Ao adicionar ou remover itens, ajuste a paginação do exemplo. Abra a prévia da 42Crunch para `spec/openapi.yaml` durante a edição e rode `npm run bundle` antes de abrir o PR.
+Na pasta de exemplos de Pix recebidos, edite `pixResponse1.yaml`, `pixResponse2.yaml` ou `pixResponse3.yaml` para alterar os dados de um Pix. Em `getPix1.yaml`, `value.pix` define quais exemplos aparecem na lista. Ao adicionar ou remover itens, ajuste a paginação. Use `npm run preview:docs` para conferir os exemplos já expandidos e rode `npm run bundle` antes de abrir o PR.
 
 ### Validação do contrato e pendências existentes
 

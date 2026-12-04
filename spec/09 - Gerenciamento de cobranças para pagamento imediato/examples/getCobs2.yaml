@@ -9,5 +9,4 @@
             quantidadeDePaginas: 1
             quantidadeTotalDeItens: 1
         cobs:
-          - allOf:
-              - $ref: "#/components/examples/cobResponse1/value"
+          - x-pix-exemplo: cobResponse1

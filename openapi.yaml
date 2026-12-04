@@ -4686,18 +4686,147 @@ components:
             paginaAtual: 0
             itensPorPagina: 100
             quantidadeDePaginas: 1
-            quantidadeTotalDeItens: 2
+            quantidadeTotalDeItens: 5
         cobs:
-          - allOf:
-              - $ref: '#/components/examples/cobResponse1/value'
-          - allOf:
-              - $ref: '#/components/examples/cobResponse2/value'
-          - allOf:
-              - $ref: '#/components/examples/cobResponse5/value'
-          - allOf:
-              - $ref: '#/components/examples/cobResponse6/value'
-          - allOf:
-              - $ref: '#/components/examples/cobResponse7/value'
+          - calendario:
+              criacao: '2020-09-09T20:15:00.358Z'
+              expiracao: 3600
+            txid: 7978c0c97ea847e78e8849634473c1f1
+            revisao: 0
+            loc:
+              id: 789
+              location: pix.example.com/qr/9d36b84fc70b478fb95c12729b90ca25
+              tipoCob: cob
+            location: pix.example.com/qr/9d36b84fc70b478fb95c12729b90ca25
+            status: ATIVA
+            devedor:
+              cnpj: '12345678000195'
+              nome: Empresa de Serviços SA
+            valor:
+              original: '37.00'
+              modalidadeAlteracao: 1
+            tributo:
+              documentoFiscal:
+                chaveDeAcesso: mxncvbagudt38bw33b4ssdd
+              cbs:
+                informado:
+                  valor: '1.20'
+                  data: '2020-09-09T20:15:00.358Z'
+              ibs:
+                informado:
+                  valor: '2.80'
+                  data: '2020-09-09T20:15:00.358Z'
+            valorLiquidoEstimado: '33.00'
+            chave: 7d9f0335-8dcc-4054-9bf9-0dbd61d36906
+            solicitacaoPagador: Serviço realizado.
+            infoAdicionais:
+              - nome: Campo 1
+                valor: Informação Adicional1 do PSP-Recebedor
+              - nome: Campo 2
+                valor: Informação Adicional2 do PSP-Recebedor
+          - calendario:
+              criacao: '2020-09-09T20:15:00.358Z'
+              expiracao: 3600
+            txid: 655dfdb1a4514b8fbb58254b958913fb
+            revisao: 1
+            loc:
+              id: 567
+              location: pix.example.com/qr/1dd7f893a58e417287028dc33e21a403
+            location: pix.example.com/qr/1dd7f893a58e417287028dc33e21a403
+            status: CONCLUIDA
+            devedor:
+              cnpj: '12345678000195'
+              nome: Empresa de Serviços SA
+            valor:
+              original: '100.00'
+              modalidadeAlteracao: 0
+            chave: 40a0932d-1918-4eee-845d-35a2da1690dc
+            solicitacaoPagador: Informar cartão fidelidade
+            pix:
+              - endToEndId: E1234567820200909122120200808008
+                txid: 655dfdb1a4514b8fbb58254b958913fb
+                valor: '110.00'
+                horario: '2020-09-09T20:15:00.358Z'
+                infoPagador: '0123456789'
+                devolucoes:
+                  - id: 123ABC
+                    rtrId: D1234567820200909122120200808006
+                    valor: '10.00'
+                    horario:
+                      solicitacao: '2020-09-09T20:15:00.358Z'
+                    status: EM_PROCESSAMENTO
+          - calendario:
+              criacao: '2020-09-09T20:15:00.358Z'
+              expiracao: 3600
+            txid: 33beb661beda44a8928fef47dbeb2dc5
+            revisao: 0
+            loc:
+              id: 1004
+              location: pix.example.com/qr/7faa6893c4e64893a503baf0d40af213
+              tipoCob: cob
+            location: pix.example.com/qr/7faa6893c4e64893a503baf0d40af213
+            status: ATIVA
+            devedor:
+              cnpj: '12345678000195'
+              nome: Empresa de Serviços SA
+            valor:
+              original: '0.00'
+              modalidadeAlteracao: 0
+              retirada:
+                saque:
+                  valor: '5.00'
+                  modalidadeAlteracao: 0
+                  modalidadeAgente: AGFSS
+                  prestadorDoServicoDeSaque: '12345678'
+            chave: 7d9f0335-8dcc-4054-9bf9-0dbd61d36906
+          - calendario:
+              criacao: '2020-09-09T20:15:00.358Z'
+              expiracao: 3600
+            txid: 33beb661beda44a8928fef47dbeb2dc5
+            revisao: 0
+            loc:
+              id: 1004
+              location: pix.example.com/qr/7faa6893c4e64893a503baf0d40af213
+              tipoCob: cob
+            location: pix.example.com/qr/7faa6893c4e64893a503baf0d40af213
+            status: ATIVA
+            devedor:
+              cnpj: '12345678000195'
+              nome: Empresa de Serviços SA
+            valor:
+              original: '0.00'
+              modalidadeAlteracao: 0
+              retirada:
+                saque:
+                  valor: '20.00'
+                  modalidadeAlteracao: 1
+                  modalidadeAgente: AGFSS
+                  prestadorDoServicoDeSaque: '12345678'
+            chave: 7d9f0335-8dcc-4054-9bf9-0dbd61d36906
+          - calendario:
+              criacao: '2020-09-09T20:15:00.358Z'
+              expiracao: 3600
+            txid: 33beb661beda44a8928fef47dbeb2dc5
+            revisao: 0
+            loc:
+              id: 1004
+              location: pix.example.com/qr/7faa6893c4e64893a503baf0d40af213
+              tipoCob: cob
+            location: pix.example.com/qr/7faa6893c4e64893a503baf0d40af213
+            status: ATIVA
+            devedor:
+              cnpj: '12345678000195'
+              nome: Empresa de Serviços SA
+            valor:
+              original: '10.00'
+              modalidadeAlteracao: 0
+              retirada:
+                troco:
+                  valor: '0.00'
+                  modalidadeAlteracao: 1
+                  modalidadeAgente: AGTEC
+                  prestadorDoServicoDeSaque: '12345678'
+            chave: 7d9f0335-8dcc-4054-9bf9-0dbd61d36906
     getCobs2:
       summary: Exemplo de retorno da consulta de cobranças 2
       value:
@@ -4710,22 +4839,95 @@ components:
             quantidadeDePaginas: 1
             quantidadeTotalDeItens: 1
         cobs:
-          - allOf:
-              - $ref: '#/components/examples/cobResponse1/value'
+          - calendario:
+              criacao: '2020-09-09T20:15:00.358Z'
+              expiracao: 3600
+            txid: 7978c0c97ea847e78e8849634473c1f1
+            revisao: 0
+            loc:
+              id: 789
+              location: pix.example.com/qr/9d36b84fc70b478fb95c12729b90ca25
+              tipoCob: cob
+            location: pix.example.com/qr/9d36b84fc70b478fb95c12729b90ca25
+            status: ATIVA
+            devedor:
+              cnpj: '12345678000195'
+              nome: Empresa de Serviços SA
+            valor:
+              original: '37.00'
+              modalidadeAlteracao: 1
+            tributo:
+              documentoFiscal:
+                chaveDeAcesso: mxncvbagudt38bw33b4ssdd
+              cbs:
+                informado:
+                  valor: '1.20'
+                  data: '2020-09-09T20:15:00.358Z'
+              ibs:
+                informado:
+                  valor: '2.80'
+                  data: '2020-09-09T20:15:00.358Z'
+            valorLiquidoEstimado: '33.00'
+            chave: 7d9f0335-8dcc-4054-9bf9-0dbd61d36906
+            solicitacaoPagador: Serviço realizado.
+            infoAdicionais:
+              - nome: Campo 1
+                valor: Informação Adicional1 do PSP-Recebedor
+              - nome: Campo 2
+                valor: Informação Adicional2 do PSP-Recebedor
     getCobsV1:
       summary: Exemplo de retorno da consulta de cobranças com vencimento 1
       value:
         parametros:
-          inicio: '2020-04-01T00:00:00Z'
-          fim: '2020-04-01T23:59:59Z'
+          inicio: '2020-09-09T00:00:00Z'
+          fim: '2020-09-09T23:59:59Z'
           paginacao:
             paginaAtual: 0
             itensPorPagina: 100
             quantidadeDePaginas: 1
             quantidadeTotalDeItens: 1
         cobs:
-          - allOf:
-              - $ref: '#/components/examples/cobResponse4/value'
+          - calendario:
+              criacao: '2020-09-09T20:15:00.358Z'
+              dataDeVencimento: '2020-12-31'
+              validadeAposVencimento: 30
+            txid: 7978c0c97ea847e78e8849634473c1f1
+            revisao: 0
+            loc:
+              id: 789
+              location: pix.example.com/qr/c2/cobv/9d36b84fc70b478fb95c12729b90ca25
+              tipoCob: cobv
+            status: ATIVA
+            devedor:
+              logradouro: Alameda Souza, Numero 80, Bairro Braz
+              cidade: Recife
+              uf: PE
+              cep: '70011750'
+              cpf: '12345678909'
+              nome: Francisco da Silva
+            recebedor:
+              logradouro: Rua 15 Numero 1200, Bairro São Luiz
+              cidade: São Paulo
+              uf: SP
+              cep: '70800100'
+              cnpj: '56989000019533'
+              nome: Empresa de Logística SA
+            valor:
+              original: '123.45'
+            tributo:
+              documentoFiscal:
+                chaveDeAcesso: kkjkasjfkafjkjjjuuuuyyyyee345fsfg
+              cbs:
+                informado:
+                  valor: '4.32'
+                  data: '2020-12-31T09:15:00.000Z'
+              ibs:
+                informado:
+                  valor: '8.13'
+                  data: '2020-12-31T09:15:00.000Z'
+            valorLiquidoEstimado: '111.00'
+            chave: 5f84a4c5-c5cb-4599-9f13-7eb4d419dacc
+            solicitacaoPagador: Cobrança dos serviços prestados.
     getPix1:
       summary: Exemplo de retorno da consulta de Pix 1
       value:
@@ -4797,10 +4999,31 @@ components:
             quantidadeDePaginas: 1
             quantidadeTotalDeItens: 2
         lotes:
-          - allOf:
-              - $ref: '#/components/examples/loteCobVResponse1/value'
-          - allOf:
-              - $ref: '#/components/examples/loteCobVResponse2/value'
+          - descricao: Cobranças dos alunos do turno vespertino
+            criacao: '2020-11-01T20:15:00.358Z'
+            cobsv:
+              - criacao: '2020-11-01T20:15:00.358Z'
+                txid: fb2761260e554ad593c7226beb5cb650
+                status: CRIADA
+              - txid: 7978c0c97ea847e78e8849634473c1f1
+                status: NEGADA
+                problema:
+                  type: https://pix.bcb.gov.br/api/v2/error/CobVOperacaoInvalida
+                  title: Cobrança inválida.
+                  status: 400
+                  detail: A requisição que busca alterar ou criar uma cobrança com vencimento não respeita o _schema_ ou está semanticamente errada.
+                  violacoes:
+                    - razao: O objeto cobv.devedor não respeita o _schema_.
+                      propriedade: cobv.devedor
+          - descricao: Cobranças dos assinantes anuais
+            criacao: '2020-11-17T20:00:00.358Z'
+            cobsv:
+              - criacao: '2020-11-17T20:00:00.358Z'
+                txid: 06601eaa3822423fbe897f613b983e01
+                status: CRIADA
+              - criacao: '2020-11-17T20:00:00.358Z'
+                txid: 4e07059760d54cf493de6e7f1fbfad9a
+                status: CRIADA
     getPayloadLocation1:
       summary: Exemplo de retorno da consulta de locations 1
       value:
@@ -4813,12 +5036,21 @@ components:
             quantidadeDePaginas: 1
             quantidadeTotalDeItens: 3
         loc:
-          - allOf:
-              - $ref: '#/components/examples/payloadLocationResponse1/value'
-          - allOf:
-              - $ref: '#/components/examples/payloadLocationResponse2/value'
-          - allOf:
-              - $ref: '#/components/examples/payloadLocationResponse3/value'
+          - id: 7716
+            txid: fda9460fe04e4f129b72863ae57ee22f
+            location: pix.example.com/qr/v2/cobv/2353c790eefb11eaadc10242ac120002
+            tipoCob: cobv
+            criacao: '2020-03-11T21:19:51.013Z'
+          - id: 856
+            txid: 31e08604f9ce459bb59672332af8d672
+            location: pix.example.com/qr/v2/cobv/39c9f435c6324867aa1dec1260e1127c
+            tipoCob: cobv
+            criacao: '2020-02-10T19:22:52.013Z'
+          - id: 2316
+            txid: eb9d87f36fca4c92b7d5ec48e2ee3853
+            location: pix.example.com/qr/v2/a8534e273ecb47d3ac30613104544466
+            tipoCob: cob
+            criacao: '2020-05-31T19:39:54.013Z'
     getPayloadLocationRec1:
       summary: Exemplo de retorno da consulta de locations de recorrência 1
       value:
@@ -4839,16 +5071,17 @@ components:
       summary: Exemplo de retorno da consulta de Webhooks 1
       value:
         parametros:
-          inicio: '2020-04-01T00:00:00Z'
-          fim: '2020-04-01T23:59:59Z'
+          inicio: '2020-11-11T00:00:00Z'
+          fim: '2020-11-11T23:59:59Z'
           paginacao:
             paginaAtual: 0
             itensPorPagina: 100
             quantidadeDePaginas: 1
             quantidadeTotalDeItens: 1
         webhooks:
-          - allOf:
-              - $ref: '#/components/examples/recWebhookResponse1'
+          - webhookUrl: https://pix.example.com/api/webhook/
+            chave: 40a0932d-1918-4eee-845d-35a2da1690dc
+            criacao: '2020-11-11T10:15:00.358Z'
     getWebhookRec1:
       summary: Exemplo de retorno da consulta de Webhooks 1
       value:
@@ -5351,10 +5584,23 @@ components:
                   allOf:
                     - $ref: '#/components/schemas/PixConsultado'
                 example:
-                  - allOf:
-                      - $ref: '#/components/examples/pixWebhook1/value'
-                  - allOf:
-                      - $ref: '#/components/examples/pixWebhook2/value'
+                  - endToEndId: E12345678202009091221kkkkkkkkkkk
+                    txid: c3e0e7a4e7f1469a9f782d3d4999343c
+                    valor: '110.00'
+                    horario: '2020-09-09T20:15:00.358Z'
+                    infoPagador: '0123456789'
+                    devolucoes:
+                      id: 123ABC
+                      rtrId: D12345678202009091221abcdf098765
+                      valor: '10.00'
+                      horario:
+                        solicitacao: '2020-09-09T20:15:00.358Z'
+                      status: EM_PROCESSAMENTO
+                  - endToEndId: E87654321202009091221dfghi123456
+                    txid: 971122d8f37211eaadc10242ac120002
+                    valor: '110.00'
+                    horario: '2020-09-09T20:15:00.358Z'
+                    infoPagador: '0123456789'
     WebhookRecBody:
       description: Dados para notificação.
       required: true

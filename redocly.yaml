@@ -15,11 +15,13 @@ rules:
 
 plugins:
   - ./scripts/descricao-redoc.mjs
+  - ./scripts/compor-exemplos.mjs
 
 apis:
   pix:
     root: ./spec/openapi.yaml
     decorators:
+      exemplos-pix/materializar: on
       descricao-redoc/compor-secoes:
         arquivos:
           - spec/01 - API Pix/descricao.md

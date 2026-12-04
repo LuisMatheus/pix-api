@@ -22,6 +22,27 @@ const { schemas, examples } = contract.components;
 const pixSchema = schemas.Pix;
 const idSchema = resolveComponent(contract, pixSchema.properties.endToEndId);
 
+test('exemplos compostos no bundle contêm os dados das suas fontes individuais', () => {
+  const listas = [
+    ['getCobs1', 'cobs', ['cobResponse1', 'cobResponse2', 'cobResponse5', 'cobResponse6', 'cobResponse7']],
+    ['getCobs2', 'cobs', ['cobResponse1']],
+    ['getCobsV1', 'cobs', ['cobResponse4']],
+    ['getPix1', 'pix', ['pixResponse1', 'pixResponse2', 'pixResponse3']],
+    ['getLotesCobsV', 'lotes', ['loteCobVResponse1', 'loteCobVResponse2']],
+    ['getPayloadLocation1', 'loc', ['payloadLocationResponse1', 'payloadLocationResponse2', 'payloadLocationResponse3']],
+    ['getWebhook1', 'webhooks', ['webhookResponse1']],
+  ];
+  const valores = nomes => nomes.map(nome => examples[nome].value);
+  for (const [nome, campo, fontes] of listas) {
+    const value = examples[nome].value;
+    assert.deepEqual(value[campo], valores(fontes), nome);
+    assert.equal(value.parametros.paginacao.quantidadeTotalDeItens, value[campo].length, nome);
+  }
+
+  const schema = contract.components.requestBodies.WebhookPixBody.content['application/json'].schema;
+  assert.deepEqual(schema.properties.pix.example, valores(['pixWebhook1', 'pixWebhook2']));
+});
+
 function checkPix(value) {
   for (const field of pixSchema.required) {
     assert.ok(Object.hasOwn(value, field), `O exemplo Pix precisa de ${field}`);

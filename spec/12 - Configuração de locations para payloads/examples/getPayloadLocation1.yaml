@@ -9,9 +9,6 @@
             quantidadeDePaginas: 1
             quantidadeTotalDeItens: 3
         loc:
-          - allOf:
-              - $ref: "#/components/examples/payloadLocationResponse1/value"
-          - allOf:
-              - $ref: "#/components/examples/payloadLocationResponse2/value"
-          - allOf:
-              - $ref: "#/components/examples/payloadLocationResponse3/value"
+          - x-pix-exemplo: payloadLocationResponse1
+          - x-pix-exemplo: payloadLocationResponse2
+          - x-pix-exemplo: payloadLocationResponse3
