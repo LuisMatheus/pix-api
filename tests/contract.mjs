@@ -2,30 +2,22 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { closeSync, mkdirSync, mkdtempSync, openSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { parse } from 'yaml';
+import { bundle } from '../scripts/bundle.mjs';
 
 const cli = 'node_modules/@redocly/cli/bin/cli.js';
 
-function withBundle(read) {
-  mkdirSync('reports', { recursive: true });
-  const directory = mkdtempSync(join('reports', 'test-exemplos-'));
-  const output = join(directory, 'openapi.json');
-  try {
-    execFileSync(process.execPath, [
-      cli,
-      'bundle', 'spec/openapi.yaml', '--output', output,
-    ], { stdio: ['ignore', 'ignore', 'inherit'] });
-    return read(JSON.parse(readFileSync(output, 'utf8')), output, directory);
-  } finally {
-    rmSync(directory, { recursive: true, force: true });
-  }
-}
-
 export function loadContract() {
-  return withBundle(contract => contract);
+  return parse(bundle());
 }
 
 export function auditExamples() {
-  return withBundle((contract, output, directory) => {
+  const yaml = bundle();
+  mkdirSync('reports', { recursive: true });
+  const directory = mkdtempSync(join('reports', 'test-exemplos-'));
+  try {
+    const output = join(directory, 'openapi.yaml');
+    writeFileSync(output, yaml);
     const config = join(directory, 'redocly.yaml');
     writeFileSync(config, [
       'rules:',
@@ -48,8 +40,10 @@ export function auditExamples() {
     }
     const { problems } = JSON.parse(readFileSync(report, 'utf8'));
     assert.ok(Array.isArray(problems), 'O Redocly precisa retornar o relatório de exemplos.');
-    return { contract, problems };
-  });
+    return { contract: parse(yaml), problems };
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
 }
 
 export function resolveComponent(contract, entry) {

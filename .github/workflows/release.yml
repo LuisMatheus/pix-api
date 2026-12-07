@@ -34,6 +34,8 @@ jobs:
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Conferir contrato da tag
         run: npm run check:bundle
+      - name: Validar estrutura e referências
+        run: npm run lint:structure
       - name: Gerar documentação Redoc
         run: npm run build:docs
       - name: Gerar changelog do contrato em português
@@ -54,7 +56,11 @@ jobs:
         run: |
           mkdir -p reports/release
           cp openapi.yaml reports/release/spec.yaml
-          npm exec -- redocly bundle pix --output reports/release/spec.json
+          node --input-type=module <<'JS' > reports/release/spec.json
+          import { readFileSync } from 'node:fs';
+          import { parse } from 'yaml';
+          console.log(JSON.stringify(parse(readFileSync('openapi.yaml', 'utf8')), null, 2));
+          JS
           cp site/index.html reports/release/spec.html
           cd reports/release
           sha256sum spec.yaml spec.json spec.html changelog.md > SHA256SUMS

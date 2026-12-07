@@ -33,6 +33,8 @@ jobs:
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Gerar openapi.yaml
         run: npm run bundle
+      - name: Validar estrutura e referências
+        run: npm run lint:structure
       - name: Validar regras ativas do contrato
         if: ${{ inputs.run_lint }}
         run: npm run lint

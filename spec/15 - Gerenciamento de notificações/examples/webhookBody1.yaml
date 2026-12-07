@@ -1,3 +1,0 @@
-      summary: "Exemplo de configuração de Webhook 1"
-      value:
-        webhookUrl: "https://pix.example.com/api/webhook/"

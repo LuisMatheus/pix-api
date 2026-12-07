@@ -1,6 +1,6 @@
 # Testes do contrato OpenAPI
 
-As suítes leem os exemplos de `spec/` por meio de um bundle JSON temporário gerado pelo Redocly. Execute os comandos na raiz do projeto depois de instalar as dependências com `npm ci --ignore-scripts`.
+As suítes leem os exemplos de `spec/` por meio do mesmo montador usado em `npm run bundle`. Execute os comandos na raiz do projeto depois de instalar as dependências com `npm ci --ignore-scripts`.
 
 ```bash
 npm test
@@ -20,7 +20,7 @@ Para rodar as mesmas suítes pelo Docker, execute os comandos abaixo na raiz. O 
 
 ## Testes unitários
 
-O Redocly valida cada exemplo associado a um schema. A saída informa o caminho do exemplo e marca como `TODO` os que divergem do schema. Exemplos nomeados sem uma associação a schema são conferidos como dados do contrato. A suíte também mantém as verificações de CPF, identificador Pix, valor e paginação.
+O Redocly valida cada exemplo associado a um schema. A saída informa o caminho do exemplo e marca como `TODO` os que divergem do schema. Exemplos nomeados sem uma associação a schema são conferidos como dados do contrato. A suíte também verifica CPF, identificador Pix, valor e paginação. Os casos conhecidos do original com CPF delimitado por barras, identificadores de 34 caracteres e total incorreto na lista Pix aparecem como `TODO`.
 
 Para reprovar a execução quando um exemplo divergir do schema, ative o modo estrito.
 

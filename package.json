@@ -7,17 +7,19 @@
     "npm": ">=10"
   },
   "scripts": {
-    "bundle": "redocly bundle spec/openapi.yaml --output openapi.yaml",
+    "bundle": "node scripts/bundle.mjs",
     "check:bundle": "node scripts/check-bundle.mjs",
     "test": "node --test tests/*.test.mjs",
-    "test:unit": "node --test tests/unit.test.mjs",
+    "test:unit": "node --test tests/bundle.test.mjs tests/unit.test.mjs",
     "test:request": "node --test tests/request.test.mjs",
     "lint": "mkdir -p reports && redocly lint openapi.yaml --format json --max-problems 10000 > reports/lint.json",
     "lint:full": "redocly lint openapi.yaml --max-problems 10000",
+    "lint:structure": "redocly lint openapi.yaml --config redocly-estrutura.yaml",
     "build:docs": "node scripts/build-docs.mjs",
     "preview:docs": "node scripts/preview-docs.mjs"
   },
   "devDependencies": {
-    "@redocly/cli": "2.82.0"
+    "@redocly/cli": "2.82.0",
+    "yaml": "2.9.1"
   }
 }

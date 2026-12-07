@@ -13,6 +13,7 @@ Comandos:
   preview:docs  Serve o Redoc em http://localhost:8000 e atualiza ao editar spec/.
   lint          Valida as regras ativas e gera um relatório JSON no container.
   lint:full     Exibe no terminal os resultados das regras ativas.
+  lint:structure  Confere a estrutura e as referências do contrato.
   test          Executa os testes unitários e de requisição.
   test:unit     Valida os exemplos do contrato e testa regras de CPF e Pix.
   test:request  Testa o transporte HTTP dos exemplos de operações e callbacks.
@@ -35,12 +36,12 @@ EOF
 fi
 
 if [ "$#" -ne 1 ]; then
-    echo "Uso: $0 {bundle|check:bundle|preview:docs|lint|lint:full|test|test:unit|test:request}" >&2
+    echo "Uso: $0 {bundle|check:bundle|preview:docs|lint|lint:full|lint:structure|test|test:unit|test:request}" >&2
     exit 2
 fi
 
 case "$1" in
-    bundle|check:bundle|preview:docs|lint|lint:full|test|test:unit|test:request) ;;
+    bundle|check:bundle|preview:docs|lint|lint:full|lint:structure|test|test:unit|test:request) ;;
     *) echo "Comando de contrato desconhecido: $1" >&2; exit 2 ;;
 esac
 
@@ -48,11 +49,16 @@ project_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 command=$1
 if [ "$command" = preview:docs ]; then
     set -- --init --publish 127.0.0.1:8000:8000 --env PIX_DOCS_HOST=0.0.0.0
+elif [ "$command" = bundle ]; then
+    mkdir -p "$project_dir/reports"
+    output_dir=$(mktemp -d "$project_dir/reports/bundle-docker.XXXXXX")
+    trap 'rm -rf -- "$output_dir"' EXIT
+    set -- --mount "type=bind,source=$output_dir,target=/output"
 else
-    set -- --mount "type=bind,source=$project_dir/openapi.yaml,target=/output/openapi.yaml"
+    set --
 fi
 
-exec docker run --rm "$@" \
+docker run --rm "$@" \
     --user "$(id -u):$(id -g)" \
     --env npm_config_cache=/tmp/npm-cache \
     --env PIX_EXEMPLOS_ESTRITOS \
@@ -62,13 +68,20 @@ exec docker run --rm "$@" \
     sh -eu -c '
         tools_dir=$(mktemp -d /tmp/pix-api-tools.XXXXXX)
         cd "$tools_dir"
-        cp /input/package.json /input/package-lock.json /input/redocly.yaml .
+        cp /input/package.json /input/package-lock.json /input/redocly*.yaml .
         cp -R /input/scripts /input/tests .
         ln -s /input/spec spec
         npm ci --ignore-scripts --no-audit --no-fund
         if [ "$1" = preview:docs ]; then
             exec node scripts/preview-docs.mjs
         fi
-        ln -s /output/openapi.yaml openapi.yaml
+        if [ "$1" = bundle ]; then
+            exec npm run bundle -- /output/openapi.yaml
+        fi
+        ln -s /input/openapi.yaml openapi.yaml
         exec npm run "$@"
     ' sh "$command"
+
+if [ "$command" = bundle ]; then
+    mv -- "$output_dir/openapi.yaml" "$project_dir/openapi.yaml"
+fi

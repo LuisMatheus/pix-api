@@ -9,6 +9,10 @@ info:
     name: Suporte PIX BCB
     email: suporte.pix@bcb.gov.br
     url: https://www.bcb.gov.br/estabilidadefinanceira/pix
+  x-pix-descricao:
+    - documentacao/api-pix.md
+    - documentacao/evolucao.md
+    - documentacao/tratamento-de-erros.md
 
 servers:
   - url: https://pix.example.com/api/
@@ -93,649 +97,649 @@ tags:
       Reúne endpoints para gerenciamento de notificações de cobranças com vencimento por parte do PSP recebedor ao usuário recebedor.
 paths:
   /cob/{txid}:
-    $ref: "09 - Gerenciamento de cobranças para pagamento imediato/paths/cob-txid.yaml"
+    $ref: "cobrancas/imediata/paths/cob-txid.yaml"
   "/cob":
-    $ref: "09 - Gerenciamento de cobranças para pagamento imediato/paths/cob.yaml"
+    $ref: "cobrancas/imediata/paths/cob.yaml"
   "/cobv/{txid}":
-    $ref: "10 - Gerenciamento de cobranças com vencimento/paths/cobv-txid.yaml"
+    $ref: "cobrancas/vencimento/paths/cobv-txid.yaml"
   "/cobv":
-    $ref: "10 - Gerenciamento de cobranças com vencimento/paths/cobv.yaml"
+    $ref: "cobrancas/vencimento/paths/cobv.yaml"
   "/lotecobv/{id}":
-    $ref: "11 - Gerenciamento de cobranças com vencimento em lote/paths/lotecobv-id.yaml"
+    $ref: "cobrancas/lote/paths/lotecobv-id.yaml"
   "/lotecobv":
-    $ref: "11 - Gerenciamento de cobranças com vencimento em lote/paths/lotecobv.yaml"
+    $ref: "cobrancas/lote/paths/lotecobv.yaml"
   "/locrec":
-    $ref: "13 - Configuração de locations para payloads de recorrências/paths/locrec.yaml"
+    $ref: "locations/recorrencia/paths/locrec.yaml"
   "/locrec/{id}":
-    $ref: "13 - Configuração de locations para payloads de recorrências/paths/locrec-id.yaml"
+    $ref: "locations/recorrencia/paths/locrec-id.yaml"
   "/locrec/{id}/idRec":
-    $ref: "13 - Configuração de locations para payloads de recorrências/paths/locrec-id-idRec.yaml"
+    $ref: "locations/recorrencia/paths/locrec-id-idRec.yaml"
   "/loc":
-    $ref: "12 - Configuração de locations para payloads/paths/loc.yaml"
+    $ref: "locations/cobranca/paths/loc.yaml"
   "/loc/{id}":
-    $ref: "12 - Configuração de locations para payloads/paths/loc-id.yaml"
+    $ref: "locations/cobranca/paths/loc-id.yaml"
   "/loc/{id}/txid":
-    $ref: "12 - Configuração de locations para payloads/paths/loc-id-txid.yaml"
+    $ref: "locations/cobranca/paths/loc-id-txid.yaml"
   "/pix/{e2eid}":
-    $ref: "14 - Gerenciamento de Pix recebidos/paths/pix-e2eid.yaml"
+    $ref: "pix-recebidos/paths/pix-e2eid.yaml"
   "/pix":
-    $ref: "14 - Gerenciamento de Pix recebidos/paths/pix.yaml"
+    $ref: "pix-recebidos/paths/pix.yaml"
   "/pix/{e2eid}/devolucao/{id}":
-    $ref: "14 - Gerenciamento de Pix recebidos/paths/pix-e2eid-devolucao-id.yaml"
+    $ref: "pix-recebidos/devolucoes/paths/pix-e2eid-devolucao-id.yaml"
   "/{pixUrlAccessToken}":
-    $ref: "04 - Reúne endpoints (locations) que retornam o Payload JSON que representa uma Cobrança/paths/pixUrlAccessToken.yaml"
+    $ref: "cobrancas/imediata/payload/paths/pixUrlAccessToken.yaml"
   "/cobv/{pixUrlAccessToken}":
-    $ref: "04 - Reúne endpoints (locations) que retornam o Payload JSON que representa uma Cobrança/paths/cobv-pixUrlAccessToken.yaml"
+    $ref: "cobrancas/vencimento/payload/paths/cobv-pixUrlAccessToken.yaml"
   "/rec/{recUrlAccessToken}":
-    $ref: "05 - Reúne endpoints (locations) que retornam o Payload JSON que representa uma Recorrência/paths/rec-recUrlAccessToken.yaml"
+    $ref: "recorrencias/payload/paths/rec-recUrlAccessToken.yaml"
   "/webhook/{chave}":
-    $ref: "15 - Gerenciamento de notificações/paths/webhook-chave.yaml"
+    $ref: "webhooks/pix/paths/webhook-chave.yaml"
   "/webhook":
-    $ref: "15 - Gerenciamento de notificações/paths/webhook.yaml"
+    $ref: "webhooks/pix/paths/webhook.yaml"
   "/webhookrec":
-    $ref: "16 - Gerenciamento de notificações de recorrências/paths/webhookrec.yaml"
+    $ref: "webhooks/recorrencia/paths/webhookrec.yaml"
   "/webhookcobr":
-    $ref: "17 - Gerenciamento de notificações de cobranças recorrentes/paths/webhookcobr.yaml"
+    $ref: "webhooks/cobranca-recorrente/paths/webhookcobr.yaml"
   "/webhookcob":
-    $ref: "18 - Gerenciamento de notificações de cobranças imediatas/paths/webhookcob.yaml"
+    $ref: "webhooks/cobranca-imediata/paths/webhookcob.yaml"
   "/webhookcobv":
-    $ref: "19 - Gerenciamento de notificações de cobranças com vencimento/paths/webhookcobv.yaml"
+    $ref: "webhooks/cobranca-vencimento/paths/webhookcobv.yaml"
   "/rec/{idRec}":
-    $ref: "06 - Gerenciamento de recorrências/paths/rec-idRec.yaml"
+    $ref: "recorrencias/paths/rec-idRec.yaml"
   "/rec":
-    $ref: "06 - Gerenciamento de recorrências/paths/rec.yaml"
+    $ref: "recorrencias/paths/rec.yaml"
   "/solicrec":
-    $ref: "07 - Gerenciamento de solicitações de recorrências/paths/solicrec.yaml"
+    $ref: "recorrencias/solicitacoes/paths/solicrec.yaml"
   "/solicrec/{idSolicRec}":
-    $ref: "07 - Gerenciamento de solicitações de recorrências/paths/solicrec-idSolicRec.yaml"
+    $ref: "recorrencias/solicitacoes/paths/solicrec-idSolicRec.yaml"
   "/cobr/{txid}":
-    $ref: "08 - Gerenciamento de cobranças associadas a uma recorrência/paths/cobr-txid.yaml"
+    $ref: "cobrancas/recorrente/paths/cobr-txid.yaml"
   "/cobr":
-    $ref: "08 - Gerenciamento de cobranças associadas a uma recorrência/paths/cobr.yaml"
+    $ref: "cobrancas/recorrente/paths/cobr.yaml"
   "/cobr/{txid}/retentativa/{data}":
-    $ref: "08 - Gerenciamento de cobranças associadas a uma recorrência/paths/cobr-txid-retentativa-data.yaml"
+    $ref: "cobrancas/recorrente/paths/cobr-txid-retentativa-data.yaml"
 components:
   securitySchemes:
     OAuth2:
-      $ref: "compartilhado/securitySchemes/OAuth2.yaml"
+      $ref: "comum/seguranca/securitySchemes/OAuth2.yaml"
   examples:
     cobBody1:
-      $ref: "10 - Gerenciamento de cobranças com vencimento/examples/cobBody1.yaml"
+      $ref: "cobrancas/vencimento/examples/cobBody1.yaml"
     cobBody2:
-      $ref: "09 - Gerenciamento de cobranças para pagamento imediato/examples/cobBody2.yaml"
+      $ref: "cobrancas/imediata/examples/cobBody2.yaml"
     cobBody3:
-      $ref: "09 - Gerenciamento de cobranças para pagamento imediato/examples/cobBody3.yaml"
+      $ref: "cobrancas/imediata/examples/cobBody3.yaml"
     cobBody4:
-      $ref: "compartilhado/examples/cobrancas/cobBody4.yaml"
+      $ref: "cobrancas/comum/examples/cobBody4.yaml"
     cobBody5:
-      $ref: "compartilhado/examples/cobrancas/cobBody5.yaml"
+      $ref: "cobrancas/comum/examples/cobBody5.yaml"
     cobBody6:
-      $ref: "09 - Gerenciamento de cobranças para pagamento imediato/examples/cobBody6.yaml"
+      $ref: "cobrancas/imediata/examples/cobBody6.yaml"
     cobBody7:
-      $ref: "10 - Gerenciamento de cobranças com vencimento/examples/cobBody7.yaml"
+      $ref: "cobrancas/vencimento/examples/cobBody7.yaml"
     cobBody8:
-      $ref: "09 - Gerenciamento de cobranças para pagamento imediato/examples/cobBody8.yaml"
+      $ref: "cobrancas/imediata/examples/cobBody8.yaml"
     cobBody9:
-      $ref: "09 - Gerenciamento de cobranças para pagamento imediato/examples/cobBody9.yaml"
+      $ref: "cobrancas/imediata/examples/cobBody9.yaml"
     cobRBody1:
-      $ref: "08 - Gerenciamento de cobranças associadas a uma recorrência/examples/cobRBody1.yaml"
+      $ref: "cobrancas/recorrente/examples/cobRBody1.yaml"
     cobRBody2:
-      $ref: "08 - Gerenciamento de cobranças associadas a uma recorrência/examples/cobRBody2.yaml"
+      $ref: "cobrancas/recorrente/examples/cobRBody2.yaml"
     cobRResponse1:
-      $ref: "08 - Gerenciamento de cobranças associadas a uma recorrência/examples/cobRResponse1.yaml"
+      $ref: "cobrancas/recorrente/examples/cobRResponse1.yaml"
     cobRResponse2:
-      $ref: "08 - Gerenciamento de cobranças associadas a uma recorrência/examples/cobRResponse2.yaml"
+      $ref: "cobrancas/recorrente/examples/cobRResponse2.yaml"
     cobRResponse3:
-      $ref: "08 - Gerenciamento de cobranças associadas a uma recorrência/examples/cobRResponse3.yaml"
+      $ref: "cobrancas/recorrente/examples/cobRResponse3.yaml"
     cobRResponse4:
-      $ref: "08 - Gerenciamento de cobranças associadas a uma recorrência/examples/cobRResponse4.yaml"
+      $ref: "cobrancas/recorrente/examples/cobRResponse4.yaml"
     loteCobVBody1:
-      $ref: "11 - Gerenciamento de cobranças com vencimento em lote/examples/loteCobVBody1.yaml"
+      $ref: "cobrancas/lote/examples/loteCobVBody1.yaml"
     loteCobVBodyRevisado1:
-      $ref: "11 - Gerenciamento de cobranças com vencimento em lote/examples/loteCobVBodyRevisado1.yaml"
+      $ref: "cobrancas/lote/examples/loteCobVBodyRevisado1.yaml"
     cobResponse1:
-      $ref: "09 - Gerenciamento de cobranças para pagamento imediato/examples/cobResponse1.yaml"
+      $ref: "cobrancas/imediata/examples/cobResponse1.yaml"
     cobResponse2:
-      $ref: "09 - Gerenciamento de cobranças para pagamento imediato/examples/cobResponse2.yaml"
+      $ref: "cobrancas/imediata/examples/cobResponse2.yaml"
     cobResponse3:
-      $ref: "09 - Gerenciamento de cobranças para pagamento imediato/examples/cobResponse3.yaml"
+      $ref: "cobrancas/imediata/examples/cobResponse3.yaml"
     cobResponse4:
-      $ref: "10 - Gerenciamento de cobranças com vencimento/examples/cobResponse4.yaml"
+      $ref: "cobrancas/vencimento/examples/cobResponse4.yaml"
     cobResponse5:
-      $ref: "09 - Gerenciamento de cobranças para pagamento imediato/examples/cobResponse5.yaml"
+      $ref: "cobrancas/imediata/examples/cobResponse5.yaml"
     cobResponse6:
-      $ref: "09 - Gerenciamento de cobranças para pagamento imediato/examples/cobResponse6.yaml"
+      $ref: "cobrancas/imediata/examples/cobResponse6.yaml"
     cobResponse7:
-      $ref: "09 - Gerenciamento de cobranças para pagamento imediato/examples/cobResponse7.yaml"
+      $ref: "cobrancas/imediata/examples/cobResponse7.yaml"
     recBody1:
-      $ref: "06 - Gerenciamento de recorrências/examples/recBody1.yaml"
+      $ref: "recorrencias/examples/recBody1.yaml"
     recBody2:
-      $ref: "06 - Gerenciamento de recorrências/examples/recBody2.yaml"
+      $ref: "recorrencias/examples/recBody2.yaml"
     recBody3:
-      $ref: "06 - Gerenciamento de recorrências/examples/recBody3.yaml"
+      $ref: "recorrencias/examples/recBody3.yaml"
     recBody4:
-      $ref: "06 - Gerenciamento de recorrências/examples/recBody4.yaml"
+      $ref: "recorrencias/examples/recBody4.yaml"
     recResponse1:
-      $ref: "06 - Gerenciamento de recorrências/examples/recResponse1.yaml"
+      $ref: "recorrencias/examples/recResponse1.yaml"
     recResponse2:
-      $ref: "06 - Gerenciamento de recorrências/examples/recResponse2.yaml"
+      $ref: "recorrencias/examples/recResponse2.yaml"
     recResponse3:
-      $ref: "06 - Gerenciamento de recorrências/examples/recResponse3.yaml"
+      $ref: "recorrencias/examples/recResponse3.yaml"
     recResponse4:
-      $ref: "06 - Gerenciamento de recorrências/examples/recResponse4.yaml"
+      $ref: "recorrencias/examples/recResponse4.yaml"
     recResponse5:
-      $ref: "06 - Gerenciamento de recorrências/examples/recResponse5.yaml"
+      $ref: "recorrencias/examples/recResponse5.yaml"
     recResponse6:
-      $ref: "06 - Gerenciamento de recorrências/examples/recResponse6.yaml"
+      $ref: "recorrencias/examples/recResponse6.yaml"
     recResponse7:
-      $ref: "06 - Gerenciamento de recorrências/examples/recResponse7.yaml"
+      $ref: "recorrencias/examples/recResponse7.yaml"
     recResponse8:
-      $ref: "06 - Gerenciamento de recorrências/examples/recResponse8.yaml"
+      $ref: "recorrencias/examples/recResponse8.yaml"
     recWebhookNotification1:
-      $ref: "16 - Gerenciamento de notificações de recorrências/examples/recWebhookNotification1.yaml"
+      $ref: "webhooks/recorrencia/examples/recWebhookNotification1.yaml"
     recPayload1:
-      $ref: "05 - Reúne endpoints (locations) que retornam o Payload JSON que representa uma Recorrência/examples/recPayload1.yaml"
+      $ref: "recorrencias/payload/examples/recPayload1.yaml"
     solicRecBody1:
-      $ref: "07 - Gerenciamento de solicitações de recorrências/examples/solicRecBody1.yaml"
+      $ref: "recorrencias/solicitacoes/examples/solicRecBody1.yaml"
     solicRecBody2:
-      $ref: "07 - Gerenciamento de solicitações de recorrências/examples/solicRecBody2.yaml"
+      $ref: "recorrencias/solicitacoes/examples/solicRecBody2.yaml"
     solicRecResponse1:
-      $ref: "07 - Gerenciamento de solicitações de recorrências/examples/solicRecResponse1.yaml"
+      $ref: "recorrencias/solicitacoes/examples/solicRecResponse1.yaml"
     solicRecResponse2:
-      $ref: "07 - Gerenciamento de solicitações de recorrências/examples/solicRecResponse2.yaml"
+      $ref: "recorrencias/solicitacoes/examples/solicRecResponse2.yaml"
     solicRecResponse3:
-      $ref: "07 - Gerenciamento de solicitações de recorrências/examples/solicRecResponse3.yaml"
+      $ref: "recorrencias/solicitacoes/examples/solicRecResponse3.yaml"
     loteCobVResponse1:
-      $ref: "11 - Gerenciamento de cobranças com vencimento em lote/examples/loteCobVResponse1.yaml"
+      $ref: "cobrancas/lote/examples/loteCobVResponse1.yaml"
     loteCobVResponse2:
-      $ref: "11 - Gerenciamento de cobranças com vencimento em lote/examples/loteCobVResponse2.yaml"
+      $ref: "cobrancas/lote/examples/loteCobVResponse2.yaml"
     payloadLocationBody1:
-      $ref: "12 - Configuração de locations para payloads/examples/payloadLocationBody1.yaml"
+      $ref: "locations/cobranca/examples/payloadLocationBody1.yaml"
     payloadLocationBody2:
-      $ref: "12 - Configuração de locations para payloads/examples/payloadLocationBody2.yaml"
+      $ref: "locations/cobranca/examples/payloadLocationBody2.yaml"
     payloadLocationResponse1:
-      $ref: "12 - Configuração de locations para payloads/examples/payloadLocationResponse1.yaml"
+      $ref: "locations/cobranca/examples/payloadLocationResponse1.yaml"
     payloadLocationResponse2:
-      $ref: "12 - Configuração de locations para payloads/examples/payloadLocationResponse2.yaml"
+      $ref: "locations/cobranca/examples/payloadLocationResponse2.yaml"
     payloadLocationResponse3:
-      $ref: "12 - Configuração de locations para payloads/examples/payloadLocationResponse3.yaml"
+      $ref: "locations/cobranca/examples/payloadLocationResponse3.yaml"
     payloadLocationResponse4:
-      $ref: "12 - Configuração de locations para payloads/examples/payloadLocationResponse4.yaml"
+      $ref: "locations/cobranca/examples/payloadLocationResponse4.yaml"
     payloadLocationResponse5:
-      $ref: "12 - Configuração de locations para payloads/examples/payloadLocationResponse5.yaml"
+      $ref: "locations/cobranca/examples/payloadLocationResponse5.yaml"
     payloadLocationResponse6:
-      $ref: "12 - Configuração de locations para payloads/examples/payloadLocationResponse6.yaml"
+      $ref: "locations/cobranca/examples/payloadLocationResponse6.yaml"
     payloadLocationRecResponse1:
-      $ref: "13 - Configuração de locations para payloads de recorrências/examples/payloadLocationRecResponse1.yaml"
+      $ref: "locations/recorrencia/examples/payloadLocationRecResponse1.yaml"
     payloadLocationRecResponse2:
-      $ref: "13 - Configuração de locations para payloads de recorrências/examples/payloadLocationRecResponse2.yaml"
+      $ref: "locations/recorrencia/examples/payloadLocationRecResponse2.yaml"
     pixResponse1:
-      $ref: "14 - Gerenciamento de Pix recebidos/examples/pixResponse1.yaml"
+      $ref: "pix-recebidos/examples/pixResponse1.yaml"
     pixResponse2:
-      $ref: "14 - Gerenciamento de Pix recebidos/examples/pixResponse2.yaml"
+      $ref: "pix-recebidos/examples/pixResponse2.yaml"
     pixResponse3:
-      $ref: "14 - Gerenciamento de Pix recebidos/examples/pixResponse3.yaml"
+      $ref: "pix-recebidos/examples/pixResponse3.yaml"
     webhookBody1:
-      $ref: "15 - Gerenciamento de notificações/examples/webhookBody1.yaml"
+      $ref: "webhooks/pix/examples/webhookBody1.yaml"
     webhookResponse1:
-      $ref: "15 - Gerenciamento de notificações/examples/webhookResponse1.yaml"
+      $ref: "webhooks/pix/examples/webhookResponse1.yaml"
     pixWebhook1:
-      $ref: "15 - Gerenciamento de notificações/examples/pixWebhook1.yaml"
+      $ref: "webhooks/pix/examples/pixWebhook1.yaml"
     pixWebhook2:
-      $ref: "15 - Gerenciamento de notificações/examples/pixWebhook2.yaml"
+      $ref: "webhooks/pix/examples/pixWebhook2.yaml"
     recWebhookBody1:
-      $ref: "16 - Gerenciamento de notificações de recorrências/examples/recWebhookBody1.yaml"
+      $ref: "webhooks/recorrencia/examples/recWebhookBody1.yaml"
     recWebhookResponse1:
-      $ref: "16 - Gerenciamento de notificações de recorrências/examples/recWebhookResponse1.yaml"
+      $ref: "webhooks/recorrencia/examples/recWebhookResponse1.yaml"
     cobRWebhookBody1:
-      $ref: "17 - Gerenciamento de notificações de cobranças recorrentes/examples/cobRWebhookBody1.yaml"
+      $ref: "webhooks/cobranca-recorrente/examples/cobRWebhookBody1.yaml"
     cobRWebhookResponse1:
-      $ref: "17 - Gerenciamento de notificações de cobranças recorrentes/examples/cobRWebhookResponse1.yaml"
+      $ref: "webhooks/cobranca-recorrente/examples/cobRWebhookResponse1.yaml"
     cobRWebhookNotification1:
-      $ref: "17 - Gerenciamento de notificações de cobranças recorrentes/examples/cobRWebhookNotification1.yaml"
+      $ref: "webhooks/cobranca-recorrente/examples/cobRWebhookNotification1.yaml"
     devolucaoResponse1:
-      $ref: "14 - Gerenciamento de Pix recebidos/examples/devolucaoResponse1.yaml"
+      $ref: "pix-recebidos/devolucoes/examples/devolucaoResponse1.yaml"
     devolucaoResponse2:
-      $ref: "14 - Gerenciamento de Pix recebidos/examples/devolucaoResponse2.yaml"
+      $ref: "pix-recebidos/devolucoes/examples/devolucaoResponse2.yaml"
     devolucaoSolicitada1:
-      $ref: "14 - Gerenciamento de Pix recebidos/examples/devolucaoSolicitada1.yaml"
+      $ref: "pix-recebidos/devolucoes/examples/devolucaoSolicitada1.yaml"
     cobPayload1:
-      $ref: "04 - Reúne endpoints (locations) que retornam o Payload JSON que representa uma Cobrança/examples/cobPayload1.yaml"
+      $ref: "cobrancas/imediata/payload/examples/cobPayload1.yaml"
     cobPayload2:
-      $ref: "04 - Reúne endpoints (locations) que retornam o Payload JSON que representa uma Cobrança/examples/cobPayload2.yaml"
+      $ref: "cobrancas/imediata/payload/examples/cobPayload2.yaml"
     cobPayload3:
-      $ref: "04 - Reúne endpoints (locations) que retornam o Payload JSON que representa uma Cobrança/examples/cobPayload3.yaml"
+      $ref: "cobrancas/imediata/payload/examples/cobPayload3.yaml"
     cobPayload4:
-      $ref: "04 - Reúne endpoints (locations) que retornam o Payload JSON que representa uma Cobrança/examples/cobPayload4.yaml"
+      $ref: "cobrancas/vencimento/payload/examples/cobPayload4.yaml"
     cobPayload5:
-      $ref: "04 - Reúne endpoints (locations) que retornam o Payload JSON que representa uma Cobrança/examples/cobPayload5.yaml"
+      $ref: "cobrancas/vencimento/payload/examples/cobPayload5.yaml"
     getCobs1:
-      $ref: "09 - Gerenciamento de cobranças para pagamento imediato/examples/getCobs1.yaml"
+      $ref: "cobrancas/imediata/examples/getCobs1.yaml"
     getCobs2:
-      $ref: "09 - Gerenciamento de cobranças para pagamento imediato/examples/getCobs2.yaml"
+      $ref: "cobrancas/imediata/examples/getCobs2.yaml"
     getCobsV1:
-      $ref: "10 - Gerenciamento de cobranças com vencimento/examples/getCobsV1.yaml"
+      $ref: "cobrancas/vencimento/examples/getCobsV1.yaml"
     getPix1:
-      $ref: "14 - Gerenciamento de Pix recebidos/examples/getPix1.yaml"
+      $ref: "pix-recebidos/examples/getPix1.yaml"
     getLotesCobsV:
-      $ref: "11 - Gerenciamento de cobranças com vencimento em lote/examples/getLotesCobsV.yaml"
+      $ref: "cobrancas/lote/examples/getLotesCobsV.yaml"
     getPayloadLocation1:
-      $ref: "12 - Configuração de locations para payloads/examples/getPayloadLocation1.yaml"
+      $ref: "locations/cobranca/examples/getPayloadLocation1.yaml"
     getPayloadLocationRec1:
-      $ref: "13 - Configuração de locations para payloads de recorrências/examples/getPayloadLocationRec1.yaml"
+      $ref: "locations/recorrencia/examples/getPayloadLocationRec1.yaml"
     getWebhook1:
-      $ref: "15 - Gerenciamento de notificações/examples/getWebhook1.yaml"
+      $ref: "webhooks/pix/examples/getWebhook1.yaml"
     getWebhookRec1:
-      $ref: "16 - Gerenciamento de notificações de recorrências/examples/getWebhookRec1.yaml"
+      $ref: "webhooks/recorrencia/examples/getWebhookRec1.yaml"
     getRec1:
-      $ref: "06 - Gerenciamento de recorrências/examples/getRec1.yaml"
+      $ref: "recorrencias/examples/getRec1.yaml"
     getCobR1:
-      $ref: "08 - Gerenciamento de cobranças associadas a uma recorrência/examples/getCobR1.yaml"
+      $ref: "cobrancas/recorrente/examples/getCobR1.yaml"
     RequisicaoInvalidaCobExample1:
-      $ref: "09 - Gerenciamento de cobranças para pagamento imediato/examples/erros/RequisicaoInvalidaCobExample1.yaml"
+      $ref: "cobrancas/imediata/examples/erros/RequisicaoInvalidaCobExample1.yaml"
     OperacaoInvalidaCobExample1:
-      $ref: "09 - Gerenciamento de cobranças para pagamento imediato/examples/erros/OperacaoInvalidaCobExample1.yaml"
+      $ref: "cobrancas/imediata/examples/erros/OperacaoInvalidaCobExample1.yaml"
     RequisicaoInvalidaCobVExample1:
-      $ref: "10 - Gerenciamento de cobranças com vencimento/examples/erros/RequisicaoInvalidaCobVExample1.yaml"
+      $ref: "cobrancas/vencimento/examples/erros/RequisicaoInvalidaCobVExample1.yaml"
     OperacaoInvalidaCobVExample1:
-      $ref: "10 - Gerenciamento de cobranças com vencimento/examples/erros/OperacaoInvalidaCobVExample1.yaml"
+      $ref: "cobrancas/vencimento/examples/erros/OperacaoInvalidaCobVExample1.yaml"
     OperacaoInvalidaCobRExample1:
-      $ref: "08 - Gerenciamento de cobranças associadas a uma recorrência/examples/erros/OperacaoInvalidaCobRExample1.yaml"
+      $ref: "cobrancas/recorrente/examples/erros/OperacaoInvalidaCobRExample1.yaml"
     OperacaoInvalidaCobRExample2:
-      $ref: "08 - Gerenciamento de cobranças associadas a uma recorrência/examples/erros/OperacaoInvalidaCobRExample2.yaml"
+      $ref: "cobrancas/recorrente/examples/erros/OperacaoInvalidaCobRExample2.yaml"
     OperacaoInvalidaRecExample1:
-      $ref: "06 - Gerenciamento de recorrências/examples/erros/OperacaoInvalidaRecExample1.yaml"
+      $ref: "recorrencias/examples/erros/OperacaoInvalidaRecExample1.yaml"
     OperacaoInvalidaSolicRecExample1:
-      $ref: "07 - Gerenciamento de solicitações de recorrências/examples/erros/OperacaoInvalidaSolicRecExample1.yaml"
+      $ref: "recorrencias/solicitacoes/examples/erros/OperacaoInvalidaSolicRecExample1.yaml"
     OperacaoInvalidaSolicRecExample2:
-      $ref: "07 - Gerenciamento de solicitações de recorrências/examples/erros/OperacaoInvalidaSolicRecExample2.yaml"
+      $ref: "recorrencias/solicitacoes/examples/erros/OperacaoInvalidaSolicRecExample2.yaml"
     RequisicaoInvalidaCobPayloadExample1:
-      $ref: "03 - Tratamento de erros/examples/RequisicaoInvalidaCobPayloadExample1.yaml"
+      $ref: "comum/erros/examples/RequisicaoInvalidaCobPayloadExample1.yaml"
     RequisicaoInvalidaRecPayloadExample1:
-      $ref: "05 - Reúne endpoints (locations) que retornam o Payload JSON que representa uma Recorrência/examples/erros/RequisicaoInvalidaRecPayloadExample1.yaml"
+      $ref: "recorrencias/payload/examples/erros/RequisicaoInvalidaRecPayloadExample1.yaml"
     RequisicaoInvalidaCobRTentativaExample1:
-      $ref: "08 - Gerenciamento de cobranças associadas a uma recorrência/examples/erros/RequisicaoInvalidaCobRTentativaExample1.yaml"
+      $ref: "cobrancas/recorrente/examples/erros/RequisicaoInvalidaCobRTentativaExample1.yaml"
     RequisicaoInvalidaLoteCobVExample1:
-      $ref: "11 - Gerenciamento de cobranças com vencimento em lote/examples/erros/RequisicaoInvalidaLoteCobVExample1.yaml"
+      $ref: "cobrancas/lote/examples/erros/RequisicaoInvalidaLoteCobVExample1.yaml"
     RequisicaoInvalidaDevolucaoExample1:
-      $ref: "14 - Gerenciamento de Pix recebidos/examples/erros/RequisicaoInvalidaDevolucaoExample1.yaml"
+      $ref: "pix-recebidos/devolucoes/examples/erros/RequisicaoInvalidaDevolucaoExample1.yaml"
     RequisicaoInvalidaWebhookExample1:
-      $ref: "03 - Tratamento de erros/examples/RequisicaoInvalidaWebhookExample1.yaml"
+      $ref: "comum/erros/examples/RequisicaoInvalidaWebhookExample1.yaml"
     RequisicaoInvalidaLocationExample1:
-      $ref: "03 - Tratamento de erros/examples/RequisicaoInvalidaLocationExample1.yaml"
+      $ref: "comum/erros/examples/RequisicaoInvalidaLocationExample1.yaml"
     AcessoNegadoExample1:
-      $ref: "03 - Tratamento de erros/examples/AcessoNegadoExample1.yaml"
+      $ref: "comum/erros/examples/AcessoNegadoExample1.yaml"
     NaoEncontradoExample1:
-      $ref: "03 - Tratamento de erros/examples/NaoEncontradoExample1.yaml"
+      $ref: "comum/erros/examples/NaoEncontradoExample1.yaml"
     ServicoIndisponivelExample1:
-      $ref: "03 - Tratamento de erros/examples/ServicoIndisponivelExample1.yaml"
+      $ref: "comum/erros/examples/ServicoIndisponivelExample1.yaml"
   requestBodies:
     CobBody:
-      $ref: "09 - Gerenciamento de cobranças para pagamento imediato/requestBodies/CobBody.yaml"
+      $ref: "cobrancas/imediata/requestBodies/CobBody.yaml"
     CobRBody:
-      $ref: "08 - Gerenciamento de cobranças associadas a uma recorrência/requestBodies/CobRBody.yaml"
+      $ref: "cobrancas/recorrente/requestBodies/CobRBody.yaml"
     CobVBody:
-      $ref: "10 - Gerenciamento de cobranças com vencimento/requestBodies/CobVBody.yaml"
+      $ref: "cobrancas/vencimento/requestBodies/CobVBody.yaml"
     LoteCobVBody:
-      $ref: "11 - Gerenciamento de cobranças com vencimento em lote/requestBodies/LoteCobVBody.yaml"
+      $ref: "cobrancas/lote/requestBodies/LoteCobVBody.yaml"
     LoteCobVBodyRevisado:
-      $ref: "11 - Gerenciamento de cobranças com vencimento em lote/requestBodies/LoteCobVBodyRevisado.yaml"
+      $ref: "cobrancas/lote/requestBodies/LoteCobVBodyRevisado.yaml"
     CobBodyRevisada:
-      $ref: "09 - Gerenciamento de cobranças para pagamento imediato/requestBodies/CobBodyRevisada.yaml"
+      $ref: "cobrancas/imediata/requestBodies/CobBodyRevisada.yaml"
     CobRBodyRevisada:
-      $ref: "08 - Gerenciamento de cobranças associadas a uma recorrência/requestBodies/CobRBodyRevisada.yaml"
+      $ref: "cobrancas/recorrente/requestBodies/CobRBodyRevisada.yaml"
     CobVBodyRevisada:
-      $ref: "10 - Gerenciamento de cobranças com vencimento/requestBodies/CobVBodyRevisada.yaml"
+      $ref: "cobrancas/vencimento/requestBodies/CobVBodyRevisada.yaml"
     PayloadLocationBody:
-      $ref: "12 - Configuração de locations para payloads/requestBodies/PayloadLocationBody.yaml"
+      $ref: "locations/cobranca/requestBodies/PayloadLocationBody.yaml"
     PayloadLocationRecBody:
-      $ref: "13 - Configuração de locations para payloads de recorrências/requestBodies/PayloadLocationRecBody.yaml"
+      $ref: "locations/recorrencia/requestBodies/PayloadLocationRecBody.yaml"
     DevolucaoBody:
-      $ref: "14 - Gerenciamento de Pix recebidos/requestBodies/DevolucaoBody.yaml"
+      $ref: "pix-recebidos/devolucoes/requestBodies/DevolucaoBody.yaml"
     WebhookConfigBody:
-      $ref: "15 - Gerenciamento de notificações/requestBodies/WebhookConfigBody.yaml"
+      $ref: "webhooks/pix/requestBodies/WebhookConfigBody.yaml"
     WebhookRecConfigBody:
-      $ref: "16 - Gerenciamento de notificações de recorrências/requestBodies/WebhookRecConfigBody.yaml"
+      $ref: "webhooks/recorrencia/requestBodies/WebhookRecConfigBody.yaml"
     WebhookCobRConfigBody:
-      $ref: "17 - Gerenciamento de notificações de cobranças recorrentes/requestBodies/WebhookCobRConfigBody.yaml"
+      $ref: "webhooks/cobranca-recorrente/requestBodies/WebhookCobRConfigBody.yaml"
     WebhookCobConfigBody:
-      $ref: "18 - Gerenciamento de notificações de cobranças imediatas/requestBodies/WebhookCobConfigBody.yaml"
+      $ref: "webhooks/cobranca-imediata/requestBodies/WebhookCobConfigBody.yaml"
     WebhookCobVConfigBody:
-      $ref: "19 - Gerenciamento de notificações de cobranças com vencimento/requestBodies/WebhookCobVConfigBody.yaml"
+      $ref: "webhooks/cobranca-vencimento/requestBodies/WebhookCobVConfigBody.yaml"
     SolicRecBody:
-      $ref: "07 - Gerenciamento de solicitações de recorrências/requestBodies/SolicRecBody.yaml"
+      $ref: "recorrencias/solicitacoes/requestBodies/SolicRecBody.yaml"
     SolicRecBodyRevisada:
-      $ref: "07 - Gerenciamento de solicitações de recorrências/requestBodies/SolicRecBodyRevisada.yaml"
+      $ref: "recorrencias/solicitacoes/requestBodies/SolicRecBodyRevisada.yaml"
     RecBody:
-      $ref: "06 - Gerenciamento de recorrências/requestBodies/RecBody.yaml"
+      $ref: "recorrencias/requestBodies/RecBody.yaml"
     RecBodyRevisada:
-      $ref: "06 - Gerenciamento de recorrências/requestBodies/RecBodyRevisada.yaml"
+      $ref: "recorrencias/requestBodies/RecBodyRevisada.yaml"
     WebhookPixBody:
-      $ref: "15 - Gerenciamento de notificações/requestBodies/WebhookPixBody.yaml"
+      $ref: "webhooks/pix/requestBodies/WebhookPixBody.yaml"
     WebhookRecBody:
-      $ref: "16 - Gerenciamento de notificações de recorrências/requestBodies/WebhookRecBody.yaml"
+      $ref: "webhooks/recorrencia/requestBodies/WebhookRecBody.yaml"
     WebhookCobRBody:
-      $ref: "17 - Gerenciamento de notificações de cobranças recorrentes/requestBodies/WebhookCobRBody.yaml"
+      $ref: "webhooks/cobranca-recorrente/requestBodies/WebhookCobRBody.yaml"
     WebhookCobBody:
-      $ref: "18 - Gerenciamento de notificações de cobranças imediatas/requestBodies/WebhookCobBody.yaml"
+      $ref: "webhooks/cobranca-imediata/requestBodies/WebhookCobBody.yaml"
     WebhookCobVBody:
-      $ref: "19 - Gerenciamento de notificações de cobranças com vencimento/requestBodies/WebhookCobVBody.yaml"
+      $ref: "webhooks/cobranca-vencimento/requestBodies/WebhookCobVBody.yaml"
   schemas:
     TxId:
-      $ref: "compartilhado/schemas/comuns/TxId.yaml"
+      $ref: "comum/identificacao/schemas/TxId.yaml"
     EndToEndId:
-      $ref: "14 - Gerenciamento de Pix recebidos/schemas/EndToEndId.yaml"
+      $ref: "pix-recebidos/schemas/EndToEndId.yaml"
     DevolucaoId:
-      $ref: "14 - Gerenciamento de Pix recebidos/schemas/DevolucaoId.yaml"
+      $ref: "pix-recebidos/devolucoes/schemas/DevolucaoId.yaml"
     DevolucaoSolicitadaNatureza:
-      $ref: "14 - Gerenciamento de Pix recebidos/schemas/DevolucaoSolicitadaNatureza.yaml"
+      $ref: "pix-recebidos/devolucoes/schemas/DevolucaoSolicitadaNatureza.yaml"
     DevolucaoNatureza:
-      $ref: "14 - Gerenciamento de Pix recebidos/schemas/DevolucaoNatureza.yaml"
+      $ref: "pix-recebidos/devolucoes/schemas/DevolucaoNatureza.yaml"
     DevolucaoNaturezaPixAutomatico:
-      $ref: "08 - Gerenciamento de cobranças associadas a uma recorrência/schemas/DevolucaoNaturezaPixAutomatico.yaml"
+      $ref: "cobrancas/recorrente/schemas/DevolucaoNaturezaPixAutomatico.yaml"
     PayloadLocationId:
-      $ref: "12 - Configuração de locations para payloads/schemas/PayloadLocationId.yaml"
+      $ref: "locations/cobranca/schemas/PayloadLocationId.yaml"
     PayloadLocationRecId:
-      $ref: "13 - Configuração de locations para payloads de recorrências/schemas/PayloadLocationRecId.yaml"
+      $ref: "locations/recorrencia/schemas/PayloadLocationRecId.yaml"
     Revisao:
-      $ref: "compartilhado/schemas/comuns/Revisao.yaml"
+      $ref: "cobrancas/comum/schemas/Revisao.yaml"
     PessoaFisica:
-      $ref: "compartilhado/schemas/comuns/PessoaFisica.yaml"
+      $ref: "comum/identificacao/schemas/PessoaFisica.yaml"
     PessoaJuridica:
-      $ref: "compartilhado/schemas/comuns/PessoaJuridica.yaml"
+      $ref: "comum/identificacao/schemas/PessoaJuridica.yaml"
     PessoaFisicaRecorrencia:
-      $ref: "06 - Gerenciamento de recorrências/schemas/PessoaFisicaRecorrencia.yaml"
+      $ref: "recorrencias/schemas/PessoaFisicaRecorrencia.yaml"
     PessoaJuridicaRecorrencia:
-      $ref: "06 - Gerenciamento de recorrências/schemas/PessoaJuridicaRecorrencia.yaml"
+      $ref: "recorrencias/schemas/PessoaJuridicaRecorrencia.yaml"
     CPF:
-      $ref: "compartilhado/schemas/comuns/CPF.yaml"
+      $ref: "comum/identificacao/schemas/CPF.yaml"
     CNPJ:
-      $ref: "compartilhado/schemas/comuns/CNPJ.yaml"
+      $ref: "comum/identificacao/schemas/CNPJ.yaml"
     DadosComplementaresPessoa:
-      $ref: "compartilhado/schemas/comuns/DadosComplementaresPessoa.yaml"
+      $ref: "comum/identificacao/schemas/DadosComplementaresPessoa.yaml"
     DadosDevedor:
-      $ref: "compartilhado/schemas/comuns/DadosDevedor.yaml"
+      $ref: "comum/identificacao/schemas/DadosDevedor.yaml"
     DadosDevedorRecorrencia:
-      $ref: "08 - Gerenciamento de cobranças associadas a uma recorrência/schemas/DadosDevedorRecorrencia.yaml"
+      $ref: "cobrancas/recorrente/schemas/DadosDevedorRecorrencia.yaml"
     DadosRecebedor:
-      $ref: "compartilhado/schemas/comuns/DadosRecebedor.yaml"
+      $ref: "comum/identificacao/schemas/DadosRecebedor.yaml"
     DadosBancarios:
-      $ref: "compartilhado/schemas/comuns/DadosBancarios.yaml"
+      $ref: "comum/identificacao/schemas/DadosBancarios.yaml"
     DadosBancariosRecebedor:
-      $ref: "compartilhado/schemas/comuns/DadosBancariosRecebedor.yaml"
+      $ref: "comum/identificacao/schemas/DadosBancariosRecebedor.yaml"
     DadosPagadorRec:
-      $ref: "06 - Gerenciamento de recorrências/schemas/DadosPagadorRec.yaml"
+      $ref: "recorrencias/schemas/DadosPagadorRec.yaml"
     WebhookSolicitado:
-      $ref: "15 - Gerenciamento de notificações/schemas/WebhookSolicitado.yaml"
+      $ref: "webhooks/pix/schemas/WebhookSolicitado.yaml"
     WebhookCompleto:
-      $ref: "15 - Gerenciamento de notificações/schemas/WebhookCompleto.yaml"
+      $ref: "webhooks/pix/schemas/WebhookCompleto.yaml"
     WebhookRecBase:
-      $ref: "16 - Gerenciamento de notificações de recorrências/schemas/WebhookRecBase.yaml"
+      $ref: "webhooks/recorrencia/schemas/WebhookRecBase.yaml"
     WebhookRecCompleto:
-      $ref: "16 - Gerenciamento de notificações de recorrências/schemas/WebhookRecCompleto.yaml"
+      $ref: "webhooks/recorrencia/schemas/WebhookRecCompleto.yaml"
     WebhookCobRCompleto:
-      $ref: "17 - Gerenciamento de notificações de cobranças recorrentes/schemas/WebhookCobRCompleto.yaml"
+      $ref: "webhooks/cobranca-recorrente/schemas/WebhookCobRCompleto.yaml"
     WebhookCobCompleto:
-      $ref: "18 - Gerenciamento de notificações de cobranças imediatas/schemas/WebhookCobCompleto.yaml"
+      $ref: "webhooks/cobranca-imediata/schemas/WebhookCobCompleto.yaml"
     WebhookCobVSolicitado:
-      $ref: "19 - Gerenciamento de notificações de cobranças com vencimento/schemas/WebhookCobVSolicitado.yaml"
+      $ref: "webhooks/cobranca-vencimento/schemas/WebhookCobVSolicitado.yaml"
     WebhookCobVCompleto:
-      $ref: "19 - Gerenciamento de notificações de cobranças com vencimento/schemas/WebhookCobVCompleto.yaml"
+      $ref: "webhooks/cobranca-vencimento/schemas/WebhookCobVCompleto.yaml"
     InfoBaseAgenciaConta:
-      $ref: "compartilhado/schemas/comuns/InfoBaseAgenciaConta.yaml"
+      $ref: "comum/identificacao/schemas/InfoBaseAgenciaConta.yaml"
     InfoBaseChave:
-      $ref: "compartilhado/schemas/comuns/InfoBaseChave.yaml"
+      $ref: "comum/identificacao/schemas/InfoBaseChave.yaml"
     WebhookRecSolicitado:
-      $ref: "16 - Gerenciamento de notificações de recorrências/schemas/WebhookRecSolicitado.yaml"
+      $ref: "webhooks/recorrencia/schemas/WebhookRecSolicitado.yaml"
     WebhookCobRSolicitado:
-      $ref: "17 - Gerenciamento de notificações de cobranças recorrentes/schemas/WebhookCobRSolicitado.yaml"
+      $ref: "webhooks/cobranca-recorrente/schemas/WebhookCobRSolicitado.yaml"
     WebhookCobSolicitado:
-      $ref: "18 - Gerenciamento de notificações de cobranças imediatas/schemas/WebhookCobSolicitado.yaml"
+      $ref: "webhooks/cobranca-imediata/schemas/WebhookCobSolicitado.yaml"
     CobExpiracao:
-      $ref: "09 - Gerenciamento de cobranças para pagamento imediato/schemas/CobExpiracao.yaml"
+      $ref: "cobrancas/imediata/schemas/CobExpiracao.yaml"
     CobDataDeVencimento:
-      $ref: "10 - Gerenciamento de cobranças com vencimento/schemas/CobDataDeVencimento.yaml"
+      $ref: "cobrancas/vencimento/schemas/CobDataDeVencimento.yaml"
     CobApresentacao:
-      $ref: "compartilhado/schemas/cobrancas/CobApresentacao.yaml"
+      $ref: "cobrancas/comum/schemas/CobApresentacao.yaml"
     CobCriacao:
-      $ref: "compartilhado/schemas/cobrancas/CobCriacao.yaml"
+      $ref: "cobrancas/comum/schemas/CobCriacao.yaml"
     CobVValor:
-      $ref: "10 - Gerenciamento de cobranças com vencimento/schemas/CobVValor.yaml"
+      $ref: "cobrancas/vencimento/schemas/CobVValor.yaml"
     CobValor:
-      $ref: "09 - Gerenciamento de cobranças para pagamento imediato/schemas/CobValor.yaml"
+      $ref: "cobrancas/imediata/schemas/CobValor.yaml"
     CobPayloadValor:
-      $ref: "04 - Reúne endpoints (locations) que retornam o Payload JSON que representa uma Cobrança/schemas/CobPayloadValor.yaml"
+      $ref: "cobrancas/imediata/payload/schemas/CobPayloadValor.yaml"
     CobVPayloadValor:
-      $ref: "04 - Reúne endpoints (locations) que retornam o Payload JSON que representa uma Cobrança/schemas/CobVPayloadValor.yaml"
+      $ref: "cobrancas/vencimento/payload/schemas/CobVPayloadValor.yaml"
     RecCompleta:
-      $ref: "06 - Gerenciamento de recorrências/schemas/RecCompleta.yaml"
+      $ref: "recorrencias/schemas/RecCompleta.yaml"
     RecCompletaPesquisada:
-      $ref: "06 - Gerenciamento de recorrências/schemas/RecCompletaPesquisada.yaml"
+      $ref: "recorrencias/schemas/RecCompletaPesquisada.yaml"
     RecGerada:
-      $ref: "06 - Gerenciamento de recorrências/schemas/RecGerada.yaml"
+      $ref: "recorrencias/schemas/RecGerada.yaml"
     RecSolicitada:
-      $ref: "06 - Gerenciamento de recorrências/schemas/RecSolicitada.yaml"
+      $ref: "recorrencias/schemas/RecSolicitada.yaml"
     RecPayload:
-      $ref: "05 - Reúne endpoints (locations) que retornam o Payload JSON que representa uma Recorrência/schemas/RecPayload.yaml"
+      $ref: "recorrencias/payload/schemas/RecPayload.yaml"
     RecRevisada:
-      $ref: "06 - Gerenciamento de recorrências/schemas/RecRevisada.yaml"
+      $ref: "recorrencias/schemas/RecRevisada.yaml"
     RecNotification:
-      $ref: "16 - Gerenciamento de notificações de recorrências/schemas/RecNotification.yaml"
+      $ref: "webhooks/recorrencia/schemas/RecNotification.yaml"
     RecAtivacao:
-      $ref: "06 - Gerenciamento de recorrências/schemas/RecAtivacao.yaml"
+      $ref: "recorrencias/schemas/RecAtivacao.yaml"
     RecAtivacaoSolicitada:
-      $ref: "06 - Gerenciamento de recorrências/schemas/RecAtivacaoSolicitada.yaml"
+      $ref: "recorrencias/schemas/RecAtivacaoSolicitada.yaml"
     RecStatus:
-      $ref: "06 - Gerenciamento de recorrências/schemas/RecStatus.yaml"
+      $ref: "recorrencias/schemas/RecStatus.yaml"
     RecConfiguracao:
-      $ref: "06 - Gerenciamento de recorrências/schemas/RecConfiguracao.yaml"
+      $ref: "recorrencias/schemas/RecConfiguracao.yaml"
     RecAtualizacao:
-      $ref: "06 - Gerenciamento de recorrências/schemas/RecAtualizacao.yaml"
+      $ref: "recorrencias/schemas/RecAtualizacao.yaml"
     RecEncerramento:
-      $ref: "06 - Gerenciamento de recorrências/schemas/RecEncerramento.yaml"
+      $ref: "recorrencias/schemas/RecEncerramento.yaml"
     RecId:
-      $ref: "06 - Gerenciamento de recorrências/schemas/RecId.yaml"
+      $ref: "recorrencias/identidade/schemas/RecId.yaml"
     RecBase:
-      $ref: "06 - Gerenciamento de recorrências/schemas/RecBase.yaml"
+      $ref: "recorrencias/schemas/RecBase.yaml"
     SolicRecId:
-      $ref: "07 - Gerenciamento de solicitações de recorrências/schemas/SolicRecId.yaml"
+      $ref: "recorrencias/identidade/schemas/SolicRecId.yaml"
     SolicRecBase:
-      $ref: "07 - Gerenciamento de solicitações de recorrências/schemas/SolicRecBase.yaml"
+      $ref: "recorrencias/solicitacoes/schemas/SolicRecBase.yaml"
     SolicRecStatus:
-      $ref: "07 - Gerenciamento de solicitações de recorrências/schemas/SolicRecStatus.yaml"
+      $ref: "recorrencias/solicitacoes/schemas/SolicRecStatus.yaml"
     SolicRecAtualizacao:
-      $ref: "07 - Gerenciamento de solicitações de recorrências/schemas/SolicRecAtualizacao.yaml"
+      $ref: "recorrencias/solicitacoes/schemas/SolicRecAtualizacao.yaml"
     SolicRecEncerramento:
-      $ref: "07 - Gerenciamento de solicitações de recorrências/schemas/SolicRecEncerramento.yaml"
+      $ref: "recorrencias/solicitacoes/schemas/SolicRecEncerramento.yaml"
     SolicRecSolicitada:
-      $ref: "07 - Gerenciamento de solicitações de recorrências/schemas/SolicRecSolicitada.yaml"
+      $ref: "recorrencias/solicitacoes/schemas/SolicRecSolicitada.yaml"
     SolicRecRevisada:
-      $ref: "07 - Gerenciamento de solicitações de recorrências/schemas/SolicRecRevisada.yaml"
+      $ref: "recorrencias/solicitacoes/schemas/SolicRecRevisada.yaml"
     SolicRecCompleta:
-      $ref: "07 - Gerenciamento de solicitações de recorrências/schemas/SolicRecCompleta.yaml"
+      $ref: "recorrencias/solicitacoes/schemas/SolicRecCompleta.yaml"
     TributoCompleto:
-      $ref: "compartilhado/schemas/tributos/TributoCompleto.yaml"
+      $ref: "tributos/schemas/TributoCompleto.yaml"
     TributoCompletoPix:
-      $ref: "compartilhado/schemas/tributos/TributoCompletoPix.yaml"
+      $ref: "tributos/schemas/TributoCompletoPix.yaml"
     TributoPayload:
-      $ref: "compartilhado/schemas/tributos/TributoPayload.yaml"
+      $ref: "tributos/schemas/TributoPayload.yaml"
     TributoInformadoCompleto:
-      $ref: "compartilhado/schemas/tributos/TributoInformadoCompleto.yaml"
+      $ref: "tributos/schemas/TributoInformadoCompleto.yaml"
     TributoInformadoSolicitado:
-      $ref: "compartilhado/schemas/tributos/TributoInformadoSolicitado.yaml"
+      $ref: "tributos/schemas/TributoInformadoSolicitado.yaml"
     RegistroCategoriaTributoInformadoSolicitado:
-      $ref: "compartilhado/schemas/tributos/RegistroCategoriaTributoInformadoSolicitado.yaml"
+      $ref: "tributos/schemas/RegistroCategoriaTributoInformadoSolicitado.yaml"
     RegistroCategoriaTributoInformadoCompleto:
-      $ref: "compartilhado/schemas/tributos/RegistroCategoriaTributoInformadoCompleto.yaml"
+      $ref: "tributos/schemas/RegistroCategoriaTributoInformadoCompleto.yaml"
     RegistroCategoriaTributoPayload:
-      $ref: "compartilhado/schemas/tributos/RegistroCategoriaTributoPayload.yaml"
+      $ref: "tributos/schemas/RegistroCategoriaTributoPayload.yaml"
     RegistroCategoriaTributoCompleto:
-      $ref: "compartilhado/schemas/tributos/RegistroCategoriaTributoCompleto.yaml"
+      $ref: "tributos/schemas/RegistroCategoriaTributoCompleto.yaml"
     RegistroCategoriaTributoCompletoPix:
-      $ref: "compartilhado/schemas/tributos/RegistroCategoriaTributoCompletoPix.yaml"
+      $ref: "tributos/schemas/RegistroCategoriaTributoCompletoPix.yaml"
     ValorTributoDetalheCompleto:
-      $ref: "compartilhado/schemas/tributos/ValorTributoDetalheCompleto.yaml"
+      $ref: "tributos/schemas/ValorTributoDetalheCompleto.yaml"
     ValorTributoDetalheSolicitado:
-      $ref: "compartilhado/schemas/tributos/ValorTributoDetalheSolicitado.yaml"
+      $ref: "tributos/schemas/ValorTributoDetalheSolicitado.yaml"
     ValorLiquidoEstimado:
-      $ref: "compartilhado/schemas/tributos/ValorLiquidoEstimado.yaml"
+      $ref: "tributos/schemas/ValorLiquidoEstimado.yaml"
     CobRGerada:
-      $ref: "08 - Gerenciamento de cobranças associadas a uma recorrência/schemas/CobRGerada.yaml"
+      $ref: "cobrancas/recorrente/schemas/CobRGerada.yaml"
     CobRCompleta:
-      $ref: "08 - Gerenciamento de cobranças associadas a uma recorrência/schemas/CobRCompleta.yaml"
+      $ref: "cobrancas/recorrente/schemas/CobRCompleta.yaml"
     CobRAtualizacao:
-      $ref: "08 - Gerenciamento de cobranças associadas a uma recorrência/schemas/CobRAtualizacao.yaml"
+      $ref: "cobrancas/recorrente/schemas/CobRAtualizacao.yaml"
     CobRTentativas:
-      $ref: "08 - Gerenciamento de cobranças associadas a uma recorrência/schemas/CobRTentativas.yaml"
+      $ref: "cobrancas/recorrente/schemas/CobRTentativas.yaml"
     CobRRevisada:
-      $ref: "08 - Gerenciamento de cobranças associadas a uma recorrência/schemas/CobRRevisada.yaml"
+      $ref: "cobrancas/recorrente/schemas/CobRRevisada.yaml"
     CobRSolicitada:
-      $ref: "08 - Gerenciamento de cobranças associadas a uma recorrência/schemas/CobRSolicitada.yaml"
+      $ref: "cobrancas/recorrente/schemas/CobRSolicitada.yaml"
     CobRNotification:
-      $ref: "17 - Gerenciamento de notificações de cobranças recorrentes/schemas/CobRNotification.yaml"
+      $ref: "webhooks/cobranca-recorrente/schemas/CobRNotification.yaml"
     CobNotification:
-      $ref: "18 - Gerenciamento de notificações de cobranças imediatas/schemas/CobNotification.yaml"
+      $ref: "webhooks/cobranca-imediata/schemas/CobNotification.yaml"
     CobVNotification:
-      $ref: "19 - Gerenciamento de notificações de cobranças com vencimento/schemas/CobVNotification.yaml"
+      $ref: "webhooks/cobranca-vencimento/schemas/CobVNotification.yaml"
     CobRConfiguracao:
-      $ref: "08 - Gerenciamento de cobranças associadas a uma recorrência/schemas/CobRConfiguracao.yaml"
+      $ref: "cobrancas/recorrente/schemas/CobRConfiguracao.yaml"
     CobRStatus:
-      $ref: "08 - Gerenciamento de cobranças associadas a uma recorrência/schemas/CobRStatus.yaml"
+      $ref: "cobrancas/recorrente/schemas/CobRStatus.yaml"
     CobRStatusRevisada:
-      $ref: "08 - Gerenciamento de cobranças associadas a uma recorrência/schemas/CobRStatusRevisada.yaml"
+      $ref: "cobrancas/recorrente/schemas/CobRStatusRevisada.yaml"
     CobRBase:
-      $ref: "08 - Gerenciamento de cobranças associadas a uma recorrência/schemas/CobRBase.yaml"
+      $ref: "cobrancas/recorrente/schemas/CobRBase.yaml"
     CobBase:
-      $ref: "compartilhado/schemas/cobrancas/CobBase.yaml"
+      $ref: "cobrancas/comum/schemas/CobBase.yaml"
     CobBaseCopiaCola:
-      $ref: "compartilhado/schemas/cobrancas/CobBaseCopiaCola.yaml"
+      $ref: "cobrancas/comum/schemas/CobBaseCopiaCola.yaml"
     CobSolicitada:
-      $ref: "09 - Gerenciamento de cobranças para pagamento imediato/schemas/CobSolicitada.yaml"
+      $ref: "cobrancas/imediata/schemas/CobSolicitada.yaml"
     CobVSolicitada:
-      $ref: "10 - Gerenciamento de cobranças com vencimento/schemas/CobVSolicitada.yaml"
+      $ref: "cobrancas/vencimento/schemas/CobVSolicitada.yaml"
     CobRevisada:
-      $ref: "09 - Gerenciamento de cobranças para pagamento imediato/schemas/CobRevisada.yaml"
+      $ref: "cobrancas/imediata/schemas/CobRevisada.yaml"
     CobVRevisada:
-      $ref: "10 - Gerenciamento de cobranças com vencimento/schemas/CobVRevisada.yaml"
+      $ref: "cobrancas/vencimento/schemas/CobVRevisada.yaml"
     CobGerada:
-      $ref: "09 - Gerenciamento de cobranças para pagamento imediato/schemas/CobGerada.yaml"
+      $ref: "cobrancas/imediata/schemas/CobGerada.yaml"
     CobVGerada:
-      $ref: "10 - Gerenciamento de cobranças com vencimento/schemas/CobVGerada.yaml"
+      $ref: "cobrancas/vencimento/schemas/CobVGerada.yaml"
     CobStatus:
-      $ref: "09 - Gerenciamento de cobranças para pagamento imediato/schemas/CobStatus.yaml"
+      $ref: "cobrancas/imediata/schemas/CobStatus.yaml"
     CobVStatus:
-      $ref: "10 - Gerenciamento de cobranças com vencimento/schemas/CobVStatus.yaml"
+      $ref: "cobrancas/vencimento/schemas/CobVStatus.yaml"
     LoteCobVGerado:
-      $ref: "11 - Gerenciamento de cobranças com vencimento em lote/schemas/LoteCobVGerado.yaml"
+      $ref: "cobrancas/lote/schemas/LoteCobVGerado.yaml"
     CobVCompleta:
-      $ref: "10 - Gerenciamento de cobranças com vencimento/schemas/CobVCompleta.yaml"
+      $ref: "cobrancas/vencimento/schemas/CobVCompleta.yaml"
     CobCompleta:
-      $ref: "09 - Gerenciamento de cobranças para pagamento imediato/schemas/CobCompleta.yaml"
+      $ref: "cobrancas/imediata/schemas/CobCompleta.yaml"
     LoteCobVConsultado:
-      $ref: "11 - Gerenciamento de cobranças com vencimento em lote/schemas/LoteCobVConsultado.yaml"
+      $ref: "cobrancas/lote/schemas/LoteCobVConsultado.yaml"
     LotesCobVConsultados:
-      $ref: "11 - Gerenciamento de cobranças com vencimento em lote/schemas/LotesCobVConsultados.yaml"
+      $ref: "cobrancas/lote/schemas/LotesCobVConsultados.yaml"
     CobVPayload:
-      $ref: "04 - Reúne endpoints (locations) que retornam o Payload JSON que representa uma Cobrança/schemas/CobVPayload.yaml"
+      $ref: "cobrancas/vencimento/payload/schemas/CobVPayload.yaml"
     CobPayload:
-      $ref: "04 - Reúne endpoints (locations) que retornam o Payload JSON que representa uma Cobrança/schemas/CobPayload.yaml"
+      $ref: "cobrancas/imediata/payload/schemas/CobPayload.yaml"
     PayloadLocation:
-      $ref: "12 - Configuração de locations para payloads/schemas/PayloadLocation.yaml"
+      $ref: "locations/cobranca/schemas/PayloadLocation.yaml"
     PayloadLocationSolicitada:
-      $ref: "12 - Configuração de locations para payloads/schemas/PayloadLocationSolicitada.yaml"
+      $ref: "locations/cobranca/schemas/PayloadLocationSolicitada.yaml"
     PayloadLocationRecSolicitada:
-      $ref: "13 - Configuração de locations para payloads de recorrências/schemas/PayloadLocationRecSolicitada.yaml"
+      $ref: "locations/recorrencia/schemas/PayloadLocationRecSolicitada.yaml"
     PayloadLocationRecGerada:
-      $ref: "13 - Configuração de locations para payloads de recorrências/schemas/PayloadLocationRecGerada.yaml"
+      $ref: "locations/recorrencia/schemas/PayloadLocationRecGerada.yaml"
     PayloadLocationRecCompleta:
-      $ref: "13 - Configuração de locations para payloads de recorrências/schemas/PayloadLocationRecCompleta.yaml"
+      $ref: "locations/recorrencia/schemas/PayloadLocationRecCompleta.yaml"
     PayloadLocationCompleta:
-      $ref: "12 - Configuração de locations para payloads/schemas/PayloadLocationCompleta.yaml"
+      $ref: "locations/cobranca/schemas/PayloadLocationCompleta.yaml"
     PayloadLocationCob:
-      $ref: "12 - Configuração de locations para payloads/schemas/PayloadLocationCob.yaml"
+      $ref: "locations/cobranca/schemas/PayloadLocationCob.yaml"
     ParametrosConsultaRec:
-      $ref: "06 - Gerenciamento de recorrências/schemas/ParametrosConsultaRec.yaml"
+      $ref: "recorrencias/schemas/ParametrosConsultaRec.yaml"
     ParametrosConsultaCob:
-      $ref: "compartilhado/schemas/cobrancas/ParametrosConsultaCob.yaml"
+      $ref: "cobrancas/comum/schemas/ParametrosConsultaCob.yaml"
     ParametrosConsultaCobR:
-      $ref: "08 - Gerenciamento de cobranças associadas a uma recorrência/schemas/ParametrosConsultaCobR.yaml"
+      $ref: "cobrancas/recorrente/schemas/ParametrosConsultaCobR.yaml"
     ParametrosConsultaLote:
-      $ref: "11 - Gerenciamento de cobranças com vencimento em lote/schemas/ParametrosConsultaLote.yaml"
+      $ref: "cobrancas/lote/schemas/ParametrosConsultaLote.yaml"
     CobsVConsultadas:
-      $ref: "10 - Gerenciamento de cobranças com vencimento/schemas/CobsVConsultadas.yaml"
+      $ref: "cobrancas/vencimento/schemas/CobsVConsultadas.yaml"
     CobsConsultadas:
-      $ref: "09 - Gerenciamento de cobranças para pagamento imediato/schemas/CobsConsultadas.yaml"
+      $ref: "cobrancas/imediata/schemas/CobsConsultadas.yaml"
     CobsRConsultadas:
-      $ref: "08 - Gerenciamento de cobranças associadas a uma recorrência/schemas/CobsRConsultadas.yaml"
+      $ref: "cobrancas/recorrente/schemas/CobsRConsultadas.yaml"
     RecsConsultadas:
-      $ref: "06 - Gerenciamento de recorrências/schemas/RecsConsultadas.yaml"
+      $ref: "recorrencias/schemas/RecsConsultadas.yaml"
     Pix:
-      $ref: "14 - Gerenciamento de Pix recebidos/schemas/Pix.yaml"
+      $ref: "pix-recebidos/schemas/Pix.yaml"
     PixAutomatico:
-      $ref: "08 - Gerenciamento de cobranças associadas a uma recorrência/schemas/PixAutomatico.yaml"
+      $ref: "cobrancas/recorrente/schemas/PixAutomatico.yaml"
     PixValorOriginal:
-      $ref: "14 - Gerenciamento de Pix recebidos/schemas/PixValorOriginal.yaml"
+      $ref: "pix-recebidos/schemas/PixValorOriginal.yaml"
     PixValorSaque:
-      $ref: "14 - Gerenciamento de Pix recebidos/schemas/PixValorSaque.yaml"
+      $ref: "pix-recebidos/schemas/PixValorSaque.yaml"
     PixValorTroco:
-      $ref: "14 - Gerenciamento de Pix recebidos/schemas/PixValorTroco.yaml"
+      $ref: "pix-recebidos/schemas/PixValorTroco.yaml"
     PixValorJuros:
-      $ref: "14 - Gerenciamento de Pix recebidos/schemas/PixValorJuros.yaml"
+      $ref: "pix-recebidos/schemas/PixValorJuros.yaml"
     PixValorMulta:
-      $ref: "14 - Gerenciamento de Pix recebidos/schemas/PixValorMulta.yaml"
+      $ref: "pix-recebidos/schemas/PixValorMulta.yaml"
     PixValorDesconto:
-      $ref: "14 - Gerenciamento de Pix recebidos/schemas/PixValorDesconto.yaml"
+      $ref: "pix-recebidos/schemas/PixValorDesconto.yaml"
     PixValorAbatimento:
-      $ref: "14 - Gerenciamento de Pix recebidos/schemas/PixValorAbatimento.yaml"
+      $ref: "pix-recebidos/schemas/PixValorAbatimento.yaml"
     Devolucao:
-      $ref: "14 - Gerenciamento de Pix recebidos/schemas/Devolucao.yaml"
+      $ref: "pix-recebidos/devolucoes/schemas/Devolucao.yaml"
     DevolucaoPixAutomatico:
-      $ref: "08 - Gerenciamento de cobranças associadas a uma recorrência/schemas/DevolucaoPixAutomatico.yaml"
+      $ref: "cobrancas/recorrente/schemas/DevolucaoPixAutomatico.yaml"
     DevolucaoSolicitada:
-      $ref: "14 - Gerenciamento de Pix recebidos/schemas/DevolucaoSolicitada.yaml"
+      $ref: "pix-recebidos/devolucoes/schemas/DevolucaoSolicitada.yaml"
     ParametrosConsultaPayloadLocation:
-      $ref: "12 - Configuração de locations para payloads/schemas/ParametrosConsultaPayloadLocation.yaml"
+      $ref: "locations/cobranca/schemas/ParametrosConsultaPayloadLocation.yaml"
     ParametrosConsultaPayloadLocationRec:
-      $ref: "13 - Configuração de locations para payloads de recorrências/schemas/ParametrosConsultaPayloadLocationRec.yaml"
+      $ref: "locations/recorrencia/schemas/ParametrosConsultaPayloadLocationRec.yaml"
     PayloadLocationConsultadas:
-      $ref: "12 - Configuração de locations para payloads/schemas/PayloadLocationConsultadas.yaml"
+      $ref: "locations/cobranca/schemas/PayloadLocationConsultadas.yaml"
     PayloadLocationRecConsultadas:
-      $ref: "13 - Configuração de locations para payloads de recorrências/schemas/PayloadLocationRecConsultadas.yaml"
+      $ref: "locations/recorrencia/schemas/PayloadLocationRecConsultadas.yaml"
     ParametrosConsultaPix:
-      $ref: "14 - Gerenciamento de Pix recebidos/schemas/ParametrosConsultaPix.yaml"
+      $ref: "pix-recebidos/schemas/ParametrosConsultaPix.yaml"
     ParametrosConsultaWebhooks:
-      $ref: "compartilhado/schemas/webhooks/ParametrosConsultaWebhooks.yaml"
+      $ref: "webhooks/comum/schemas/ParametrosConsultaWebhooks.yaml"
     PixConsultado:
-      $ref: "14 - Gerenciamento de Pix recebidos/schemas/PixConsultado.yaml"
+      $ref: "pix-recebidos/schemas/PixConsultado.yaml"
     PixAutomaticoConsultado:
-      $ref: "08 - Gerenciamento de cobranças associadas a uma recorrência/schemas/PixAutomaticoConsultado.yaml"
+      $ref: "cobrancas/recorrente/schemas/PixAutomaticoConsultado.yaml"
     PixConsultados:
-      $ref: "14 - Gerenciamento de Pix recebidos/schemas/PixConsultados.yaml"
+      $ref: "pix-recebidos/schemas/PixConsultados.yaml"
     WebhooksConsultados:
-      $ref: "15 - Gerenciamento de notificações/schemas/WebhooksConsultados.yaml"
+      $ref: "webhooks/pix/schemas/WebhooksConsultados.yaml"
     WebhooksRecConsultados:
-      $ref: "16 - Gerenciamento de notificações de recorrências/schemas/WebhooksRecConsultados.yaml"
+      $ref: "webhooks/recorrencia/schemas/WebhooksRecConsultados.yaml"
     Paginacao:
-      $ref: "compartilhado/schemas/comuns/Paginacao.yaml"
+      $ref: "comum/paginacao/schemas/Paginacao.yaml"
     Violacao:
-      $ref: "03 - Tratamento de erros/schemas/Violacao.yaml"
+      $ref: "comum/erros/schemas/Violacao.yaml"
     Problema:
-      $ref: "03 - Tratamento de erros/schemas/Problema.yaml"
+      $ref: "comum/erros/schemas/Problema.yaml"
     Inicio:
-      $ref: "compartilhado/schemas/comuns/Inicio.yaml"
+      $ref: "comum/consulta/schemas/Inicio.yaml"
     Fim:
-      $ref: "compartilhado/schemas/comuns/Fim.yaml"
+      $ref: "comum/consulta/schemas/Fim.yaml"
   parameters:
     paginaAtual:
-      $ref: "compartilhado/parameters/paginaAtual.yaml"
+      $ref: "comum/paginacao/parameters/paginaAtual.yaml"
     itensPorPagina:
-      $ref: "compartilhado/parameters/itensPorPagina.yaml"
+      $ref: "comum/paginacao/parameters/itensPorPagina.yaml"
   responses:
     RequisicaoInvalida:
-      $ref: "03 - Tratamento de erros/responses/RequisicaoInvalida.yaml"
+      $ref: "comum/erros/responses/RequisicaoInvalida.yaml"
     NaoEncontrado:
-      $ref: "03 - Tratamento de erros/responses/NaoEncontrado.yaml"
+      $ref: "comum/erros/responses/NaoEncontrado.yaml"
     AcessoNegado:
-      $ref: "03 - Tratamento de erros/responses/AcessoNegado.yaml"
+      $ref: "comum/erros/responses/AcessoNegado.yaml"
     ServicoIndisponivel:
-      $ref: "03 - Tratamento de erros/responses/ServicoIndisponivel.yaml"
+      $ref: "comum/erros/responses/ServicoIndisponivel.yaml"

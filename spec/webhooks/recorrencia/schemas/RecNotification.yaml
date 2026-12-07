@@ -1,0 +1,13 @@
+type: "object"
+title: "Recorrência Notificada"
+required: ["idRec","status",atualizacao"]
+description: "Atributos de Notificação de Recorrência"
+allOf:
+  - type: "object"
+    properties:
+      idRec:
+        $ref: "../../../recorrencias/identidade/schemas/RecId.yaml"
+  - $ref: "../../../recorrencias/schemas/RecStatus.yaml"
+  - $ref: "../../../recorrencias/schemas/RecAtualizacao.yaml"
+  - $ref: "../../../recorrencias/schemas/RecEncerramento.yaml"
+  - $ref: "../../../recorrencias/schemas/RecAtivacao.yaml"

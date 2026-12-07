@@ -88,7 +88,7 @@ Proponho um montador pequeno em Node.js para a saída YAML. O Redocly continua r
 
 ## Como repetir a comparação
 
-Na raiz do projeto, com as dependências do projeto instaladas, estes comandos comparam o resultado do fluxo normal com a revisão oficial. Hoje a etapa `cmp` acusa a divergência medida acima. Na conclusão da migração ela deve terminar com código zero.
+Na raiz do projeto, com as dependências instaladas, estes comandos comparam o resultado do fluxo normal com a revisão oficial. A etapa `cmp` deve terminar com código zero.
 
 ```sh
 set -eu
@@ -100,7 +100,17 @@ curl -fsSL "https://raw.githubusercontent.com/bacen/pix-api/$revisao/openapi.yam
 printf '%s  %s\n' "$esperado" "$referencia" | sha256sum --check -
 npm run bundle
 cmp "$referencia" openapi.yaml
+npm run lint:structure
 sha256sum openapi.yaml
 ```
 
 O download faz parte da conferência inicial e pode ser reutilizado nas repetições desse teste. Para adotar uma nova revisão do Bacen, atualizar o commit e o hash juntos e repetir a análise das diferenças.
+
+## Resultado da implementação
+
+Em 7 de dezembro de 2026, a `master` do Bacen continuava no commit de referência. A migração distribuiu 31 rotas e 289 componentes em 320 arquivos YAML, com as três seções de abertura em Markdown.
+
+- O bundle local e o Docker reproduziram os 408.924 bytes oficiais. Duas execuções numa cópia iniciada sem `openapi.yaml` na raiz produziram o mesmo resultado. O oasdiff também retornou que não havia mudanças em relação ao Bacen.
+- A prévia abriu o contrato oficial e recompilou após uma alteração em `CobBase.yaml`. Os artefatos `spec.yaml`, `spec.json` e `spec.html` foram gerados e verificados localmente.
+- A validação de estrutura e de referências do artefato passou. Ao conferir os arquivos de autoria, o Redocly apontou dois erros de resolução em dados de exemplo de webhooks que contêm `$ref` literal no original. A navegação na extensão 42Crunch fica para conferência no VS Code.
+- Em relação ao fork anterior, a reprodução exata traz de volta as barras em padrões de CPF, a grafia `webhookcobV.write`, a entrada `atualizacao"` em `RecNotification.required` e os `$ref` literais em exemplos. O relatório local do oasdiff registra as mudanças que a ferramenta identifica. O perfil `spec` do Redocly e as regras adicionais do projeto continuam a apontar as inconsistências da revisão oficial.

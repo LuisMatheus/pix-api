@@ -24,39 +24,37 @@ O laboratório e seus testes estão no repositório [pix-psp](https://github.com
 
 As fontes do contrato ficam em `spec/`. Edite os módulos e gere o `openapi.yaml` da raiz antes de abrir o pull request. O arquivo da raiz é versionado para manter o endereço público do contrato e permitir a revisão do conteúdo publicado.
 
-A geração usa `redocly bundle` para reunir os módulos e converter suas referências em referências internas do arquivo único. O Redocly normaliza a formatação e pode reorganizar componentes; o arquivo gerado não preserva os bytes das fontes.
+O comando `npm run bundle` insere os fragmentos na ordem de `spec/openapi.yaml` e converte as referências entre arquivos em ponteiros internos. O montador preserva a formatação dos módulos e a sequência de chaves do contrato.
 
 ```text
 spec/
   openapi.yaml
-  01 - API Pix/
-  02 - Evolução da API Pix/
-  03 - Tratamento de erros/
-  04 - Reúne endpoints (locations) que retornam o Payload JSON que representa uma Cobrança/
-  05 - Reúne endpoints (locations) que retornam o Payload JSON que representa uma Recorrência/
-  06 - Gerenciamento de recorrências/
-  07 - Gerenciamento de solicitações de recorrências/
-  08 - Gerenciamento de cobranças associadas a uma recorrência/
-  09 - Gerenciamento de cobranças para pagamento imediato/
-  10 - Gerenciamento de cobranças com vencimento/
-  11 - Gerenciamento de cobranças com vencimento em lote/
-  12 - Configuração de locations para payloads/
-  13 - Configuração de locations para payloads de recorrências/
-  14 - Gerenciamento de Pix recebidos/
-  15 - Gerenciamento de notificações/
-  16 - Gerenciamento de notificações de recorrências/
-  17 - Gerenciamento de notificações de cobranças recorrentes/
-  18 - Gerenciamento de notificações de cobranças imediatas/
-  19 - Gerenciamento de notificações de cobranças com vencimento/
-  compartilhado/
-scripts/
+  cobrancas/
+    comum/
+    imediata/
+    vencimento/
+    recorrente/
+    lote/
+  recorrencias/
+    identidade/
+    payload/
+    solicitacoes/
+  locations/
+    cobranca/
+    recorrencia/
+  pix-recebidos/
+    devolucoes/
+  webhooks/
+  tributos/
+  comum/
+  documentacao/
 ```
 
-Os nomes das pastas seguem os títulos do menu do Redoc. Os prefixos numéricos reproduzem a ordem do menu no explorador de arquivos. As três primeiras pastas fornecem os textos de `info.description`, reunidos pelo Redocly na ordem configurada em `redocly.yaml`. A pasta `03 - Tratamento de erros/` também contém os modelos, exemplos e respostas de erro usados em várias operações.
+Abra `spec/openapi.yaml` no VS Code e siga os `$ref` relativos para navegar até cada arquivo. A rota `/cobv/{txid}` fica em `spec/cobrancas/vencimento/paths/cobv-txid.yaml`. Modelos de cobrança como `CobSolicitada` e `CobVSolicitada` reutilizam `CobBase` de `cobrancas/comum/` com `allOf`. Os callbacks ficam ao lado das operações que os registram.
 
-As pastas de operações reúnem `paths/`, `schemas/`, `requestBodies/` e `examples/` conforme necessário. Por exemplo, `spec/09 - Gerenciamento de cobranças para pagamento imediato/paths/cob-txid.yaml` reúne as operações de `/cob/{txid}`. Os callbacks ficam junto da operação que cadastra a URL de notificação. Componentes como paginação, tributos e OAuth2 ficam em `compartilhado/`.
+Para adicionar um modelo ou uma operação, crie o arquivo YAML no domínio e registre um único `$ref` para ele na chave pública correspondente em `spec/openapi.yaml`. Use caminhos relativos até os componentes registrados. Em `info.x-pix-descricao`, a ordem dos arquivos Markdown define o texto de abertura publicado no Redoc.
 
-Use `$ref` para reutilizar componentes entre seções ou apontar para um exemplo inteiro em `examples`. Para inserir o conteúdo de um exemplo em outro, escreva `x-pix-exemplo: nomeDoExemplo` como a única chave do objeto a substituir. Durante o bundle, o Redocly substitui esse objeto pelo `value` do exemplo registrado em `spec/openapi.yaml`. Por exemplo, `- x-pix-exemplo: pixResponse1` insere um Pix em uma lista sem duplicar seus dados nas fontes.
+O [plano de modularização](docs/plano-modularizacao-spec.md) registra a revisão do Bacen usada na migração e os comandos para repetir a comparação byte a byte.
 
 ### Execução local (padrão)
 
@@ -73,6 +71,7 @@ Depois de editar `spec/`, gere o contrato, confira a montagem e gere a documenta
 ```bash
 npm run bundle
 npm run check:bundle
+npm run lint:structure
 npm run build:docs
 ```
 
@@ -100,45 +99,39 @@ Para visualizar pelo Docker, execute na raiz:
 
 Abra [http://localhost:8000](http://localhost:8000). O container acompanha as alterações da pasta `spec/` do repositório e monta a prévia com a mesma atualização automática. O contrato em uso pela prévia fica disponível em [http://localhost:8000/openapi.yaml](http://localhost:8000/openapi.yaml).
 
-### Editar os exemplos de `GET /pix` no VS Code
+### Editar os exemplos de GET /pix no VS Code
 
-Na pasta de exemplos de Pix recebidos, edite `pixResponse1.yaml`, `pixResponse2.yaml` ou `pixResponse3.yaml` para alterar os dados de um Pix. Em `getPix1.yaml`, `value.pix` define quais exemplos aparecem na lista. Ao adicionar ou remover itens, ajuste a paginação. Use `npm run preview:docs` para conferir os exemplos já expandidos e rode `npm run bundle` antes de abrir o PR.
+Os arquivos `pixResponse1.yaml`, `pixResponse2.yaml` e `pixResponse3.yaml` em `spec/pix-recebidos/examples/` descrevem exemplos individuais. No exemplo de lista `getPix1.yaml`, o Bacen usa objetos com `allOf` e `$ref` dentro de `value.pix`. Essas chaves são publicadas como dados do exemplo. Em uma revisão futura que adote uma lista de objetos Pix completos, atualize também os campos de paginação.
+
+Alguns editores tentam resolver `$ref` em dados de exemplo como se fossem referências da especificação. Para verificar a resolução no contrato publicado, execute `npm run lint:structure` após gerar o bundle.
 
 ### Validação do contrato e pendências existentes
 
 O [guia de testes](tests/README.md) descreve as validações de contrato e quando adicionar testes de requisição.
 
-A validação usa o lint do Redocly e a comparação de compatibilidade do oasdiff nos PRs. Para executar o lint localmente:
+O quality gate verifica a estrutura e a resolução de referências com `npm run lint:structure`. Em PRs, o oasdiff também compara a compatibilidade com a base. Para executar as regras adicionais do Redocly localmente:
 
 ```bash
 npm run lint
 ```
 
-As regras e os exemplos da especificação original foram mantidos. Por isso, o Redocly pode apontar inconsistências herdadas. A geração não aplica correções a essas regras.
+As regras e os exemplos da especificação original foram mantidos. Por isso, o Redocly pode apontar inconsistências herdadas. O lint adicional aponta o escopo OAuth2 com grafia divergente em `PUT /webhookcobv`.
 
 Por enquanto, cinco regras estão desativadas em `redocly.yaml`: rotas idênticas, propriedades obrigatórias sem definição, variáveis de servidor sem definição e exemplos inválidos nos modelos e nos corpos das mensagens. Problemas dessas categorias ficam ignorados enquanto as regras estiverem desativadas.
 
-Quando solicitado, `npm run lint` executa diretamente o Redocly com as regras habilitadas em `redocly.yaml`, salva o relatório em `reports/lint.json` e retorna erro se elas identificarem erros no contrato. Para exibir os resultados no terminal, execute `npm run lint:full`.
+Para executar essas regras, `npm run lint` executa diretamente o Redocly com as regras habilitadas em `redocly.yaml`, salva o relatório em `reports/lint.json` e retorna erro se elas identificarem erros no contrato. Para exibir os resultados no terminal, execute `npm run lint:full`.
 
-Nos workflows, a opção `run_lint` é desativada por padrão. Marque **Executar lint do contrato com Redocly** na execução manual pelo GitHub para ativá-la. A conferência do arquivo da raiz contra as fontes é feita pelo quality gate.
+Nos workflows, a opção `run_lint` é desativada por padrão. Marque **Executar lint do contrato com Redocly** na execução manual pelo GitHub para ativá-la. A estrutura e a correspondência com as fontes são verificadas em toda execução do quality gate.
 
 Para retomar uma regra, altere sua severidade de `off` para `error` em `redocly.yaml`. Os erros identificados por ela passarão a reprovar o lint, inclusive os já existentes no contrato.
 
 ### Geração automática e publicação
 
-`quality-gate.yml` confere o arquivo gerado e executa o lint quando `run_lint` estiver habilitado. Nos PRs, o `oasdiff` gera um relatório de compatibilidade em português, disponível no resumo da execução e no artefato `contract-reports`. Esse relatório apoia a aprovação do gestor; mudanças de compatibilidade são revisadas conforme o versionamento e as regras da API Pix.
+`quality-gate.yml` confere o arquivo gerado, valida a estrutura e executa as demais regras de lint quando `run_lint` estiver habilitado. Nos PRs, o `oasdiff` gera um relatório de compatibilidade em português, disponível no resumo da execução e no artefato `contract-reports`. Esse relatório apoia a aprovação do gestor; mudanças de compatibilidade são revisadas conforme o versionamento e as regras da API Pix.
 
 A comparação usa o commit exato da base do PR. Se ele não estiver no checkout, o workflow busca apenas esse commit, com profundidade 1 e sem tags.
 
-#### Migração das correções de CPF e webhook
-
-A branch corrige o padrão de CPF para `^\d{11}$`, aceitando uma string composta por exatamente 11 dígitos. O padrão anterior, `/^\d{11}$/`, continha barras delimitadoras no valor do schema. Atualize clientes, validadores e testes que tenham copiado o padrão anterior. O oasdiff sinaliza a mudança como aviso em cada parâmetro ou propriedade que usa o schema.
-
-Em `PUT /webhookcobv`, solicite o escopo OAuth2 `webhookcobv.write`. A grafia anterior no endpoint era `webhookcobV.write`, mas o esquema OAuth2 declarava apenas a grafia em minúsculas. Atualize o cliente e as permissões no servidor de autorização antes de usar o contrato corrigido. O oasdiff classifica essa correção como quebra de compatibilidade para clientes que dependiam do nome anterior.
-
-Essas alterações permanecem no relatório enquanto a base comparada contiver os valores anteriores. O workflow publica o relatório para revisão e não bloqueia o PR por alterações de compatibilidade.
-
-A cada push na `master`, `generate-openapi.yml` gera o `openapi.yaml`, disponibiliza o artefato `openapi-contract` e grava um commit com o arquivo atualizado, quando houver diferenças. O lint é executado somente quando `run_lint` estiver habilitado na execução manual. O push do contrato usa o `GITHUB_TOKEN` com permissão de escrita, sem aprovação do gestor, e é recusado se a branch remota avançar durante a execução.
+A cada push na `master`, `generate-openapi.yml` gera o `openapi.yaml`, disponibiliza o artefato `openapi-contract` e grava um commit com o arquivo atualizado, quando houver diferenças. A validação estrutural é obrigatória. As demais regras são executadas quando `run_lint` estiver habilitado na execução manual. O push do contrato usa o `GITHUB_TOKEN` com permissão de escrita, sem aprovação do gestor, e é recusado se a branch remota avançar durante a execução.
 
 A publicação fica em `publish-docs.yml`. Após uma execução de **Gerar OpenAPI** na `master` terminar com sucesso, o evento `workflow_run` inicia esse workflow separado. Ele usa o mesmo commit das ferramentas da geração e baixa o artefato `openapi-contract` daquela execução, gera o Redoc e publica na branch `gh-pages`. Uma geração que falhar ou for cancelada não publica a documentação. A página está disponível em [https://luismatheus.github.io/pix-api/](https://luismatheus.github.io/pix-api/).
 

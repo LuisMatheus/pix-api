@@ -1,13 +1,14 @@
 import { execFile } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { watch } from 'node:fs';
-import { mkdir, mkdtemp, readFile, realpath, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
+import { bundle, specRoot } from './bundle.mjs';
 
 const runNode = promisify(execFile);
-const spec = await realpath('spec');
+const spec = await realpath(specRoot);
 await mkdir('site', { recursive: true });
 let preview;
 let timer;
@@ -47,9 +48,7 @@ async function rebuild() {
     const directory = await mkdtemp(join('site', '.preview-'));
     try {
       const contract = join(directory, 'bundle.yaml');
-      await runNode(process.execPath, [
-        'node_modules/@redocly/cli/bin/cli.js', 'bundle', 'spec/openapi.yaml', '--output', contract,
-      ], { env: { ...process.env, REDOCLY_TELEMETRY: 'off' } });
+      await writeFile(contract, bundle());
       await runNode(process.execPath, ['scripts/build-docs.mjs', contract, directory]);
       const [html, yaml] = await Promise.all([
         readFile(join(directory, 'index.html'), 'utf8'), readFile(join(directory, 'openapi.yaml')),
