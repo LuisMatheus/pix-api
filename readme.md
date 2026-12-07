@@ -89,11 +89,11 @@ O Redoc usa o mesmo gerador da publicação. Os scripts do Redoc são carregados
 
 #### Organizar o menu do Redoc
 
-O [mapa de navegação](docs/redoc/navegacao.yaml) define o perfil padrão. `por-assunto` agrupa as operações em cobranças e pagamentos, recorrências e autorizações, QR Codes e locations, e webhooks. Use `jornadas` para navegar pelo fluxo de trabalho ou `endpoints` para usar as tags originais da API.
+O [mapa de navegação](docs/redoc/navegacao.yaml) usa `endpoints` como padrão. O menu segue as tags originais da API na mesma ordem da branch `estudo/estrutura-por-tags`. Use `jornadas` para navegar pelo fluxo de trabalho ou `por-assunto` para reunir operações por tema.
 
 ```bash
 PIX_DOCS_PERFIL=jornadas npm run preview:docs
-PIX_DOCS_PERFIL=endpoints npm run build:docs
+PIX_DOCS_PERFIL=por-assunto npm run build:docs
 ```
 
 Para colocar Webhooks no topo, mova seu bloco para o início da lista `grupos` do perfil. Para definir outra organização, adicione um perfil em `perfis`, inclua cada tag em um grupo e indique o nome em `perfilPadrao`. A prévia acompanha as alterações no mapa. A organização do menu é aplicada ao HTML, e o download oferece o contrato original.
