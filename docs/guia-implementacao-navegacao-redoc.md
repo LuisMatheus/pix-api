@@ -1,5 +1,7 @@
 # Guia de implementação dos perfis de navegação do Redoc
 
+Os perfis foram implementados. Use o [mapa de navegação](redoc/navegacao.yaml) para editar as vistas. O padrão adotado é `por-assunto`. As etapas abaixo registram o plano original e os testes da transformação.
+
 Implemente uma forma de escolher a organização do menu do Redoc editando um arquivo YAML. A primeira entrega deve oferecer dois perfis. Em `endpoints`, o leitor encontra as operações pelas tags atuais da API. Em `jornadas`, ele começa por uma tarefa, como “Cobrança com vencimento”, e encontra no mesmo grupo a cobrança, seu payload, os lotes e seu webhook.
 
 ## Como a solução deve funcionar

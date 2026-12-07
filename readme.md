@@ -87,6 +87,17 @@ Abra [http://localhost:8000](http://localhost:8000). A prévia gera a documenta�
 
 O Redoc usa o mesmo gerador da publicação. Os scripts do Redoc são carregados pela CDN da Redocly. Para atualizar o `openapi.yaml` versionado, execute `npm run bundle`.
 
+#### Organizar o menu do Redoc
+
+O [mapa de navegação](docs/redoc/navegacao.yaml) define o perfil padrão. `por-assunto` agrupa as operações em cobranças e pagamentos, recorrências e autorizações, QR Codes e locations, e webhooks. Use `jornadas` para navegar pelo fluxo de trabalho ou `endpoints` para usar as tags originais da API.
+
+```bash
+PIX_DOCS_PERFIL=jornadas npm run preview:docs
+PIX_DOCS_PERFIL=endpoints npm run build:docs
+```
+
+Para colocar Webhooks no topo, mova seu bloco para o início da lista `grupos` do perfil. Para definir outra organização, adicione um perfil em `perfis`, inclua cada tag em um grupo e indique o nome em `perfilPadrao`. A prévia acompanha as alterações no mapa. A organização do menu é aplicada ao HTML, e o download oferece o contrato original.
+
 `check:bundle` confere se o arquivo da raiz corresponde aos módulos atuais em `spec/`.
 
 Se preferir gerar o contrato pelo Docker, execute `./scripts/docker-tools.sh bundle`. O script usa as dependências de `package-lock.json` em um container temporário e grava o `openapi.yaml` no computador.
@@ -97,7 +108,7 @@ Para visualizar pelo Docker, execute na raiz:
 ./scripts/docker-tools.sh preview:docs
 ```
 
-Abra [http://localhost:8000](http://localhost:8000). O container acompanha as alterações da pasta `spec/` do repositório e monta a prévia com a mesma atualização automática. O contrato em uso pela prévia fica disponível em [http://localhost:8000/openapi.yaml](http://localhost:8000/openapi.yaml).
+Abra [http://localhost:8000](http://localhost:8000). O container acompanha as alterações de `spec/` e de `docs/redoc/navegacao.yaml`. Para escolher outro perfil ao iniciar, use, por exemplo, `PIX_DOCS_PERFIL=jornadas ./scripts/docker-tools.sh preview:docs`. O contrato em uso pela prévia fica disponível em [http://localhost:8000/openapi.yaml](http://localhost:8000/openapi.yaml).
 
 ### Editar os exemplos de GET /pix no VS Code
 

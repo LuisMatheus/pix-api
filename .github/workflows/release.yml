@@ -37,7 +37,11 @@ jobs:
       - name: Validar estrutura e referências
         run: npm run lint:structure
       - name: Gerar documentação Redoc
-        run: npm run build:docs
+        env:
+          RELEASE_TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          tag_url=$(node -p 'encodeURIComponent(process.env.RELEASE_TAG)')
+          PIX_DOCS_DOWNLOAD_URL="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/$tag_url/spec.yaml" npm run build:docs
       - name: Gerar changelog do contrato em português
         id: changelog
         env:
