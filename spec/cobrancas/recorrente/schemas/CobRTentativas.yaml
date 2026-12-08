@@ -10,8 +10,8 @@ properties:
       required: ["dataLiquidacao", "tipo", "endToEndId", "status","atualizacao"]
       properties:
         dataLiquidacao:
-          type: "string"
-          format: "date"
+          allOf:
+            - $ref: "../../../comum/datas/schemas/Data.yaml"
           description: "Data prevista para liquidação da cobrança. Trata-se de uma data, no formato `YYYY-MM-DD`, segundo ISO 8601."
           example: "2023-04-01"
         tipo:

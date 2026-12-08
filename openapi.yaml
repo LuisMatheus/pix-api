@@ -1973,8 +1973,8 @@ paths:
         in: "query"
         description: "Data de pagamento pretendida. Trata-se de uma data, no formato `YYYY-MM-DD`, segundo ISO 8601."
         schema:
-          type: "string"
-          format: "date"
+          allOf:
+            - $ref: "#/components/schemas/Data"
           example: "2021-04-01"
     get:
       tags:
@@ -3066,8 +3066,8 @@ paths:
         required: true
         description: "Data prevista para liquidação da ordem de pagamento correspondente. Trata-se de uma data, no formato `YYYY-MM-DD`, segundo ISO 8601."
         schema:
-          type: "string"
-          format: "date"
+          allOf:
+            - $ref: "#/components/schemas/Data"
           example: "2023-04-01"
     post:
       tags:
@@ -5899,8 +5899,8 @@ components:
       required: ["dataDeVencimento"]
       properties:
         dataDeVencimento:
-          type: "string"
-          format: "date"
+          allOf:
+            - $ref: "#/components/schemas/Data"
           title: "Data de vencimento da cobrança"
           description: "Trata-se de uma data, no formato `YYYY-MM-DD`, segundo ISO 8601. É a data de vencimento da cobrança. A cobrança pode ser honrada até esse dia, inclusive, em qualquer horário do dia."
           example: "2020-04-01"
@@ -6155,8 +6155,8 @@ components:
                           data:
                             title: "Data limite para o desconto absoluto da cobrança"
                             description: 'Descontos por pagamento antecipado, com data fixa. Matriz com até três elementos, sendo que cada elemento é composto por um par "data e valorPerc", para estabelecer descontos percentuais ou absolutos, até aquela data de pagamento. Trata-se de uma data, no formato `YYYY-MM-DD`, segundo ISO 8601. A data de desconto obrigatoriamente deverá ser menor ou igual à data de vencimento da cobrança.'
-                            type: "string"
-                            format: "date"
+                            allOf:
+                              - $ref: "#/components/schemas/Data"
                             example: "2020-04-01"
                       - properties:
                           valorPerc:
@@ -7028,11 +7028,7 @@ components:
               description: "Informações sobre calendário da recorrência"
               properties:
                 dataInicial:
-                  type: "string"
-                  format: "date"
-                  title: "Data estimada de primeiro pagamento."
-                  description: "Trata-se de uma data, no formato `YYYY-MM-DD`, segundo ISO 8601. Data estimada de primeiro pagamento."
-                  example: "2023-04-01"
+                  $ref: "#/components/schemas/DataInicialRecorrencia"
         - $ref: "#/components/schemas/RecAtivacaoSolicitada"
     RecNotification:
       type: "object"
@@ -7249,6 +7245,12 @@ components:
       title: "Convênio"
       description: "Convênio entre usuário e participante recebedor."
       maxLength: 60
+    DataInicialRecorrencia:
+      allOf:
+        - $ref: "#/components/schemas/Data"
+      title: "Data estimada de primeiro pagamento."
+      description: "Trata-se de uma data, no formato `YYYY-MM-DD`, segundo ISO 8601. Data estimada de primeiro pagamento."
+      example: "2023-04-01"
     RecBase:
       title: "Recorrência Base"
       type: "object"
@@ -7287,14 +7289,10 @@ components:
           description: "Informações sobre calendário da recorrência"
           properties:
             dataInicial:
-              type: "string"
-              format: "date"
-              title: "Data estimada de primeiro pagamento."
-              description: "Trata-se de uma data, no formato `YYYY-MM-DD`, segundo ISO 8601. Data estimada de primeiro pagamento."
-              example: "2023-04-01"
+              $ref: "#/components/schemas/DataInicialRecorrencia"
             dataFinal:
-              type: "string"
-              format: "date"
+              allOf:
+                - $ref: "#/components/schemas/Data"
               title: "Data final da vigência."
               description: "Campo opcional que deve ser preenchido para autorizações com vigência pré-definida, devendo ser compatível com os valores informados em tipoFrequencia e a dataInicialRecorrencia. Não deve ser preenchido para autorizações por tempo indeterminado. Trata-se de uma data, no formato `YYYY-MM-DD`, segundo ISO 8601."
               example: "2023-04-01"
@@ -7882,8 +7880,8 @@ components:
             required: ["dataLiquidacao", "tipo", "endToEndId", "status","atualizacao"]
             properties:
               dataLiquidacao:
-                type: "string"
-                format: "date"
+                allOf:
+                  - $ref: "#/components/schemas/Data"
                 description: "Data prevista para liquidação da cobrança. Trata-se de uma data, no formato `YYYY-MM-DD`, segundo ISO 8601."
                 example: "2023-04-01"
               tipo:
@@ -8106,8 +8104,8 @@ components:
           description: ""
           properties:
             dataDeVencimento:
-              type: "string"
-              format: "date"
+              allOf:
+                - $ref: "#/components/schemas/Data"
               title: "Data de vencimento da cobrança"
               description: "Trata-se de uma data, no formato `YYYY-MM-DD`, segundo ISO 8601. É a data de vencimento da cobrança."
               example: "2023-04-01"
@@ -9935,9 +9933,12 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/Violacao"
-    DataCriacao:
+    Data:
       type: "string"
       format: "date"
+    DataCriacao:
+      allOf:
+        - $ref: "#/components/schemas/Data"
       title: "Data de Criação"
       description: "Data de criação do registro, no formato `YYYY-MM-DD`."
     DataHoraCriacao:

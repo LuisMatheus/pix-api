@@ -543,6 +543,8 @@ components:
       $ref: "recorrencias/identidade/schemas/RecId.yaml"
     Convenio:
       $ref: "recorrencias/schemas/Convenio.yaml"
+    DataInicialRecorrencia:
+      $ref: "recorrencias/schemas/DataInicialRecorrencia.yaml"
     RecBase:
       $ref: "recorrencias/schemas/RecBase.yaml"
     SolicRecId:
@@ -733,6 +735,8 @@ components:
       $ref: "comum/erros/schemas/Violacao.yaml"
     Problema:
       $ref: "comum/erros/schemas/Problema.yaml"
+    Data:
+      $ref: "comum/datas/schemas/Data.yaml"
     DataCriacao:
       $ref: "comum/datas/schemas/DataCriacao.yaml"
     DataHoraCriacao:

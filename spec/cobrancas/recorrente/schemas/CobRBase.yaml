@@ -15,8 +15,8 @@ properties:
     description: ""
     properties:
       dataDeVencimento:
-        type: "string"
-        format: "date"
+        allOf:
+          - $ref: "../../../comum/datas/schemas/Data.yaml"
         title: "Data de vencimento da cobrança"
         description: "Trata-se de uma data, no formato `YYYY-MM-DD`, segundo ISO 8601. É a data de vencimento da cobrança."
         example: "2023-04-01"

@@ -1,4 +1,4 @@
-type: "string"
-format: "date"
+allOf:
+  - $ref: "Data.yaml"
 title: "Data de Criação"
 description: "Data de criação do registro, no formato `YYYY-MM-DD`."
