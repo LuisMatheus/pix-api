@@ -1,3 +1,8 @@
+servers:
+  - url: https://pix.example.com
+    description: Servidor de Produção
+  - url: https://pix-h.example.com
+    description: Servidor de Homologação
 parameters:
   - name: "idRec"
     in: "path"

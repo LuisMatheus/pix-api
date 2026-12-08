@@ -1,3 +1,5 @@
 rules:
   struct: error
   no-unresolved-refs: error
+  no-identical-paths: error
+  no-undefined-server-variable: error

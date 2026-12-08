@@ -2,9 +2,9 @@ type: "object"
 required: ["valor"]
 properties:
   valor:
-    type: "string"
+    allOf:
+      - $ref: "../../../comum/valores/schemas/ValorDecimal.yaml"
     title: "Valor"
-    pattern: "\\d{1,10}\\.\\d{2}"
     description: "Valor solicitado para devolução. A soma dos valores de todas as devolucões não podem ultrapassar o valor total do Pix."
   natureza:
     $ref: "DevolucaoSolicitadaNatureza.yaml"

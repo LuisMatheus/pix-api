@@ -3,9 +3,9 @@ title: "Valor da cobrança com vencimento"
 description: "Valores monetários."
 properties:
   original:
-    type: "string"
+    allOf:
+      - $ref: "../../../comum/valores/schemas/ValorDecimal.yaml"
     title: "Valor"
-    pattern: "\\d{1,10}\\.\\d{2}"
     description: "Valor original da cobrança."
   multa:
     type: "object"
@@ -23,10 +23,10 @@ properties:
           ##### Modalidade da multa, conforme tabela de domínios.
           <table><tr><th>Descrição</th><th>Domínio</th></tr><tr><td>Valor Fixo</td><td>1</td></tr><tr><td>Percentual</td><td>2</td></tr></table>
       valorPerc:
-        type: "string"
+        allOf:
+          - $ref: "../../../comum/valores/schemas/ValorDecimal.yaml"
         title: "Valor da multa absoluta"
         description: 'Multa do documento em valor absoluto ou percentual, conforme "valor.multa.modalidade".'
-        pattern: "\\d{1,10}\\.\\d{2}"
   juros:
     type: "object"
     required: ["modalidade", "valorPerc"]
@@ -43,9 +43,9 @@ properties:
           ##### Modalidade de juros, conforme tabela de domínios.
           <table><tr><th>Descrição</th><th>Domínio</th></tr><tr><td>Valor (dias corridos)</td><td>1</td></tr><tr><td>Percentual ao dia (dias corridos)</td><td>2</td></tr><tr><td>Percentual ao mês (dias corridos)</td><td>3</td></tr><tr><td>Percentual ao ano (dias corridos)</td><td>4</td></tr><tr><td>Valor (dias úteis)</td><td>5</td></tr><tr><td>Percentual ao dia (dias úteis)</td><td>6</td></tr><tr><td>Percentual ao mês (dias úteis)</td><td>7</td></tr><tr><td>Percentual ao ano (dias úteis)</td><td>8</td></tr></table>
       valorPerc:
-        type: "string"
+        allOf:
+          - $ref: "../../../comum/valores/schemas/ValorDecimal.yaml"
         title: "Valor"
-        pattern: "\\d{1,10}\\.\\d{2}"
   abatimento:
     title: "Abatimento aplicado"
     required: ["modalidade", "valorPerc"]
@@ -61,10 +61,10 @@ properties:
           ##### Modalidade de abatimentos, conforme tabela de domínios.
           <table><tr><th>Descrição</th><th>Domínio</th></tr><tr><td>Valor Fixo</td><td>1</td></tr><tr><td>Percentual</td><td>2</td></tr></table>
       valorPerc:
-        type: "string"
+        allOf:
+          - $ref: "../../../comum/valores/schemas/ValorDecimal.yaml"
         title: "Abatimentos"
         description: "Abatimentos ou outras deduções aplicadas ao documento, em valor absoluto ou percentual do valor original do documento."
-        pattern: "\\d{1,10}\\.\\d{2}"
   desconto:
     title: "Descontos aplicados"
     required: ["modalidade"]
@@ -104,16 +104,16 @@ properties:
                       example: "2020-04-01"
                 - properties:
                     valorPerc:
-                      type: "string"
+                      allOf:
+                        - $ref: "../../../comum/valores/schemas/ValorDecimal.yaml"
                       title: "Valor do desconto absoluto"
                       description: "Desconto em valor absoluto ou percentual por dia, útil ou corrido, conforme valor.desconto.modalidade"
-                      pattern: "\\d{1,10}\\.\\d{2}"
       - type: "object"
         required: ["valorPerc"]
         properties:
           valorPerc:
-            type: "string"
+            allOf:
+              - $ref: "../../../comum/valores/schemas/ValorDecimal.yaml"
             title: "Abatimentos"
             description: "Abatimentos ou outras deduções aplicadas ao documento, em valor absoluto ou percentual do valor original do documento."
-            pattern: "\\d{1,10}\\.\\d{2}"
 

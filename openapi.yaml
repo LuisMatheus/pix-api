@@ -1080,7 +1080,12 @@ paths:
           $ref: "#/components/responses/AcessoNegado"
         "503":
           $ref: "#/components/responses/ServicoIndisponivel"
-  "/cobv/{txid}":
+  "/api/cobv/{txid}":
+    servers:
+      - url: https://pix.example.com
+        description: Servidor de Produção
+      - url: https://pix-h.example.com
+        description: Servidor de Homologação
     parameters:
       - name: "txid"
         in: "path"
@@ -1901,6 +1906,9 @@ paths:
       servers:
         - url: https://{fdqnPSPRecebedor}/{endpointOpcional}
           variables:
+            endpointOpcional:
+              default: ''
+              description: Prefixo opcional do PSP, por exemplo qr/v2, sem barras nas extremidades.
             fdqnPSPRecebedor:
               default: example.com
               description: Endpoint base para que os usuários devedores possam acessar o payload JSON que representa a cobrança imediata.
@@ -1979,6 +1987,9 @@ paths:
       servers:
         - url: https://{fdqnPSPRecebedor}/{endpointOpcional}
           variables:
+            endpointOpcional:
+              default: ''
+              description: Prefixo opcional do PSP, por exemplo qr/v2, sem barras nas extremidades.
             fdqnPSPRecebedor:
               default: example.com
               description: Endpoint base para que os usuários devedores possam acessar o payload JSON que representa a cobrança com vencimento.
@@ -2042,6 +2053,9 @@ paths:
       servers:
         - url: https://{fdqnPSPRecebedor}/{endpointOpcional}
           variables:
+            endpointOpcional:
+              default: ''
+              description: Prefixo opcional do PSP, por exemplo qr/v2, sem barras nas extremidades.
             fdqnPSPRecebedor:
               default: example.com
               description: Endpoint base para que os usuários devedores possam acessar o payload JSON que representa a recorrência.
@@ -2483,7 +2497,7 @@ paths:
       description: |
         Endpoint para configuração do serviço de notificações acerca de cobranças recorrentes. Somente cobranças recorrentes associadas ao usuário recebedor serão notificadas.
       security:
-        - OAuth2: [webhookcobV.write]
+        - OAuth2: [webhookcobv.write]
       requestBody:
         $ref: "#/components/requestBodies/WebhookCobVConfigBody"
       responses:
@@ -2551,7 +2565,12 @@ paths:
           $ref: "#/components/responses/NaoEncontrado"
         "503":
           $ref: "#/components/responses/ServicoIndisponivel"
-  "/rec/{idRec}":
+  "/api/rec/{idRec}":
+    servers:
+      - url: https://pix.example.com
+        description: Servidor de Produção
+      - url: https://pix-h.example.com
+        description: Servidor de Homologação
     parameters:
       - name: "idRec"
         in: "path"
@@ -5346,6 +5365,9 @@ components:
                 items:
                   $ref: "#/components/schemas/CobVNotification"
   schemas:
+    ValorDecimal:
+      type: string
+      pattern: '\d{1,10}\.\d{2}'
     TxId:
       type: "string"
       title: "Id da Transação"
@@ -5885,8 +5907,8 @@ components:
           title: "Tempo de vida da cobrança, especificado em segundos."
           description: |
             Tempo de vida da cobrança, especificado em segundos a partir da data de criação (Calendario.criacao)
-          example: "3600"
-          default: "86400"
+          example: 3600
+          default: 86400
     CobDataDeVencimento:
       type: "object"
       title: "Data de Vencimento"
@@ -6054,9 +6076,9 @@ components:
       description: "Valores monetários."
       properties:
         original:
-          type: "string"
+          allOf:
+            - $ref: "#/components/schemas/ValorDecimal"
           title: "Valor"
-          pattern: "\\d{1,10}\\.\\d{2}"
           description: "Valor original da cobrança."
         multa:
           type: "object"
@@ -6074,10 +6096,10 @@ components:
                 ##### Modalidade da multa, conforme tabela de domínios.
                 <table><tr><th>Descrição</th><th>Domínio</th></tr><tr><td>Valor Fixo</td><td>1</td></tr><tr><td>Percentual</td><td>2</td></tr></table>
             valorPerc:
-              type: "string"
+              allOf:
+                - $ref: "#/components/schemas/ValorDecimal"
               title: "Valor da multa absoluta"
               description: 'Multa do documento em valor absoluto ou percentual, conforme "valor.multa.modalidade".'
-              pattern: "\\d{1,10}\\.\\d{2}"
         juros:
           type: "object"
           required: ["modalidade", "valorPerc"]
@@ -6094,9 +6116,9 @@ components:
                 ##### Modalidade de juros, conforme tabela de domínios.
                 <table><tr><th>Descrição</th><th>Domínio</th></tr><tr><td>Valor (dias corridos)</td><td>1</td></tr><tr><td>Percentual ao dia (dias corridos)</td><td>2</td></tr><tr><td>Percentual ao mês (dias corridos)</td><td>3</td></tr><tr><td>Percentual ao ano (dias corridos)</td><td>4</td></tr><tr><td>Valor (dias úteis)</td><td>5</td></tr><tr><td>Percentual ao dia (dias úteis)</td><td>6</td></tr><tr><td>Percentual ao mês (dias úteis)</td><td>7</td></tr><tr><td>Percentual ao ano (dias úteis)</td><td>8</td></tr></table>
             valorPerc:
-              type: "string"
+              allOf:
+                - $ref: "#/components/schemas/ValorDecimal"
               title: "Valor"
-              pattern: "\\d{1,10}\\.\\d{2}"
         abatimento:
           title: "Abatimento aplicado"
           required: ["modalidade", "valorPerc"]
@@ -6112,10 +6134,10 @@ components:
                 ##### Modalidade de abatimentos, conforme tabela de domínios.
                 <table><tr><th>Descrição</th><th>Domínio</th></tr><tr><td>Valor Fixo</td><td>1</td></tr><tr><td>Percentual</td><td>2</td></tr></table>
             valorPerc:
-              type: "string"
+              allOf:
+                - $ref: "#/components/schemas/ValorDecimal"
               title: "Abatimentos"
               description: "Abatimentos ou outras deduções aplicadas ao documento, em valor absoluto ou percentual do valor original do documento."
-              pattern: "\\d{1,10}\\.\\d{2}"
         desconto:
           title: "Descontos aplicados"
           required: ["modalidade"]
@@ -6155,18 +6177,18 @@ components:
                             example: "2020-04-01"
                       - properties:
                           valorPerc:
-                            type: "string"
+                            allOf:
+                              - $ref: "#/components/schemas/ValorDecimal"
                             title: "Valor do desconto absoluto"
                             description: "Desconto em valor absoluto ou percentual por dia, útil ou corrido, conforme valor.desconto.modalidade"
-                            pattern: "\\d{1,10}\\.\\d{2}"
             - type: "object"
               required: ["valorPerc"]
               properties:
                 valorPerc:
-                  type: "string"
+                  allOf:
+                    - $ref: "#/components/schemas/ValorDecimal"
                   title: "Abatimentos"
                   description: "Abatimentos ou outras deduções aplicadas ao documento, em valor absoluto ou percentual do valor original do documento."
-                  pattern: "\\d{1,10}\\.\\d{2}"
 
     CobValor:
       type: "object"
@@ -6174,9 +6196,9 @@ components:
       description: "valores monetários referentes à cobrança."
       properties:
         original:
-          type: "string"
+          allOf:
+            - $ref: "#/components/schemas/ValorDecimal"
           title: "Valor"
-          pattern: "\\d{1,10}\\.\\d{2}"
           description: "Valor original da cobrança."
         modalidadeAlteracao:
           type: "integer"
@@ -6396,9 +6418,9 @@ components:
                   description: "Informações relacionadas ao saque"
                   properties:
                     valor:
-                      type: "string"
+                      allOf:
+                        - $ref: "#/components/schemas/ValorDecimal"
                       title: "Valor do saque"
-                      pattern: "\\d{1,10}\\.\\d{2}"
                       description: "Valor do saque efetuado"
                     modalidadeAlteracao:
                       type: "integer"
@@ -6434,9 +6456,9 @@ components:
                   description: "Informações relacionadas ao troco"
                   properties:
                     valor:
-                      type: "string"
+                      allOf:
+                        - $ref: "#/components/schemas/ValorDecimal"
                       title: "Valor do troco"
-                      pattern: "\\d{1,10}\\.\\d{2}"
                       description: "Valor do troco efetuado"
                     modalidadeAlteracao:
                       type: "integer"
@@ -6467,9 +6489,9 @@ components:
       description: "Todos os campos que indicam valores monetários obedecem ao pattern \\d{1,10}\\.\\d{2}. O separador decimal é o caractere ponto. Não é aplicável utilizar separador de milhar. Exemplos de valores aderentes ao padrão: “1.00”, “123.99”, “123456789.23"
       properties:
         original:
-          type: "string"
+          allOf:
+            - $ref: "#/components/schemas/ValorDecimal"
           title: "Valor"
-          pattern: "\\d{1,10}\\.\\d{2}"
           description: "Valor original da cobrança."
         modalidadeAlteracao:
           type: "integer"
@@ -6689,9 +6711,9 @@ components:
                   description: "Informações relacionadas ao saque"
                   properties:
                     valor:
-                      type: "string"
+                      allOf:
+                        - $ref: "#/components/schemas/ValorDecimal"
                       title: "Valor do saque"
-                      pattern: "\\d{1,10}\\.\\d{2}"
                       description: "Valor do saque efetuado"
                     modalidadeAlteracao:
                       type: "integer"
@@ -6727,9 +6749,9 @@ components:
                   description: "Informações relacionadas ao troco"
                   properties:
                     valor:
-                      type: "string"
+                      allOf:
+                        - $ref: "#/components/schemas/ValorDecimal"
                       title: "Valor do troco"
-                      pattern: "\\d{1,10}\\.\\d{2}"
                       description: "Valor do troco efetuado"
                     modalidadeAlteracao:
                       type: "integer"
@@ -6760,34 +6782,34 @@ components:
       description: "Todos os campos que indicam valores monetários obedecem ao pattern \\d{1,10}\\.\\d{2}. O separador decimal é o caractere ponto. Não é aplicável utilizar separador de milhar. Exemplos de valores aderentes ao padrão: “1.00”, “123.99”, “123456789.23"
       properties:
         original:
-          type: "string"
+          allOf:
+            - $ref: "#/components/schemas/ValorDecimal"
           title: "Valor"
-          pattern: "\\d{1,10}\\.\\d{2}"
           description: "Valor original da cobrança."
         multa:
           title: "Multa aplicada"
           description: "Multa aplicada à cobrança"
-          type: "string"
-          pattern: "\\d{1,10}\\.\\d{2}"
+          allOf:
+            - $ref: "#/components/schemas/ValorDecimal"
         juros:
           title: "Juro aplicado"
           description: "Juro aplicado à cobrança"
-          type: "string"
-          pattern: "\\d{1,10}\\.\\d{2}"
+          allOf:
+            - $ref: "#/components/schemas/ValorDecimal"
         abatimento:
           title: "Abatimento aplicado"
           description: "Abatimento aplicado à cobrança"
-          type: "string"
-          pattern: "\\d{1,10}\\.\\d{2}"
+          allOf:
+            - $ref: "#/components/schemas/ValorDecimal"
         desconto:
           title: "Desconto aplicado"
           description: "Descontos aplicados à cobrança"
-          type: "string"
-          pattern: "\\d{1,10}\\.\\d{2}"
+          allOf:
+            - $ref: "#/components/schemas/ValorDecimal"
         final:
-          type: "string"
+          allOf:
+            - $ref: "#/components/schemas/ValorDecimal"
           title: "Valor final"
-          pattern: "\\d{1,10}\\.\\d{2}"
           description: "Valor final da cobrança."
     RecCompleta:
       type: "object"
@@ -7056,7 +7078,7 @@ components:
     RecNotification:
       type: "object"
       title: "Recorrência Notificada"
-      required: ["idRec","status",atualizacao"]
+      required: ["idRec", "status", "atualizacao"]
       description: "Atributos de Notificação de Recorrência"
       allOf:
         - type: "object"
@@ -7325,13 +7347,13 @@ components:
           type: "object"
           properties:
             valorRec:
-              type: "string"
-              pattern: "\\d{1,10}\\.\\d{2}"
+              allOf:
+                - $ref: "#/components/schemas/ValorDecimal"
               title: "Valor da recorrência"
               description: "Campo opcional, deve ser preenchido apenas quando o valor dos pagamentos for fixo ou não for sujeito a alteração durante a vigência da autorização."
             valorMinimoRecebedor:
-              type: "string"
-              pattern: "\\d{1,10}\\.\\d{2}"
+              allOf:
+                - $ref: "#/components/schemas/ValorDecimal"
               title: "Valor mínimo da recorrência"
               description: "Campo opcional. Valor definido pelo usuário recebedor. Se o usuário pagador atribuir um valor máximo para os pagamentos daquela autorização, ele não poderá ser inferior ao piso definido pelo usuário recebedor. Não pode ser preenchido nas autorizações de valor fixo, ou seja, com campo valor preenchido."
     SolicRecId:
@@ -7683,8 +7705,8 @@ components:
       required: ["valor", "data"]
       properties:
         valor:
-          type: "string"
-          pattern: "\\d{1,10}\\.\\d{2}"
+          allOf:
+            - $ref: "#/components/schemas/ValorDecimal"
           title: "Valor do tributo"
           #description: "Valor do tributo relacionado ao pagamento."
         data:
@@ -7697,8 +7719,8 @@ components:
       required: ["valor"]
       properties:
         valor:
-          type: "string"
-          pattern: "\\d{1,10}\\.\\d{2}"
+          allOf:
+            - $ref: "#/components/schemas/ValorDecimal"
           title: "Valor do tributo"
           #description: "Valor do tributo relacionado ao pagamento."
     ValorLiquidoEstimado:
@@ -7706,9 +7728,9 @@ components:
       title: "Valor estimado da cobrança após recolhimento de CBS e IBS."
       properties:
         valorLiquidoEstimado:
-          type: "string"
+          allOf:
+            - $ref: "#/components/schemas/ValorDecimal"
           title: "Valor Líquido Estimado."
-          pattern: "\\d{1,10}\\.\\d{2}"
           description: |-
             Valor estimado da cobrança após recolhimento de CBS e IBS.
 
@@ -8067,9 +8089,9 @@ components:
               description: "Valor da cobrança recorrente. Deve ser preenchido quando houver informação de tributo preenchida."
               properties:
                 original:
-                  type: "string"
+                  allOf:
+                    - $ref: "#/components/schemas/ValorDecimal"
                   title: "Valor"
-                  pattern: "\\d{1,10}\\.\\d{2}"
                   description: "Valor original da cobrança."
         - type: "object"
           properties:
@@ -8162,9 +8184,9 @@ components:
           description: "Valor da cobrança recorrente"
           properties:
             original:
-              type: "string"
+              allOf:
+                - $ref: "#/components/schemas/ValorDecimal"
               title: "Valor"
-              pattern: "\\d{1,10}\\.\\d{2}"
               description: "Valor original da cobrança."
         ajusteDiaUtil:
           type: "boolean"
@@ -8464,6 +8486,8 @@ components:
         - $ref: "#/components/schemas/DadosRecebedor"
         - type: "object"
           properties:
+            location:
+              description: Localização do payload da cobrança com vencimento.
             loc:
               required: ["id", "txid", "tipoCob", "criacao"]
               allOf:
@@ -9082,9 +9106,9 @@ components:
             - $ref: "#/components/schemas/TxId"
             - pattern: "[a-zA-Z0-9]{1,35}"
         valor:
-          type: "string"
+          allOf:
+            - $ref: "#/components/schemas/ValorDecimal"
           title: "Valor do Pix."
-          pattern: "\\d{1,10}\\.\\d{2}"
           description: "Valor do Pix."
         componentesValor:
           type: "object"
@@ -9281,9 +9305,9 @@ components:
           allOf:
             - $ref: "#/components/schemas/TributoCompletoPix"
         valorLiquido:
-          type: "string"
+          allOf:
+            - $ref: "#/components/schemas/ValorDecimal"
           title: "Valor Líquido do Pix."
-          pattern: "\\d{1,10}\\.\\d{2}"
           description: |-
             Valor líquido do Pix após recolhimento de CBS e IBS.
 
@@ -9301,9 +9325,9 @@ components:
             - $ref: "#/components/schemas/TxId"
             - pattern: "[a-zA-Z0-9]{1,35}"
         valor:
-          type: "string"
+          allOf:
+            - $ref: "#/components/schemas/ValorDecimal"
           title: "Valor do Pix."
-          pattern: "\\d{1,10}\\.\\d{2}"
           description: "Valor do Pix."
         componentesValor:
           type: "object"
@@ -9488,9 +9512,9 @@ components:
           allOf:
             - $ref: "#/components/schemas/TributoCompletoPix"
         valorLiquido:
-          type: "string"
+          allOf:
+            - $ref: "#/components/schemas/ValorDecimal"
           title: "Valor Líquido do Pix."
-          pattern: "\\d{1,10}\\.\\d{2}"
           description: |-
             Valor líquido do Pix após recolhimento de CBS e IBS.
 
@@ -9504,10 +9528,10 @@ components:
           required: ["valor"]
           properties:
             valor:
-              type: "string"
+              allOf:
+                - $ref: "#/components/schemas/ValorDecimal"
               title: "Valor original"
               description: "Valor original do Pix."
-              pattern: "\\d{1,10}\\.\\d{2}"
     PixValorSaque:
       type: "object"
       properties:
@@ -9516,10 +9540,10 @@ components:
           required: ["valor", "modalidadeAgente", "prestadorDoServicoDeSaque"]
           properties:
             valor:
-              type: "string"
+              allOf:
+                - $ref: "#/components/schemas/ValorDecimal"
               title: "Valor do Saque Pix"
               description: "Valor do Saque Pix."
-              pattern: "\\d{1,10}\\.\\d{2}"
             modalidadeAgente:
               type: "string"
               title: "Modalidade do Agente"
@@ -9544,10 +9568,10 @@ components:
           required: ["valor", "modalidadeAgente", "prestadorDoServicoDeSaque"]
           properties:
             valor:
-              type: "string"
+              allOf:
+                - $ref: "#/components/schemas/ValorDecimal"
               title: "Valor do Troco Pix"
               description: "Valor do Troco Pix."
-              pattern: "\\d{1,10}\\.\\d{2}"
             modalidadeAgente:
               type: "string"
               title: "Modalidade do Agente"
@@ -9570,10 +9594,10 @@ components:
           required: ["valor"]
           properties:
             valor:
-              type: "string"
+              allOf:
+                - $ref: "#/components/schemas/ValorDecimal"
               title: "Valor relativo aos juros."
               description: "Valor dos juros."
-              pattern: "\\d{1,10}\\.\\d{2}"
     PixValorMulta:
       type: "object"
       properties:
@@ -9582,10 +9606,10 @@ components:
           required: ["valor"]
           properties:
             valor:
-              type: "string"
+              allOf:
+                - $ref: "#/components/schemas/ValorDecimal"
               title: "Valor relativo a multa."
               description: "Valor da multa."
-              pattern: "\\d{1,10}\\.\\d{2}"
     PixValorDesconto:
       type: "object"
       properties:
@@ -9594,10 +9618,10 @@ components:
           required: ["valor"]
           properties:
             valor:
-              type: "string"
+              allOf:
+                - $ref: "#/components/schemas/ValorDecimal"
               title: "Valor relativo a desconto."
               description: "Valor do desconto."
-              pattern: "\\d{1,10}\\.\\d{2}"
     PixValorAbatimento:
       type: "object"
       properties:
@@ -9606,10 +9630,10 @@ components:
           required: ["valor"]
           properties:
             valor:
-              type: "string"
+              allOf:
+                - $ref: "#/components/schemas/ValorDecimal"
               title: "Valor relativo a abatimento."
               description: "Valor do abatimento."
-              pattern: "\\d{1,10}\\.\\d{2}"
     Devolucao:
       type: "object"
       title: "Devolução"
@@ -9626,9 +9650,9 @@ components:
           minLength: 32
           maxLength: 32
         valor:
-          type: "string"
+          allOf:
+            - $ref: "#/components/schemas/ValorDecimal"
           title: "Valor a devolver."
-          pattern: "\\d{1,10}\\.\\d{2}"
           description: "Valor a devolver."
         natureza:
           $ref: "#/components/schemas/DevolucaoNatureza"
@@ -9681,9 +9705,9 @@ components:
           minLength: 32
           maxLength: 32
         valor:
-          type: "string"
+          allOf:
+            - $ref: "#/components/schemas/ValorDecimal"
           title: "Valor a devolver."
-          pattern: "\\d{1,10}\\.\\d{2}"
           description: "Valor a devolver."
         natureza:
           $ref: "#/components/schemas/DevolucaoNaturezaPixAutomatico"
@@ -9725,9 +9749,9 @@ components:
       required: ["valor"]
       properties:
         valor:
-          type: "string"
+          allOf:
+            - $ref: "#/components/schemas/ValorDecimal"
           title: "Valor"
-          pattern: "\\d{1,10}\\.\\d{2}"
           description: "Valor solicitado para devolução. A soma dos valores de todas as devolucões não podem ultrapassar o valor total do Pix."
         natureza:
           $ref: "#/components/schemas/DevolucaoSolicitadaNatureza"

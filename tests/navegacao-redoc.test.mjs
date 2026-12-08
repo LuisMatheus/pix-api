@@ -9,6 +9,16 @@ import { diretorioNavegacao, organizarContrato, selecionarPerfil } from '../scri
 const config = parse(readFileSync(join(diretorioNavegacao, 'navegacao.yaml'), 'utf8'));
 const contrato = parse(bundle());
 
+test('as rotas de gestão usam a mesma base HTTP das respectivas coleções', () => {
+  for (const [colecao, parametro] of [['/cobv', '{txid}'], ['/rec', '{idRec}']]) {
+    const chave = `/api${colecao}/${parametro}`;
+    const servidores = contrato.paths[chave].servers;
+    const esperadas = (contrato.paths[colecao].servers ?? contrato.servers)
+      .map(({ url }) => `${url.replace(/\/$/, '')}${colecao}/${parametro}`);
+    assert.deepEqual(servidores.map(({ url }) => `${url.replace(/\/$/, '')}${chave}`), esperadas);
+  }
+});
+
 test('seleciona o perfil padrão ou uma opção do ambiente', () => {
   assert.equal(selecionarPerfil(config), config.perfilPadrao);
   assert.equal(selecionarPerfil(config, 'endpoints'), 'endpoints');
@@ -29,7 +39,7 @@ test('as duas vistas preservam operações, callbacks e conteúdo do contrato', 
   assert.deepEqual(jornadas['x-tagGroups'], config.perfis.jornadas.grupos.map(({ nome, tags }) => ({ name: nome, tags })));
   assert.deepEqual(jornadas.paths['/{pixUrlAccessToken}'].get.tags, ['PayloadImediata']);
   assert.deepEqual(jornadas.paths['/cobv/{pixUrlAccessToken}'].get.tags, ['PayloadVencimento']);
-  assert.deepEqual(jornadas.paths['/cobv/{txid}'].get.tags, ['CobV']);
+  assert.deepEqual(jornadas.paths['/api/cobv/{txid}'].get.tags, ['CobV']);
   assert.ok(!jornadas.tags.some(tag => tag.name === 'CobPayload'));
   delete jornadas['x-tagGroups'];
   jornadas.tags = original.tags;

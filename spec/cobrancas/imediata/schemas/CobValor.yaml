@@ -3,9 +3,9 @@ title: "Valor da cobrança imediata"
 description: "valores monetários referentes à cobrança."
 properties:
   original:
-    type: "string"
+    allOf:
+      - $ref: "../../../comum/valores/schemas/ValorDecimal.yaml"
     title: "Valor"
-    pattern: "\\d{1,10}\\.\\d{2}"
     description: "Valor original da cobrança."
   modalidadeAlteracao:
     type: "integer"
@@ -225,9 +225,9 @@ properties:
             description: "Informações relacionadas ao saque"
             properties:
               valor:
-                type: "string"
+                allOf:
+                  - $ref: "../../../comum/valores/schemas/ValorDecimal.yaml"
                 title: "Valor do saque"
-                pattern: "\\d{1,10}\\.\\d{2}"
                 description: "Valor do saque efetuado"
               modalidadeAlteracao:
                 type: "integer"
@@ -263,9 +263,9 @@ properties:
             description: "Informações relacionadas ao troco"
             properties:
               valor:
-                type: "string"
+                allOf:
+                  - $ref: "../../../comum/valores/schemas/ValorDecimal.yaml"
                 title: "Valor do troco"
-                pattern: "\\d{1,10}\\.\\d{2}"
                 description: "Valor do troco efetuado"
               modalidadeAlteracao:
                 type: "integer"

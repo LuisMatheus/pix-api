@@ -21,6 +21,36 @@ for (const { pointer, problems } of inventory.values()) {
 const { schemas, examples } = contract.components;
 const pixSchema = schemas.Pix;
 const idSchema = resolveComponent(contract, pixSchema.properties.endToEndId);
+const valorPix = pixSchema.properties.valor.allOf[0];
+const valorDecimal = resolveComponent(contract, valorPix);
+
+test('o valor do Pix usa o formato decimal compartilhado', () => {
+  assert.equal(valorPix.$ref, '#/components/schemas/ValorDecimal');
+  assert.equal(valorDecimal.type, 'string');
+  assert.equal(typeof valorDecimal.pattern, 'string');
+  const decimal = new RegExp(valorDecimal.pattern);
+  assert.match('12.30', decimal);
+  assert.doesNotMatch('12,30', decimal);
+  assert.doesNotMatch('12.3', decimal);
+});
+
+test('o formato decimal tem uma única definição nos modelos', () => {
+  function verificar(schema, caminho) {
+    if (schema.pattern === valorDecimal.pattern) {
+      assert.equal(caminho, 'ValorDecimal', `Use uma referência a ValorDecimal em ${caminho}`);
+    }
+    for (const [nome, campo] of Object.entries(schema.properties ?? {})) {
+      verificar(campo, `${caminho}.${nome}`);
+    }
+    for (const chave of ['items', 'additionalProperties', 'not']) {
+      if (typeof schema[chave] === 'object') verificar(schema[chave], `${caminho}.${chave}`);
+    }
+    for (const chave of ['allOf', 'oneOf', 'anyOf']) {
+      (schema[chave] ?? []).forEach((campo, i) => verificar(campo, `${caminho}.${chave}[${i}]`));
+    }
+  }
+  for (const [nome, schema] of Object.entries(schemas)) verificar(schema, nome);
+});
 
 test('referências literais das listas oficiais apontam para os exemplos esperados', () => {
   const listas = [
@@ -57,7 +87,7 @@ async function checkPix(t, value) {
   assert.equal(typeof value.endToEndId, 'string');
   assert.match(value.endToEndId, new RegExp(idSchema.pattern));
   assert.equal(typeof value.valor, 'string');
-  assert.match(value.valor, new RegExp(pixSchema.properties.valor.pattern));
+  assert.match(value.valor, new RegExp(valorDecimal.pattern));
   await t.test('comprimento do endToEndId', (lengthTest) => {
     const { length } = value.endToEndId;
     const valid = length >= idSchema.minLength && length <= idSchema.maxLength;

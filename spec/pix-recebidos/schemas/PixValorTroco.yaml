@@ -5,10 +5,10 @@ properties:
     required: ["valor", "modalidadeAgente", "prestadorDoServicoDeSaque"]
     properties:
       valor:
-        type: "string"
+        allOf:
+          - $ref: "../../comum/valores/schemas/ValorDecimal.yaml"
         title: "Valor do Troco Pix"
         description: "Valor do Troco Pix."
-        pattern: "\\d{1,10}\\.\\d{2}"
       modalidadeAgente:
         type: "string"
         title: "Modalidade do Agente"

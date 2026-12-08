@@ -9,9 +9,9 @@ properties:
       - $ref: "../../comum/identificacao/schemas/TxId.yaml"
       - pattern: "[a-zA-Z0-9]{1,35}"
   valor:
-    type: "string"
+    allOf:
+      - $ref: "../../comum/valores/schemas/ValorDecimal.yaml"
     title: "Valor do Pix."
-    pattern: "\\d{1,10}\\.\\d{2}"
     description: "Valor do Pix."
   componentesValor:
     type: "object"
@@ -208,9 +208,9 @@ properties:
     allOf:
       - $ref: "../../tributos/schemas/TributoCompletoPix.yaml"
   valorLiquido:
-    type: "string"
+    allOf:
+      - $ref: "../../comum/valores/schemas/ValorDecimal.yaml"
     title: "Valor Líquido do Pix."
-    pattern: "\\d{1,10}\\.\\d{2}"
     description: |-
       Valor líquido do Pix após recolhimento de CBS e IBS.
 

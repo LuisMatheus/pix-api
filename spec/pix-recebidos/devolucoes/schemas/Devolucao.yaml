@@ -13,9 +13,9 @@ properties:
     minLength: 32
     maxLength: 32
   valor:
-    type: "string"
+    allOf:
+      - $ref: "../../../comum/valores/schemas/ValorDecimal.yaml"
     title: "Valor a devolver."
-    pattern: "\\d{1,10}\\.\\d{2}"
     description: "Valor a devolver."
   natureza:
     $ref: "DevolucaoNatureza.yaml"

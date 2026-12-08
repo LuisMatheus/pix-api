@@ -23,9 +23,9 @@ allOf:
         description: "Valor da cobrança recorrente. Deve ser preenchido quando houver informação de tributo preenchida."
         properties:
           original:
-            type: "string"
+            allOf:
+              - $ref: "../../../comum/valores/schemas/ValorDecimal.yaml"
             title: "Valor"
-            pattern: "\\d{1,10}\\.\\d{2}"
             description: "Valor original da cobrança."
   - type: "object"
     properties:

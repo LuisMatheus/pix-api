@@ -31,6 +31,8 @@ allOf:
   - $ref: "../../../comum/identificacao/schemas/DadosRecebedor.yaml"
   - type: "object"
     properties:
+      location:
+        description: Localização do payload da cobrança com vencimento.
       loc:
         required: ["id", "txid", "tipoCob", "criacao"]
         allOf:

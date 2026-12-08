@@ -27,9 +27,9 @@ properties:
     description: "Valor da cobrança recorrente"
     properties:
       original:
-        type: "string"
+        allOf:
+          - $ref: "../../../comum/valores/schemas/ValorDecimal.yaml"
         title: "Valor"
-        pattern: "\\d{1,10}\\.\\d{2}"
         description: "Valor original da cobrança."
   ajusteDiaUtil:
     type: "boolean"

@@ -100,7 +100,7 @@ paths:
     $ref: "cobrancas/imediata/paths/cob-txid.yaml"
   "/cob":
     $ref: "cobrancas/imediata/paths/cob.yaml"
-  "/cobv/{txid}":
+  "/api/cobv/{txid}":
     $ref: "cobrancas/vencimento/paths/cobv-txid.yaml"
   "/cobv":
     $ref: "cobrancas/vencimento/paths/cobv.yaml"
@@ -144,7 +144,7 @@ paths:
     $ref: "webhooks/cobranca-imediata/paths/webhookcob.yaml"
   "/webhookcobv":
     $ref: "webhooks/cobranca-vencimento/paths/webhookcobv.yaml"
-  "/rec/{idRec}":
+  "/api/rec/{idRec}":
     $ref: "recorrencias/paths/rec-idRec.yaml"
   "/rec":
     $ref: "recorrencias/paths/rec.yaml"
@@ -425,6 +425,8 @@ components:
     WebhookCobVBody:
       $ref: "webhooks/cobranca-vencimento/requestBodies/WebhookCobVBody.yaml"
   schemas:
+    ValorDecimal:
+      $ref: "comum/valores/schemas/ValorDecimal.yaml"
     TxId:
       $ref: "comum/identificacao/schemas/TxId.yaml"
     EndToEndId:
