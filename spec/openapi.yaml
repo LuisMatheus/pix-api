@@ -525,6 +525,12 @@ components:
       $ref: "cobrancas/comum/schemas/CobCriacao.yaml"
     CobVValor:
       $ref: "cobrancas/vencimento/schemas/CobVValor.yaml"
+    ModalidadeAlteracao:
+      $ref: "cobrancas/imediata/schemas/ModalidadeAlteracao.yaml"
+    ModalidadeAlteracaoSaque:
+      $ref: "cobrancas/imediata/schemas/ModalidadeAlteracaoSaque.yaml"
+    ModalidadeAlteracaoTroco:
+      $ref: "cobrancas/imediata/schemas/ModalidadeAlteracaoTroco.yaml"
     CobValor:
       $ref: "cobrancas/imediata/schemas/CobValor.yaml"
     CobPayloadValor:
@@ -711,6 +717,10 @@ components:
       $ref: "cobrancas/recorrente/schemas/PixAutomatico.yaml"
     PixValorOriginal:
       $ref: "pix-recebidos/schemas/PixValorOriginal.yaml"
+    ModalidadeAgenteSaque:
+      $ref: "comum/identificacao/schemas/ModalidadeAgenteSaque.yaml"
+    ModalidadeAgenteTroco:
+      $ref: "comum/identificacao/schemas/ModalidadeAgenteTroco.yaml"
     PrestadorDoServicoDeSaque:
       $ref: "comum/identificacao/schemas/PrestadorDoServicoDeSaque.yaml"
     PixValorSaque:

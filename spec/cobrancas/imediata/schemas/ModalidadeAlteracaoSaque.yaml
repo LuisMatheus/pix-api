@@ -1,0 +1,7 @@
+type: "integer"
+format: "int32"
+minimum: 0
+maximum: 1
+default: 0
+title: "Modalidade de alteração do saque"
+description: "Modalidade de alteração de valor do saque. Quando não preenchido o valor assumido é o 0 (zero)."

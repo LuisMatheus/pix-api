@@ -8,12 +8,7 @@ properties:
     title: "Valor"
     description: "Valor original da cobrança."
   modalidadeAlteracao:
-    type: "integer"
-    format: "int32"
-    minimum: 0
-    maximum: 1
-    title: "Modalidade de alteração"
-    description: "Trata-se de um campo que determina se o valor final do documento pode ser alterado pelo pagador. Na ausência desse campo, assume-se que não se pode alterar o valor do documento de cobrança, ou seja, assume-se o valor 0. Se o campo estiver presente e com valor 1, então está determinado que o valor final da cobrança pode ter seu valor alterado pelo pagador."
+    $ref: "ModalidadeAlteracao.yaml"
   retirada:
     description: |
       É uma estrutura opcional relacionada ao conceito de recebimento de numerário. Apenas um agrupamento por vez é permitido, quando há `saque` não há `troco` e vice-versa. 
@@ -230,24 +225,9 @@ properties:
                 title: "Valor do saque"
                 description: "Valor do saque efetuado"
               modalidadeAlteracao:
-                type: "integer"
-                format: "int32"
-                minimum: 0
-                maximum: 1
-                default: 0
-                title: "Modalidade de alteração do saque"
-                description: "Modalidade de alteração de valor do saque. Quando não preenchido o valor assumido é o 0 (zero)."
+                $ref: "ModalidadeAlteracaoSaque.yaml"
               modalidadeAgente:
-                type: "string"
-                title: "Modalidade do Agente"
-                description: |
-                  ##### Modalidade do Agente
-                  <table><tr><th>SIGLA</th><th>Descrição</th></tr><tr><td>AGTEC</td><td>Agente Estabelecimento Comercial</td></tr><tr><td>AGTOT</td><td>Agente Outra Espécie de Pessoa Jurídica ou Correspondente no País</td></tr><tr><td>AGPSS</td><td>Em desuso. Utilizar <b>AGFSS</b>.</td></tr><tr><td>AGFSS</td><td>Agente Facilitador de Serviço de Saque</td></tr></table>
-                enum:
-                  - "AGTEC"
-                  - "AGTOT"
-                  - "AGPSS"
-                  - "AGFSS"
+                $ref: "../../../comum/identificacao/schemas/ModalidadeAgenteSaque.yaml"
               prestadorDoServicoDeSaque:
                 $ref: "../../../comum/identificacao/schemas/PrestadorDoServicoDeSaque.yaml"
       - type: "object"
@@ -265,21 +245,8 @@ properties:
                 title: "Valor do troco"
                 description: "Valor do troco efetuado"
               modalidadeAlteracao:
-                type: "integer"
-                format: "int32"
-                minimum: 0
-                maximum: 1
-                default: 0
-                title: "Modalidade de alteração do troco"
-                description: "Modalidade de alteração de valor do troco. Quando não preenchido o valor assumido é o 0 (zero)."
+                $ref: "ModalidadeAlteracaoTroco.yaml"
               modalidadeAgente:
-                type: "string"
-                title: "Modalidade do Agente"
-                description: |
-                  ##### Modalidade do Agente
-                  <table><tr><th>SIGLA</th><th>Descrição</th></tr><tr><td>AGTEC</td><td>Agente Estabelecimento Comercial</td></tr><tr><td>AGTOT</td><td>Agente Outra Espécie de Pessoa Jurídica ou Correspondente no País</td></tr></table>
-                enum:
-                  - "AGTEC"
-                  - "AGTOT"
+                $ref: "../../../comum/identificacao/schemas/ModalidadeAgenteTroco.yaml"
               prestadorDoServicoDeSaque:
                 $ref: "../../../comum/identificacao/schemas/PrestadorDoServicoDeSaque.yaml"
