@@ -10,4 +10,4 @@ properties:
     items:
       allOf:
         - $ref: "CobVCompleta.yaml"
-        - required: ["status", "txid", "idCob"]
+        - required: ["status", "txid"]

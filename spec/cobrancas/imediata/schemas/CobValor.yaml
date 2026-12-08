@@ -211,6 +211,9 @@ properties:
     type: "object"
     oneOf:
       - type: "object"
+        required: ["saque"]
+        not:
+          required: ["troco"]
         properties:
           saque:
             type: "object"
@@ -231,6 +234,9 @@ properties:
               prestadorDoServicoDeSaque:
                 $ref: "../../../comum/identificacao/schemas/PrestadorDoServicoDeSaque.yaml"
       - type: "object"
+        required: ["troco"]
+        not:
+          required: ["saque"]
         properties:
           troco:
             type: "object"

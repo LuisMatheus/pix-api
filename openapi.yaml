@@ -5645,7 +5645,6 @@ components:
             - $ref: "#/components/schemas/DadosComplementaresPessoa"
     DadosRecebedor:
       type: "object"
-      required: ["logradouro", "cidade", "uf", "cep"]
       properties:
         recebedor:
           description: "O objeto recebedor organiza as informações sobre o credor da cobrança."
@@ -6421,6 +6420,9 @@ components:
           type: "object"
           oneOf:
             - type: "object"
+              required: ["saque"]
+              not:
+                required: ["troco"]
               properties:
                 saque:
                   type: "object"
@@ -6441,6 +6443,9 @@ components:
                     prestadorDoServicoDeSaque:
                       $ref: "#/components/schemas/PrestadorDoServicoDeSaque"
             - type: "object"
+              required: ["troco"]
+              not:
+                required: ["saque"]
               properties:
                 troco:
                   type: "object"
@@ -8899,7 +8904,7 @@ components:
           items:
             allOf:
               - $ref: "#/components/schemas/CobVCompleta"
-              - required: ["status", "txid", "idCob"]
+              - required: ["status", "txid"]
     CobsConsultadas:
       type: "object"
       title: "Cobranças imediatas consultadas"
@@ -8913,7 +8918,7 @@ components:
           items:
             allOf:
               - $ref: "#/components/schemas/CobCompleta"
-              - required: ["status", "txid", "idCob"]
+              - required: ["status", "txid"]
     CobsRConsultadas:
       type: "object"
       title: "Cobranças recorrentes consultadas"
@@ -9747,7 +9752,7 @@ components:
     PixConsultados:
       type: "object"
       title: "Pix Consultados"
-      required: ["parametros", "cobs"]
+      required: ["parametros", "pix"]
       properties:
         parametros:
           $ref: "#/components/schemas/ParametrosConsultaPix"

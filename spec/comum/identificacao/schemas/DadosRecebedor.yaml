@@ -1,5 +1,4 @@
 type: "object"
-required: ["logradouro", "cidade", "uf", "cep"]
 properties:
   recebedor:
     description: "O objeto recebedor organiza as informações sobre o credor da cobrança."
