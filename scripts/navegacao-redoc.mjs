@@ -1,6 +1,6 @@
 import { fileURLToPath } from 'node:url';
 
-export const diretorioNavegacao = fileURLToPath(new URL('../docs/redoc/', import.meta.url));
+export const diretorioNavegacao = fileURLToPath(new URL('../spec/redoc/', import.meta.url));
 const metodos = ['get', 'put', 'post', 'delete', 'options', 'head', 'patch', 'trace'];
 const texto = value => typeof value === 'string' && value.trim().length > 0;
 const mapa = value => value !== null && typeof value === 'object' && !Array.isArray(value);

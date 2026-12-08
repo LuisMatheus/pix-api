@@ -10,7 +10,7 @@ Executa ferramentas do contrato em um container Docker temporário.
 Comandos:
   bundle        Gera o openapi.yaml da raiz a partir dos arquivos em spec/.
   check:bundle  Confere se o openapi.yaml corresponde às fontes em spec/.
-  preview:docs  Serve o Redoc em http://localhost:8000 e acompanha spec/ e docs/redoc/.
+  preview:docs  Serve o Redoc em http://localhost:8000 e acompanha spec/.
   lint          Valida as regras ativas e gera um relatório JSON no container.
   lint:full     Exibe no terminal os resultados das regras ativas.
   lint:structure  Confere a estrutura e as referências do contrato.
@@ -72,8 +72,6 @@ docker run --rm "$@" \
         cp /input/package.json /input/package-lock.json /input/redocly*.yaml .
         cp -R /input/scripts /input/tests .
         ln -s /input/spec spec
-        mkdir docs
-        ln -s /input/docs/redoc docs/redoc
         npm ci --ignore-scripts --no-audit --no-fund
         if [ "$1" = preview:docs ]; then
             exec node scripts/preview-docs.mjs

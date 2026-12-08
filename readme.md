@@ -48,19 +48,20 @@ spec/
   tributos/
   comum/
   documentacao/
+  redoc/
 ```
 
 Abra `spec/openapi.yaml` no VS Code e siga os `$ref` relativos para navegar até cada arquivo. A rota `/cobv/{txid}` fica em `spec/cobrancas/vencimento/paths/cobv-txid.yaml`. Modelos de cobrança como `CobSolicitada` e `CobVSolicitada` reutilizam `CobBase` de `cobrancas/comum/` com `allOf`. Os callbacks ficam ao lado das operações que os registram.
 
 Para adicionar um modelo ou uma operação, crie o arquivo YAML no domínio e registre um único `$ref` para ele na chave pública correspondente em `spec/openapi.yaml`. Use caminhos relativos até os componentes registrados. Em `info.x-pix-descricao`, a ordem dos arquivos Markdown define o texto de abertura publicado no Redoc.
 
-O [plano de modularização](docs/plano-modularizacao-spec.md) registra a revisão do Bacen usada na migração e os comandos para repetir a comparação byte a byte.
-
-Os campos como `Pix.valor` e `CobValor.original` compartilham o tipo `ValorDecimal`. Veja como reutilizá-lo e quais campos podem seguir o mesmo padrão no [roteiro de reuso de valor](docs/roteiro-reuso-de-valor.md).
+Campos como `Pix.valor` e `CobValor.original` reutilizam [ValorDecimal](spec/comum/valores/schemas/ValorDecimal.yaml).
 
 ### Execução local (padrão)
 
 O fluxo padrão é executar os comandos diretamente no terminal, na raiz do repositório. Use Node.js 22.22.2, npm 10 ou superior e Git. Geração, documentação e validação usam o mesmo ambiente Node.js.
+
+O [guia dos scripts](scripts/README.md) descreve os arquivos e os comandos disponíveis.
 
 Prepare as dependências:
 
@@ -91,7 +92,7 @@ O Redoc usa o mesmo gerador da publicação. Os scripts do Redoc são carregados
 
 #### Organizar o menu do Redoc
 
-O [mapa de navegação](docs/redoc/navegacao.yaml) usa `endpoints` como padrão. O menu segue as tags originais da API na mesma ordem da branch `estudo/estrutura-por-tags`. Use `jornadas` para navegar pelo fluxo de trabalho ou `por-assunto` para reunir operações por tema.
+O [mapa de navegação](spec/redoc/navegacao.yaml) usa `endpoints` como padrão. O menu segue as tags originais da API na mesma ordem da branch `estudo/estrutura-por-tags`. Use `jornadas` para navegar pelo fluxo de trabalho ou `por-assunto` para reunir operações por tema.
 
 ```bash
 PIX_DOCS_PERFIL=jornadas npm run preview:docs
@@ -110,7 +111,7 @@ Para visualizar pelo Docker, execute na raiz:
 ./scripts/docker-tools.sh preview:docs
 ```
 
-Abra [http://localhost:8000](http://localhost:8000). O container acompanha as alterações de `spec/` e de `docs/redoc/navegacao.yaml`. Para escolher outro perfil ao iniciar, use, por exemplo, `PIX_DOCS_PERFIL=jornadas ./scripts/docker-tools.sh preview:docs`. O contrato em uso pela prévia fica disponível em [http://localhost:8000/openapi.yaml](http://localhost:8000/openapi.yaml).
+Abra [http://localhost:8000](http://localhost:8000). O container acompanha as alterações de `spec/`, incluindo o mapa de navegação. Para escolher outro perfil ao iniciar, use, por exemplo, `PIX_DOCS_PERFIL=jornadas ./scripts/docker-tools.sh preview:docs`. O contrato em uso pela prévia fica disponível em [http://localhost:8000/openapi.yaml](http://localhost:8000/openapi.yaml).
 
 ### Editar os exemplos de GET /pix no VS Code
 

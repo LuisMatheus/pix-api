@@ -18,6 +18,18 @@ Para rodar as mesmas suítes pelo Docker, execute os comandos abaixo na raiz. O 
 ./scripts/docker-tools.sh test:request
 ```
 
+## Arquivos da suíte
+
+| Arquivo | O que verifica ou fornece |
+| --- | --- |
+| [bundle.test.mjs](bundle.test.mjs) | Preservação da ordem, da formatação e dos exemplos ao montar o contrato. |
+| [navegacao-redoc.test.mjs](navegacao-redoc.test.mjs) | Seleção de perfis, agrupamento de tags e preservação das operações e dos callbacks. |
+| [unit.test.mjs](unit.test.mjs) | Conformidade dos exemplos com os esquemas e regras de CPF, Pix, valores e paginação. |
+| [request.test.mjs](request.test.mjs) | Transporte HTTP de exemplos de operações e callbacks usando um servidor local. |
+| [contract.mjs](contract.mjs) e [examples.mjs](examples.mjs) | Carregamento do contrato, resolução de referências e descoberta dos casos exercitados pelas suítes. |
+
+Para localizar outros comandos do projeto, veja o [guia dos scripts](../scripts/README.md).
+
 ## Testes unitários
 
 O Redocly valida cada exemplo associado a um schema. A saída informa o caminho do exemplo e marca como `TODO` os que divergem do schema. Exemplos nomeados sem uma associação a schema são conferidos como dados do contrato. A suíte também verifica CPF, identificador Pix, valor e paginação. Os casos conhecidos do original com CPF delimitado por barras, identificadores de 34 caracteres e total incorreto na lista Pix aparecem como `TODO`.

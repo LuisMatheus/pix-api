@@ -6,11 +6,9 @@ import { createServer } from 'node:http';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
 import { bundle, specRoot } from './bundle.mjs';
-import { diretorioNavegacao } from './navegacao-redoc.mjs';
 
 const runNode = promisify(execFile);
 const spec = await realpath(specRoot);
-const navegacao = await realpath(diretorioNavegacao);
 await mkdir('site', { recursive: true });
 let preview;
 let timer;
@@ -76,8 +74,6 @@ async function rebuild() {
 const initialPage = withReload('<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Prévia da API Pix</title><body>Aguardando a primeira compilação. Confira o terminal para ver eventuais erros.</body></html>', '');
 const watcher = watch(spec, { recursive: true }, scheduleBuild);
 watcher.on('error', error => console.error('Não foi possível monitorar spec/:', error.message));
-const configWatcher = watch(navegacao, scheduleBuild);
-configWatcher.on('error', error => console.error('Não foi possível monitorar docs/redoc/:', error.message));
 
 createServer((request, response) => {
   const path = request.url.split('?')[0];
