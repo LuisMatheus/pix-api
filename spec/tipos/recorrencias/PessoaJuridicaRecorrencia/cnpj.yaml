@@ -1,4 +1,0 @@
-allOf:
-  - $ref: "../../comum/identificacao/IdentificadorCNPJ.yaml"
-title: "CNPJ"
-description: "CNPJ do usuário."

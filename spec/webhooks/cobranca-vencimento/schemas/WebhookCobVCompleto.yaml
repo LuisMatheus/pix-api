@@ -5,4 +5,4 @@ properties:
   webhookUrl:
     $ref: "../../../tipos/webhooks/cobranca-vencimento/WebhookCobVCompleto/webhookUrl.yaml"
   criacao:
-    $ref: "../../../tipos/webhooks/cobranca-vencimento/WebhookCobVCompleto/criacao.yaml"
+    $ref: "../../../tipos/webhooks/comum/CriacaoWebhook.yaml"

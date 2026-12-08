@@ -1,3 +1,0 @@
-allOf:
-  - $ref: "../../comum/identificacao/IdentificadorCPF.yaml"
-description: "CPF"

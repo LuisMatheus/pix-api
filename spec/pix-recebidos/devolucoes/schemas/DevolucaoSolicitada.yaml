@@ -6,4 +6,4 @@ properties:
   natureza:
     $ref: "../../../tipos/enums/pix-recebidos/devolucoes/DevolucaoSolicitadaNatureza.yaml"
   descricao:
-    $ref: "../../../tipos/pix-recebidos/devolucoes/DevolucaoSolicitada/descricao.yaml"
+    $ref: "../../../tipos/pix-recebidos/devolucoes/DadosDevolucao.yaml#/Descricao"

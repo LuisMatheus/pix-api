@@ -468,11 +468,11 @@ components:
     PessoaJuridicaRecorrencia:
       $ref: "recorrencias/schemas/PessoaJuridicaRecorrencia.yaml"
     IdentificadorCPF:
-      $ref: "tipos/comum/identificacao/IdentificadorCPF.yaml"
+      $ref: "tipos/comum/identificacao/Documentos.yaml#/CPF"
     CPF:
       $ref: "comum/identificacao/schemas/CPF.yaml"
     IdentificadorCNPJ:
-      $ref: "tipos/comum/identificacao/IdentificadorCNPJ.yaml"
+      $ref: "tipos/comum/identificacao/Documentos.yaml#/CNPJ"
     CNPJ:
       $ref: "comum/identificacao/schemas/CNPJ.yaml"
     DadosComplementaresPessoa:

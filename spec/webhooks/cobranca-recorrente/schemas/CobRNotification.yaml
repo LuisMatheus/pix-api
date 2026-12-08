@@ -23,7 +23,7 @@ allOf:
         description: "Valor da cobrança recorrente. Deve ser preenchido quando houver informação de tributo preenchida."
         properties:
           original:
-            $ref: "../../../tipos/webhooks/cobranca-recorrente/CobRNotification/valor.original.yaml"
+            $ref: "../../../tipos/cobrancas/comum/ValorOriginalCobranca.yaml"
   - type: "object"
     properties:
       tributo:

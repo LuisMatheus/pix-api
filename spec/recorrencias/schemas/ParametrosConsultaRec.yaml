@@ -8,9 +8,9 @@ properties:
   fim:
     $ref: "../../tipos/recorrencias/ParametrosConsultaRec/fim.yaml"
   cpf:
-    $ref: "../../tipos/recorrencias/ParametrosConsultaRec/cpf.yaml"
+    $ref: "../../tipos/comum/identificacao/Documentos.yaml#/FiltroCpfDoDevedor"
   cnpj:
-    $ref: "../../tipos/recorrencias/ParametrosConsultaRec/cnpj.yaml"
+    $ref: "../../tipos/comum/identificacao/Documentos.yaml#/FiltroCnpjDoDevedor"
   locationPresente:
     type: "boolean"
     description: "Filtro pela existência de location vinculada."

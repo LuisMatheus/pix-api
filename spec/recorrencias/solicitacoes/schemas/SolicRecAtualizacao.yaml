@@ -11,6 +11,6 @@ properties:
       required: ["status", "data"]
       properties:
         status:
-          $ref: "../../../tipos/enums/recorrencias/solicitacoes/SolicRecAtualizacao/atualizacao.items.status.yaml"
+          $ref: "../../../tipos/enums/recorrencias/solicitacoes/StatusSolicitacaoRecorrencia.yaml"
         data:
           $ref: "../../../tipos/recorrencias/solicitacoes/SolicRecAtualizacao/atualizacao.items.data.yaml"

@@ -5991,28 +5991,31 @@ components:
       required: ["conta", "ispbParticipante"]
       properties:
         conta:
-          type: "string"
+          allOf:
+            - type: "string"
+              maxLength: 20
           title: "Conta do Usuário Pagador"
           description: "Número da conta do usuário pagador."
-          maxLength: 20
         ispbParticipante:
           allOf:
             - $ref: "#/components/schemas/IspbParticipante"
           title: "ISPB do usuário pagador."
           description: "ISPB do usuário pagador."
         agencia:
-          type: "string"
+          allOf:
+            - type: "string"
+              maxLength: 4
           title: "Agência do Usuário Pagador"
           description: "Número da agência do usuário pagador."
-          maxLength: 4
     DadosBancariosRecebedor:
       type: "object"
       required: ["conta", "tipoConta"]
       properties:
         conta:
-          type: "string"
+          allOf:
+            - type: "string"
+              maxLength: 20
           description: "Número da conta do usuário recebedor."
-          maxLength: 20
         tipoConta:
           type: "string"
           title: "Tipo da conta do usuário recebedor"
@@ -6022,9 +6025,10 @@ components:
             - "POUPANCA"
             - "PAGAMENTO"
         agencia:
-          type: "string"
+          allOf:
+            - type: "string"
+              maxLength: 4
           description: "Número da agência do usuário recebedor."
-          maxLength: 4
     DadosPagadorRec:
       type: "object"
       title: "Dados do Pagador"
@@ -6168,15 +6172,17 @@ components:
       title: "Informações de Agência e Conta"
       properties:
         agencia:
-          type: "string"
+          allOf:
+            - type: "string"
+              maxLength: 4
           title: "Agência"
           description: "Número da agência do usuário."
-          maxLength: 4
         conta:
-          type: "string"
+          allOf:
+            - type: "string"
+              maxLength: 20
           title: "Conta Corrente"
           description: "Número da conta do usuário."
-          maxLength: 20
     InfoBaseChave:
       type: "object"
       required: ["tipo", "chave"]
@@ -9849,8 +9855,8 @@ components:
         descricao:
           type: "string"
           title: "Mensagem ao pagador relativa à devolução."
-          maxLength: 140
           description: "O campo `descricao`, opcional, determina um texto a ser apresentado ao pagador contendo informações sobre a devolução. Esse texto será preenchido, na pacs.004, pelo PSP do recebedor, no campo RemittanceInformation. O tamanho do campo na pacs.004 está limitado a 140 caracteres."
+          maxLength: 140
         horario:
           $ref: "#/components/schemas/HorarioDevolucao"
         status:
@@ -9887,8 +9893,8 @@ components:
         descricao:
           type: "string"
           title: "Mensagem ao pagador relativa à devolução."
-          maxLength: 140
           description: "O campo `descricao`, opcional, determina um texto a ser apresentado ao pagador contendo informações sobre a devolução. Esse texto será preenchido, na pacs.004, pelo PSP do recebedor, no campo RemittanceInformation. O tamanho do campo na pacs.004 está limitado a 140 caracteres."
+          maxLength: 140
         horario:
           $ref: "#/components/schemas/HorarioDevolucao"
         status:

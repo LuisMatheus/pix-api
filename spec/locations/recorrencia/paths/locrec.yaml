@@ -12,7 +12,7 @@ post:
       headers:
         location:
           schema:
-            $ref: "../../../tipos/locations/recorrencia/locrec/post.responses.201.headers.location.yaml"
+            $ref: "../../../tipos/locations/comum/DadosLocation.yaml#/CabecalhoLocationCriada"
       content:
         "application/json":
           schema:

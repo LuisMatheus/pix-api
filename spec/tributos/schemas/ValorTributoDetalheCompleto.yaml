@@ -3,7 +3,7 @@ title: "Informação completa do valor do tributo"
 required: ["valor", "data"]
 properties:
   valor:
-    $ref: "../../tipos/tributos/ValorTributoDetalheCompleto/valor.yaml"
+    $ref: "../../tipos/tributos/ValorTributo.yaml"
     #description: "Valor do tributo relacionado ao pagamento."
   data:
     $ref: "../../tipos/tributos/ValorTributoDetalheCompleto/data.yaml"

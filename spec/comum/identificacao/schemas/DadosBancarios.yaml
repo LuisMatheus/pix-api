@@ -2,8 +2,14 @@ type: "object"
 required: ["conta", "ispbParticipante"]
 properties:
   conta:
-    $ref: "../../../tipos/comum/identificacao/DadosBancarios/conta.yaml"
+    allOf:
+      - $ref: "../../../tipos/comum/identificacao/ContaBancaria.yaml#/Conta"
+    title: "Conta do Usuário Pagador"
+    description: "Número da conta do usuário pagador."
   ispbParticipante:
     $ref: "../../../tipos/comum/identificacao/DadosBancarios/ispbParticipante.yaml"
   agencia:
-    $ref: "../../../tipos/comum/identificacao/DadosBancarios/agencia.yaml"
+    allOf:
+      - $ref: "../../../tipos/comum/identificacao/ContaBancaria.yaml#/Agencia"
+    title: "Agência do Usuário Pagador"
+    description: "Número da agência do usuário pagador."

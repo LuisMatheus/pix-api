@@ -8,4 +8,4 @@ properties:
   location:
     $ref: "../../../tipos/locations/recorrencia/PayloadLocationRecGerada/location.yaml"
   criacao:
-    $ref: "../../../tipos/locations/recorrencia/PayloadLocationRecGerada/criacao.yaml"
+    $ref: "../../../tipos/locations/comum/DadosLocation.yaml#/Criacao"

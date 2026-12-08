@@ -1,4 +1,0 @@
-type: "string"
-title: "Status do registro da cobrança"
-enum:
-  - "REMOVIDA_PELO_USUARIO_RECEBEDOR"

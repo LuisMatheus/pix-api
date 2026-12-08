@@ -7,14 +7,14 @@ properties:
   rtrId:
     $ref: "../../../tipos/pix-recebidos/devolucoes/RtrId.yaml"
   valor:
-    $ref: "../../../tipos/pix-recebidos/devolucoes/Devolucao/valor.yaml"
+    $ref: "../../../tipos/pix-recebidos/devolucoes/DadosDevolucao.yaml#/Valor"
   natureza:
     $ref: "../../../tipos/enums/pix-recebidos/devolucoes/DevolucaoNatureza.yaml"
   descricao:
-    $ref: "../../../tipos/pix-recebidos/devolucoes/Devolucao/descricao.yaml"
+    $ref: "../../../tipos/pix-recebidos/devolucoes/DadosDevolucao.yaml#/Descricao"
   horario:
     $ref: "HorarioDevolucao.yaml"
   status:
     $ref: "../../../tipos/enums/pix-recebidos/devolucoes/DevolucaoStatus.yaml"
   motivo:
-    $ref: "../../../tipos/pix-recebidos/devolucoes/Devolucao/motivo.yaml"
+    $ref: "../../../tipos/pix-recebidos/devolucoes/DadosDevolucao.yaml#/Motivo"

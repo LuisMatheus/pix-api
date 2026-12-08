@@ -3,6 +3,6 @@ required: ["cpf", "nome"]
 title: "Pessoa Física"
 properties:
   cpf:
-    $ref: "../../../tipos/comum/identificacao/PessoaFisica/cpf.yaml"
+    $ref: "../../../tipos/comum/identificacao/Documentos.yaml#/CpfDoUsuario"
   nome:
     $ref: "../../../tipos/comum/identificacao/NomeUsuario.yaml"

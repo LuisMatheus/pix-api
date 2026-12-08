@@ -4,7 +4,7 @@ required: ["original"]
 description: "Todos os campos que indicam valores monetários obedecem ao pattern \\d{1,10}\\.\\d{2}. O separador decimal é o caractere ponto. Não é aplicável utilizar separador de milhar. Exemplos de valores aderentes ao padrão: “1.00”, “123.99”, “123456789.23"
 properties:
   original:
-    $ref: "../../../../tipos/cobrancas/imediata/payload/CobPayloadValor/original.yaml"
+    $ref: "../../../../tipos/cobrancas/comum/ValorOriginalCobranca.yaml"
   modalidadeAlteracao:
     $ref: "../../../../tipos/cobrancas/imediata/ModalidadeAlteracao.yaml"
   retirada:
@@ -218,7 +218,7 @@ properties:
             description: "Informações relacionadas ao saque"
             properties:
               valor:
-                $ref: "../../../../tipos/cobrancas/imediata/payload/CobPayloadValor/retirada.saque.valor.yaml"
+                $ref: "../../../../tipos/cobrancas/imediata/ValoresRetirada.yaml#/Saque"
               modalidadeAlteracao:
                 $ref: "../../../../tipos/cobrancas/imediata/ModalidadeAlteracaoSaque.yaml"
               modalidadeAgente:
@@ -235,7 +235,7 @@ properties:
             description: "Informações relacionadas ao troco"
             properties:
               valor:
-                $ref: "../../../../tipos/cobrancas/imediata/payload/CobPayloadValor/retirada.troco.valor.yaml"
+                $ref: "../../../../tipos/cobrancas/imediata/ValoresRetirada.yaml#/Troco"
               modalidadeAlteracao:
                 $ref: "../../../../tipos/cobrancas/imediata/ModalidadeAlteracaoTroco.yaml"
               modalidadeAgente:

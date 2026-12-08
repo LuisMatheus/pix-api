@@ -5,7 +5,7 @@ content:
     schema:
       properties:
         descricao:
-          $ref: "../../../tipos/cobrancas/lote/LoteCobVBodyRevisado/content.application-json.descricao.yaml"
+          $ref: "../../../tipos/cobrancas/lote/DadosLote.yaml#/Descricao"
         cobsv:
           type: "array"
           items:

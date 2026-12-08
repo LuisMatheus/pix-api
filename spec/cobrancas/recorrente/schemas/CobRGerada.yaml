@@ -20,7 +20,7 @@ allOf:
         required: ["criacao"]
         properties:
           criacao:
-            $ref: "../../../tipos/cobrancas/recorrente/CobRGerada/calendario.criacao.yaml"
+            $ref: "../../../tipos/cobrancas/recorrente/CriacaoCobR.yaml"
   - type: "object"
     properties:
       recebedor:

@@ -56,14 +56,14 @@ get:
       in: "query"
       schema:
         allOf:
-          - $ref: "../../../tipos/comum/identificacao/IdentificadorCPF.yaml"
+          - $ref: "../../../tipos/comum/identificacao/Documentos.yaml#/CPF"
         title: "CPF"
         description: "Filtro pelo CPF do devedor. Não pode ser utilizado ao mesmo tempo que o CNPJ."
     - name: "cnpj"
       in: "query"
       schema:
         allOf:
-          - $ref: "../../../tipos/comum/identificacao/IdentificadorCNPJ.yaml"
+          - $ref: "../../../tipos/comum/identificacao/Documentos.yaml#/CNPJ"
         title: "CNPJ"
         description: "Filtro pelo CNPJ do devedor. Não pode ser utilizado ao mesmo tempo que o CPF."
     - name: "status"

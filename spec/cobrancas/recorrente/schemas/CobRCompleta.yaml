@@ -20,7 +20,7 @@ allOf:
         required: ["criacao"]
         properties:
           criacao:
-            $ref: "../../../tipos/cobrancas/recorrente/CobRCompleta/calendario.criacao.yaml"
+            $ref: "../../../tipos/cobrancas/recorrente/CriacaoCobR.yaml"
   - $ref: "CobRStatus.yaml"
   - $ref: "CobRConfiguracao.yaml"
   - $ref: "DadosDevedorRecorrencia.yaml"

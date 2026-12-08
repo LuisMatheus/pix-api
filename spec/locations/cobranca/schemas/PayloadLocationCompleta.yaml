@@ -12,4 +12,4 @@ properties:
   tipoCob:
     $ref: "../../../tipos/enums/locations/cobranca/TipoCobrancaLocation.yaml"
   criacao:
-    $ref: "../../../tipos/locations/cobranca/PayloadLocationCompleta/criacao.yaml"
+    $ref: "../../../tipos/locations/comum/DadosLocation.yaml#/Criacao"

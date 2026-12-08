@@ -3,7 +3,7 @@ title: "Valor da cobrança com vencimento"
 description: "Valores monetários."
 properties:
   original:
-    $ref: "../../../tipos/cobrancas/vencimento/CobVValor/original.yaml"
+    $ref: "../../../tipos/cobrancas/comum/ValorOriginalCobranca.yaml"
   multa:
     type: "object"
     required: ["modalidade", "valorPerc"]

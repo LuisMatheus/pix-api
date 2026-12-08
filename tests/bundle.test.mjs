@@ -95,7 +95,7 @@ test('a montagem insere os valores dos exemplos declarados com x-pix-exemplo', (
   assert.throws(() => bundle(root), /x-pix-exemplo aponta para um exemplo sem value: Amostra/);
 });
 
-test('a montagem insere tipos locais e conserva referências a tipos registrados', (t) => {
+test('a montagem resolve tipos locais e registrados em um mesmo arquivo', (t) => {
   mkdirSync('reports', { recursive: true });
   const root = mkdtempSync(join('reports', 'test-bundle-tipos-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
@@ -108,22 +108,29 @@ components:
     Modelo:
       $ref: modelo.yaml
     Texto:
-      $ref: tipos/texto.yaml
+      $ref: tipos/campos.yaml#/Texto
+    Numero:
+      $ref: tipos/campos.yaml#/Numero
 `);
   write('modelo.yaml', `type: object
 properties:
   descricao:
-    $ref: "tipos/descricao.yaml"
+    $ref: "tipos/campos.yaml#/Descricao"
   status: { $ref: "tipos/enums/status.yaml" }
 example:
-  $ref: "tipos/descricao.yaml"
+  $ref: "tipos/campos.yaml#/Descricao"
 `);
-  write('tipos/descricao.yaml', `allOf:
-  - $ref: "texto.yaml"
-description: Descrição do modelo.
-maxLength: 140
-`);
-  write('tipos/texto.yaml', 'type: string\n');
+  const campos = `Texto:
+  type: string
+Numero:
+  type: integer
+Descricao:
+  allOf:
+    - $ref: "campos.yaml#/Texto"
+  description: Descrição do modelo.
+  maxLength: 140
+`;
+  write('tipos/campos.yaml', campos);
   write('tipos/enums/status.yaml', 'type: string\nenum: ["ATIVA", "ENCERRADA"]\n');
 
   const { schemas } = parse(bundle(root)).components;
@@ -138,11 +145,14 @@ maxLength: 140
         },
         status: { type: 'string', enum: ['ATIVA', 'ENCERRADA'] },
       },
-      example: { $ref: 'tipos/descricao.yaml' },
+      example: { $ref: 'tipos/campos.yaml#/Descricao' },
     },
     Texto: { type: 'string' },
+    Numero: { type: 'integer' },
   });
 
-  write('tipos/descricao.yaml', '$ref: "descricao.yaml"\n');
+  write('tipos/campos.yaml', campos.replace('campos.yaml#/Texto', 'campos.yaml#/Ausente'));
+  assert.throws(() => bundle(root), /campos\.yaml#\/Ausente: esperado um objeto OpenAPI/);
+  write('tipos/campos.yaml', campos.replace('campos.yaml#/Texto', 'campos.yaml#/Descricao'));
   assert.throws(() => bundle(root), /Referência circular em tipos/);
 });

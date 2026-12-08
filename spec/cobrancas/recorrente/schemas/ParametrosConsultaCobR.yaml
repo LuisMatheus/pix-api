@@ -10,9 +10,9 @@ properties:
   idRec:
     $ref: "../../../tipos/recorrencias/identidade/RecId.yaml"
   cpf:
-    $ref: "../../../tipos/cobrancas/recorrente/ParametrosConsultaCobR/cpf.yaml"
+    $ref: "../../../tipos/comum/identificacao/Documentos.yaml#/FiltroCpfDoDevedor"
   cnpj:
-    $ref: "../../../tipos/cobrancas/recorrente/ParametrosConsultaCobR/cnpj.yaml"
+    $ref: "../../../tipos/comum/identificacao/Documentos.yaml#/FiltroCnpjDoDevedor"
   status:
     $ref: "../../../tipos/cobrancas/recorrente/ParametrosConsultaCobR/status.yaml"
   recebedor:

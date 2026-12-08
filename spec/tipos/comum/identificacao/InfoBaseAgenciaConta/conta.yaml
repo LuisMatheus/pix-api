@@ -1,4 +1,0 @@
-type: "string"
-title: "Conta Corrente"
-description: "Número da conta do usuário."
-maxLength: 20

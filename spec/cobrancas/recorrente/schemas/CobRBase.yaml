@@ -20,7 +20,7 @@ properties:
     description: "Valor da cobrança recorrente"
     properties:
       original:
-        $ref: "../../../tipos/cobrancas/recorrente/CobRBase/valor.original.yaml"
+        $ref: "../../../tipos/cobrancas/comum/ValorOriginalCobranca.yaml"
   ajusteDiaUtil:
     type: "boolean"
     title: "Ajuste data prevista para liquidação para próximo dia útil"

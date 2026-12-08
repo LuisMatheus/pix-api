@@ -1,3 +1,0 @@
-type: "string"
-description: "Número da conta do usuário recebedor."
-maxLength: 20

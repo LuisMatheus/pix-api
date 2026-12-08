@@ -57,7 +57,9 @@ Abra `spec/openapi.yaml` no VS Code e siga os `$ref` relativos para navegar até
 
 Para adicionar um modelo ou uma operação, crie o arquivo YAML no domínio e registre um único `$ref` para ele na chave pública correspondente em `spec/openapi.yaml`. Em `info.x-pix-descricao`, a ordem dos arquivos Markdown define o texto de abertura publicado no Redoc.
 
-Guarde tipos simples em `spec/tipos/<domínio>/` e enums em `spec/tipos/enums/<domínio>/`. Para um campo específico de um modelo, use a subpasta do modelo. Referencie o arquivo por um `$ref` relativo, como em [DevolucaoSolicitada.descricao](spec/tipos/pix-recebidos/devolucoes/DevolucaoSolicitada/descricao.yaml). O bundle insere ali a definição de cada tipo sem registro no índice. Se o tipo precisar de uma entrada própria em `components.schemas`, registre-o em `spec/openapi.yaml`, como [ValorDecimal](spec/tipos/comum/valores/ValorDecimal.yaml).
+Guarde tipos simples em `spec/tipos/<domínio>/` e enums em `spec/tipos/enums/<domínio>/`. Procure primeiro um tipo reutilizável e deixe no modelo o título ou a descrição que depende do contexto. Para agrupar tipos relacionados em um arquivo, use um `$ref` relativo com o ponteiro da definição, como `ContaBancaria.yaml#/Agencia`. [Tipos de conta bancária](spec/tipos/comum/identificacao/ContaBancaria.yaml)
+
+O bundle insere no ponto de uso os tipos sem registro no índice, como as definições compartilhadas de [DadosDevolucao.yaml](spec/tipos/pix-recebidos/devolucoes/DadosDevolucao.yaml). Registre em `spec/openapi.yaml` os tipos que têm entrada própria em `components.schemas`, como [ValorDecimal](spec/tipos/comum/valores/ValorDecimal.yaml).
 
 ### Execução local (padrão)
 

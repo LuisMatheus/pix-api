@@ -33,6 +33,16 @@ function specFile(root, source, ref) {
   return target;
 }
 
+function moduleTarget(root, source, ref) {
+  const hash = ref.indexOf('#');
+  const file = specFile(root, source, hash === -1 ? ref : ref.slice(0, hash));
+  const fragment = hash === -1 ? '' : decodeURIComponent(ref.slice(hash + 1));
+  if (hash !== -1 && !fragment.startsWith('/')) {
+    throw new Error(`${source}: indique um ponteiro JSON válido em ${ref}.`);
+  }
+  return { file, fragment, id: fragment ? file + '#' + fragment : file };
+}
+
 function escapePointer(key) {
   return key.replaceAll('~', '~0').replaceAll('/', '~1');
 }
@@ -100,6 +110,20 @@ function indent(text, width) {
   return text.replace(/^(?=[^\r\n])/gm, ' '.repeat(width));
 }
 
+function readModule({ file, fragment }) {
+  const source = readYaml(file);
+  const path = fragment.slice(1).split('/').map(key => key.replaceAll('~1', '/').replaceAll('~0', '~'));
+  const node = fragment ? source.document.getIn(path, true) : source.document.contents;
+  if (!isMap(node)) throw new Error(`${file}${fragment ? '#' + fragment : ''}: esperado um objeto OpenAPI.`);
+  if (!fragment) return source;
+
+  const [start, end] = node.range;
+  const prefix = ' '.repeat(start - lineStart(source.text, start));
+  const lines = source.text.slice(start, end).split('\n');
+  const text = lines.map((line, index) => index > 0 && line.startsWith(prefix) ? line.slice(prefix.length) : line).join('\n');
+  return { text, document: parseDocument(text) };
+}
+
 function quote(ref, node) {
   if (node.type === 'QUOTE_SINGLE') return "'" + ref.replaceAll("'", "''") + "'";
   return JSON.stringify(ref);
@@ -158,40 +182,44 @@ export function bundle(root = specRoot) {
   const { text, document } = readYaml(entry);
   const modules = publicEntries(document).map(({ pointer, key, value }) => {
     const ref = isMap(value) && value.items.length === 1 && value.get('$ref', true);
-    if (value?.flow || !isScalar(ref) || typeof ref.value !== 'string' || !ref.value.endsWith('.yaml')) {
+    if (value?.flow || !isScalar(ref) || typeof ref.value !== 'string') {
       throw new Error(`${pointer}: informe um único $ref para o arquivo YAML do módulo.`);
     }
-    return { pointer, file: specFile(root, entry, ref.value), key, ref };
+    const target = moduleTarget(root, entry, ref.value);
+    if (!target.file.endsWith('.yaml')) {
+      throw new Error(`${pointer}: informe um único $ref para o arquivo YAML do módulo.`);
+    }
+    return { pointer, target, key, ref };
   });
   const pointers = new Map();
-  for (const { pointer, file } of modules) {
-    if (pointers.has(file)) throw new Error(`Módulo registrado mais de uma vez: ${file}`);
-    pointers.set(file, pointer);
+  for (const { pointer, target } of modules) {
+    if (pointers.has(target.id)) throw new Error(`Módulo registrado mais de uma vez: ${target.id}`);
+    pointers.set(target.id, pointer);
   }
 
   const typesDirectory = resolve(root, 'tipos') + sep;
-  function renderModule(file, pointer, trail = []) {
-    if (trail.includes(file)) {
-      throw new Error(`Referência circular em tipos: ${[...trail, file].map(path => relative(root, path)).join(' → ')}`);
+  function renderModule(module, pointer, trail = []) {
+    const { file, id } = module;
+    if (trail.includes(id)) {
+      throw new Error(`Referência circular em tipos: ${[...trail, id].map(path => relative(root, path)).join(' → ')}`);
     }
-    const { text: fragment, document: node } = readYaml(file);
-    if (!isMap(node.contents)) throw new Error(`${file}: esperado um objeto OpenAPI.`);
+    const { text: fragment, document: node } = readModule(module);
     const refs = referenceEdits(node, pointer, (scalar, pair, map) => {
       if (scalar.value.startsWith('#/')) return;
-      const target = specFile(root, file, scalar.value);
-      const registered = pointers.get(target);
+      const target = moduleTarget(root, file, scalar.value);
+      const registered = pointers.get(target.id);
       if (registered) {
         const [start, end] = scalar.range;
         return { start, end, replacement: quote(registered, scalar) };
       }
-      if (!target.startsWith(typesDirectory) || !target.endsWith('.yaml')) {
+      if (!target.file.startsWith(typesDirectory) || !target.file.endsWith('.yaml')) {
         throw new Error(`${file}: $ref sem registro no índice: ${scalar.value}`);
       }
       if (map.items.length !== 1) {
         throw new Error(`${file}: use um $ref sem outras chaves para incluir o tipo ${scalar.value}.`);
       }
 
-      const content = renderModule(target, pointer, [...trail, file]);
+      const content = renderModule(target, pointer, [...trail, id]);
       if (map.flow) {
         const [start, end] = map.range;
         return { start, end, replacement: JSON.stringify(parseDocument(content).toJSON()) };
@@ -208,7 +236,7 @@ export function bundle(root = specRoot) {
     return rendered.endsWith('\n') ? rendered : rendered + '\n';
   }
 
-  const edits = modules.map(({ pointer, file, key, ref }) => {
+  const edits = modules.map(({ pointer, target, key, ref }) => {
     const start = lineStart(text, ref.range[0]);
     if (start === lineStart(text, key.range[0])) {
       throw new Error(`${pointer}: escreva o $ref na linha abaixo da chave do módulo.`);
@@ -217,7 +245,7 @@ export function bundle(root = specRoot) {
     return {
       start,
       end: afterLine(text, ref.range[1]),
-      replacement: indent(renderModule(file, pointer), width),
+      replacement: indent(renderModule(target, pointer), width),
     };
   });
   const description = document.getIn(['info', 'x-pix-descricao'], true);

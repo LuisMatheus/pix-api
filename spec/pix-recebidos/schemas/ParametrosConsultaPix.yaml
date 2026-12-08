@@ -21,8 +21,12 @@ properties:
     type: "boolean"
     description: "Filtro pela finalidade MED. Quando preenchido com `true` apenas os Pix (PACS008) cuja finalidade seja uma devolução no âmbito do MED serão retornados. Quando preenchido com `false` todos os Pix que não forem MED serão retornados. Na ausência deste filtro, qualquer Pix que atenda aos demais parâmetros de pesquisa será retornado na resposta."
   cpf:
-    $ref: "../../tipos/pix-recebidos/ParametrosConsultaPix/cpf.yaml"
+    allOf:
+      - $ref: "../../tipos/comum/identificacao/Documentos.yaml#/CPF"
+    description: "CPF"
   cnpj:
-    $ref: "../../tipos/pix-recebidos/ParametrosConsultaPix/cnpj.yaml"
+    allOf:
+      - $ref: "../../tipos/comum/identificacao/Documentos.yaml#/CNPJ"
+    description: "CNPJ"
   paginacao:
     $ref: "../../comum/paginacao/schemas/Paginacao.yaml"

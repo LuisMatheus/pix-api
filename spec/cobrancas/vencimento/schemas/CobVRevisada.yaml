@@ -18,7 +18,7 @@ allOf:
   - type: "object"
     properties:
       status:
-        $ref: "../../../tipos/enums/cobrancas/vencimento/CobVRevisada/status.yaml"
+        $ref: "../../../tipos/enums/cobrancas/comum/StatusCobrancaRevisada.yaml"
   - type: "object"
     properties:
       valor:

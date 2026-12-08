@@ -5,9 +5,9 @@ properties:
   id:
     $ref: "../../../tipos/cobrancas/lote/LoteCobVConsultado/id.yaml"
   descricao:
-    $ref: "../../../tipos/cobrancas/lote/LoteCobVConsultado/descricao.yaml"
+    $ref: "../../../tipos/cobrancas/lote/DadosLote.yaml#/Descricao"
   criacao:
-    $ref: "../../../tipos/cobrancas/lote/LoteCobVConsultado/criacao.yaml"
+    $ref: "../../../tipos/cobrancas/lote/DadosLote.yaml#/Criacao"
   cobsv:
     type: "array"
     items:

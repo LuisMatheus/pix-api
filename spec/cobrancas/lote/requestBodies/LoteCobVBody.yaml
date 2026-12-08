@@ -6,7 +6,7 @@ content:
       required: ["descricao", "cobsv"]
       properties:
         descricao:
-          $ref: "../../../tipos/cobrancas/lote/LoteCobVBody/content.application-json.descricao.yaml"
+          $ref: "../../../tipos/cobrancas/lote/DadosLote.yaml#/Descricao"
         cobsv:
           type: "array"
           items:

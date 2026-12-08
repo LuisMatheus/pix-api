@@ -9,7 +9,7 @@ properties:
       - $ref: "../../../tipos/comum/identificacao/TxId.yaml"
       - pattern: "[a-zA-Z0-9]{1,35}"
   valor:
-    $ref: "../../../tipos/cobrancas/recorrente/PixAutomatico/valor.yaml"
+    $ref: "../../../tipos/pix-recebidos/DadosPagamentoPix.yaml#/Valor"
   componentesValor:
     type: "object"
     title: "Informações sobre o valor do Pix"
@@ -178,7 +178,7 @@ properties:
   horario:
     $ref: "../../../tipos/pix-recebidos/HorarioProcessamentoPix.yaml"
   infoPagador:
-    $ref: "../../../tipos/cobrancas/recorrente/PixAutomatico/infoPagador.yaml"
+    $ref: "../../../tipos/pix-recebidos/DadosPagamentoPix.yaml#/InformacaoPagador"
   devolucoes:
     type: "array"
     title: "Devoluções"
@@ -188,4 +188,4 @@ properties:
     allOf:
       - $ref: "../../../tributos/schemas/TributoCompletoPix.yaml"
   valorLiquido:
-    $ref: "../../../tipos/cobrancas/recorrente/PixAutomatico/valorLiquido.yaml"
+    $ref: "../../../tipos/pix-recebidos/DadosPagamentoPix.yaml#/ValorLiquido"

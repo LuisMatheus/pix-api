@@ -3,7 +3,7 @@ title: "Valor da cobrança imediata"
 description: "valores monetários referentes à cobrança."
 properties:
   original:
-    $ref: "../../../tipos/cobrancas/imediata/CobValor/original.yaml"
+    $ref: "../../../tipos/cobrancas/comum/ValorOriginalCobranca.yaml"
   modalidadeAlteracao:
     $ref: "../../../tipos/cobrancas/imediata/ModalidadeAlteracao.yaml"
   retirada:
@@ -220,7 +220,7 @@ properties:
             description: "Informações relacionadas ao saque"
             properties:
               valor:
-                $ref: "../../../tipos/cobrancas/imediata/CobValor/retirada.saque.valor.yaml"
+                $ref: "../../../tipos/cobrancas/imediata/ValoresRetirada.yaml#/Saque"
               modalidadeAlteracao:
                 $ref: "../../../tipos/cobrancas/imediata/ModalidadeAlteracaoSaque.yaml"
               modalidadeAgente:
@@ -240,7 +240,7 @@ properties:
             description: "Informações relacionadas ao troco"
             properties:
               valor:
-                $ref: "../../../tipos/cobrancas/imediata/CobValor/retirada.troco.valor.yaml"
+                $ref: "../../../tipos/cobrancas/imediata/ValoresRetirada.yaml#/Troco"
               modalidadeAlteracao:
                 $ref: "../../../tipos/cobrancas/imediata/ModalidadeAlteracaoTroco.yaml"
               modalidadeAgente:

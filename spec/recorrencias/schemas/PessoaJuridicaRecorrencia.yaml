@@ -3,6 +3,6 @@ required: ["cnpj", "nome"]
 title: "Pessoa Jurídica"
 properties:
   cnpj:
-    $ref: "../../tipos/recorrencias/PessoaJuridicaRecorrencia/cnpj.yaml"
+    $ref: "../../tipos/comum/identificacao/Documentos.yaml#/CnpjDoUsuario"
   nome:
     $ref: "../../tipos/recorrencias/NomeUsuarioRecorrencia.yaml"

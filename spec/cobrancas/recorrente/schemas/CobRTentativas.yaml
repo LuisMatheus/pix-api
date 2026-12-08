@@ -14,7 +14,7 @@ properties:
         tipo:
           $ref: "../../../tipos/enums/cobrancas/recorrente/CobRTentativas/tentativas.items.tipo.yaml"
         status:
-          $ref: "../../../tipos/enums/cobrancas/recorrente/CobRTentativas/tentativas.items.status.yaml"
+          $ref: "../../../tipos/enums/cobrancas/recorrente/StatusTentativaCobranca.yaml"
         endToEndId:
           $ref: "../../../tipos/pix-recebidos/EndToEndId.yaml"
         atualizacao:
@@ -26,7 +26,7 @@ properties:
             required: ["status", "data"]
             properties:
               status:
-                $ref: "../../../tipos/enums/cobrancas/recorrente/CobRTentativas/tentativas.items.atualizacao.items.status.yaml"
+                $ref: "../../../tipos/enums/cobrancas/recorrente/StatusTentativaCobranca.yaml"
               data:
                 $ref: "../../../tipos/cobrancas/recorrente/CobRTentativas/tentativas.items.atualizacao.items.data.yaml"
         rejeicao:
