@@ -10,7 +10,7 @@ properties:
           - type: "object"
             properties:
               nomeFantasia:
-                $ref: "../../../tipos/comum/identificacao/DadosRecebedor/recebedor.nomeFantasia.yaml"
+                $ref: "../atributos/locais/DadosRecebedor.recebedor.nomeFantasia.yaml"
     allOf:
       - required: ["logradouro", "cidade", "uf", "cep"]
       - $ref: "DadosComplementaresPessoa.yaml"

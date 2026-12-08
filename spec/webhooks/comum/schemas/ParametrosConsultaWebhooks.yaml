@@ -3,8 +3,8 @@ title: "Parâmetros de Consulta de Webhooks"
 description: "Parâmetros utilizados para a realização de uma consulta de Webhooks."
 properties:
   inicio:
-    $ref: "../../../tipos/webhooks/comum/ParametrosConsultaWebhooks/inicio.yaml"
+    $ref: "../atributos/herdados/InicioConsultaWebhooks.yaml"
   fim:
-    $ref: "../../../tipos/webhooks/comum/ParametrosConsultaWebhooks/fim.yaml"
+    $ref: "../atributos/herdados/FimConsultaWebhooks.yaml"
   paginacao:
     $ref: "../../../comum/paginacao/schemas/Paginacao.yaml"

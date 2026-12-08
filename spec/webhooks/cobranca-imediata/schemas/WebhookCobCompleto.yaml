@@ -3,6 +3,6 @@ required: ["webhookUrl"]
 title: "Webhook Base"
 properties:
   webhookUrl:
-    $ref: "../../../tipos/webhooks/cobranca-imediata/WebhookCobCompleto/webhookUrl.yaml"
+    $ref: "../atributos/locais/WebhookCobCompleto.webhookUrl.yaml"
   criacao:
-    $ref: "../../../tipos/webhooks/comum/CriacaoWebhook.yaml"
+    $ref: "../../comum/atributos/herdados/CriacaoWebhook.yaml"

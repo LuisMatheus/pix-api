@@ -9,5 +9,5 @@ properties:
       - type: "object"
         properties:
           email:
-            $ref: "../../../tipos/comum/identificacao/EmailUsuario.yaml"
+            $ref: "../../../base/identificacao/EmailUsuario.yaml"
       - $ref: "DadosComplementaresPessoa.yaml"

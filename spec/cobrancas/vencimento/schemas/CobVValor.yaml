@@ -3,7 +3,7 @@ title: "Valor da cobrança com vencimento"
 description: "Valores monetários."
 properties:
   original:
-    $ref: "../../../tipos/cobrancas/comum/ValorOriginalCobranca.yaml"
+    $ref: "../../../base/valores/ValorOriginalCobranca.yaml"
   multa:
     type: "object"
     required: ["modalidade", "valorPerc"]
@@ -11,9 +11,9 @@ properties:
     description: "Multa aplicada à cobrança"
     properties:
       modalidade:
-        $ref: "../../../tipos/cobrancas/vencimento/CobVValor/multa.modalidade.yaml"
+        $ref: "../atributos/locais/CobVValor.multa.modalidade.yaml"
       valorPerc:
-        $ref: "../../../tipos/cobrancas/vencimento/CobVValor/multa.valorPerc.yaml"
+        $ref: "../atributos/herdados/CobVValor.multa.valorPerc.yaml"
   juros:
     type: "object"
     required: ["modalidade", "valorPerc"]
@@ -21,18 +21,18 @@ properties:
     description: "Juro aplicado à cobrança"
     properties:
       modalidade:
-        $ref: "../../../tipos/cobrancas/vencimento/CobVValor/juros.modalidade.yaml"
+        $ref: "../atributos/locais/CobVValor.juros.modalidade.yaml"
       valorPerc:
-        $ref: "../../../tipos/cobrancas/vencimento/CobVValor/juros.valorPerc.yaml"
+        $ref: "../atributos/herdados/CobVValor.juros.valorPerc.yaml"
   abatimento:
     title: "Abatimento aplicado"
     required: ["modalidade", "valorPerc"]
     description: "Abatimento aplicado à cobrança"
     properties:
       modalidade:
-        $ref: "../../../tipos/cobrancas/vencimento/CobVValor/abatimento.modalidade.yaml"
+        $ref: "../atributos/locais/CobVValor.abatimento.modalidade.yaml"
       valorPerc:
-        $ref: "../../../tipos/cobrancas/vencimento/CobVValor/abatimento.valorPerc.yaml"
+        $ref: "../atributos/herdados/CobVValor.abatimento.valorPerc.yaml"
   desconto:
     title: "Descontos aplicados"
     required: ["modalidade"]
@@ -41,7 +41,7 @@ properties:
       - type: "object"
         properties:
           modalidade:
-            $ref: "../../../tipos/cobrancas/vencimento/CobVValor/desconto.modalidade.yaml"
+            $ref: "../atributos/locais/CobVValor.desconto.modalidade.yaml"
 
     oneOf:
       - type: "object"
@@ -58,13 +58,13 @@ properties:
               allOf:
                 - properties:
                     data:
-                      $ref: "../../../tipos/cobrancas/vencimento/CobVValor/desconto.descontoDataFixa.items.data.yaml"
+                      $ref: "../atributos/herdados/CobVValor.desconto.descontoDataFixa.data.yaml"
                 - properties:
                     valorPerc:
-                      $ref: "../../../tipos/cobrancas/vencimento/CobVValor/desconto.descontoDataFixa.items.valorPerc.yaml"
+                      $ref: "../atributos/herdados/CobVValor.desconto.descontoDataFixa.valorPerc.yaml"
       - type: "object"
         required: ["valorPerc"]
         properties:
           valorPerc:
-            $ref: "../../../tipos/cobrancas/vencimento/CobVValor/desconto.valorPerc.yaml"
+            $ref: "../atributos/herdados/CobVValor.desconto.valorPerc.yaml"
 

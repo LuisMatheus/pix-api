@@ -5,5 +5,5 @@ allOf:
   - type: "object"
     properties:
       pixCopiaECola:
-        $ref: "../../../tipos/cobrancas/comum/CobBaseCopiaCola/pixCopiaECola.yaml"
+        $ref: "../atributos/locais/CobBaseCopiaCola.pixCopiaECola.yaml"
   - $ref: "CobBase.yaml"

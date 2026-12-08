@@ -11,9 +11,9 @@ properties:
       required: ["status", "data"]
       properties:
         status:
-          $ref: "../../../tipos/enums/cobrancas/recorrente/CobRAtualizacao/atualizacao.items.status.yaml"
+          $ref: "../atributos/enums/CobRAtualizacao.atualizacao.status.yaml"
         data:
-          $ref: "../../../tipos/cobrancas/recorrente/CobRAtualizacao/atualizacao.items.data.yaml"
+          $ref: "../atributos/herdados/CobRAtualizacao.atualizacao.data.yaml"
   encerramento:
     type: "object"
     title: "Detalhamento do encerramento da cobrança."
@@ -27,11 +27,11 @@ properties:
             description: "Informações sobre o cancelamento da cobrança"
             properties:
               solicitante:
-                $ref: "../../../tipos/enums/cobrancas/recorrente/CobRAtualizacao/encerramento.cancelamento.solicitante.yaml"
+                $ref: "../atributos/enums/CobRAtualizacao.encerramento.cancelamento.solicitante.yaml"
               codigo:
-                $ref: "../../../tipos/enums/cobrancas/recorrente/CobRAtualizacao/encerramento.cancelamento.codigo.yaml"
+                $ref: "../atributos/enums/CobRAtualizacao.encerramento.cancelamento.codigo.yaml"
               descricao:
-                $ref: "../../../tipos/cobrancas/recorrente/CobRAtualizacao/encerramento.cancelamento.descricao.yaml"
+                $ref: "../atributos/locais/CobRAtualizacao.encerramento.cancelamento.descricao.yaml"
       - type: "object"
         properties:
           rejeicao:
@@ -41,6 +41,6 @@ properties:
             description: "Informações sobre a rejeição da cobrança"
             properties:
               codigo:
-                $ref: "../../../tipos/enums/cobrancas/recorrente/CobRAtualizacao/encerramento.rejeicao.codigo.yaml"
+                $ref: "../atributos/enums/CobRAtualizacao.encerramento.rejeicao.codigo.yaml"
               descricao:
-                $ref: "../../../tipos/cobrancas/recorrente/CobRAtualizacao/encerramento.rejeicao.descricao.yaml"
+                $ref: "../atributos/locais/CobRAtualizacao.encerramento.rejeicao.descricao.yaml"

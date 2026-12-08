@@ -9,10 +9,10 @@ required:
   ]
 properties:
   paginaAtual:
-    $ref: "../../../tipos/comum/paginacao/Paginacao/paginaAtual.yaml"
+    $ref: "../atributos/locais/Paginacao.paginaAtual.yaml"
   itensPorPagina:
-    $ref: "../../../tipos/comum/paginacao/Paginacao/itensPorPagina.yaml"
+    $ref: "../atributos/locais/Paginacao.itensPorPagina.yaml"
   quantidadeDePaginas:
-    $ref: "../../../tipos/comum/paginacao/Paginacao/quantidadeDePaginas.yaml"
+    $ref: "../atributos/locais/Paginacao.quantidadeDePaginas.yaml"
   quantidadeTotalDeItens:
-    $ref: "../../../tipos/comum/paginacao/Paginacao/quantidadeTotalDeItens.yaml"
+    $ref: "../atributos/locais/Paginacao.quantidadeTotalDeItens.yaml"

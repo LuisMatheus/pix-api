@@ -3,4 +3,4 @@ title: "Configuração da Cobrança Recorrente"
 required: ["politicaRetentativa"]
 properties:
   politicaRetentativa:
-    $ref: "../../../tipos/enums/cobrancas/recorrente/CobRConfiguracao/politicaRetentativa.yaml"
+    $ref: "../atributos/enums/CobRConfiguracao.politicaRetentativa.yaml"

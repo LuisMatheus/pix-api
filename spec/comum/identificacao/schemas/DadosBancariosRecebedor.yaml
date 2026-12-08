@@ -2,12 +2,8 @@ type: "object"
 required: ["conta", "tipoConta"]
 properties:
   conta:
-    allOf:
-      - $ref: "../../../tipos/comum/identificacao/ContaBancaria.yaml#/Conta"
-    description: "Número da conta do usuário recebedor."
+    $ref: "../atributos/herdados/ContaRecebedor.yaml"
   tipoConta:
-    $ref: "../../../tipos/enums/comum/identificacao/DadosBancariosRecebedor/tipoConta.yaml"
+    $ref: "../atributos/enums/DadosBancariosRecebedor.tipoConta.yaml"
   agencia:
-    allOf:
-      - $ref: "../../../tipos/comum/identificacao/ContaBancaria.yaml#/Agencia"
-    description: "Número da agência do usuário recebedor."
+    $ref: "../atributos/herdados/AgenciaRecebedor.yaml"

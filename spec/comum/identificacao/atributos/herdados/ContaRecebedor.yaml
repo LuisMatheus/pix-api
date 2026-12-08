@@ -1,0 +1,3 @@
+allOf:
+  - $ref: "../../../../base/bancario/Conta.yaml"
+description: "Número da conta do usuário recebedor."

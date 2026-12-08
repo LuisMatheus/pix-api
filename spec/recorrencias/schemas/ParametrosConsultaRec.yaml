@@ -4,23 +4,23 @@ description: "Parâmetros utilizados para a realização de uma consulta de reco
 required: ["inicio", "fim", "paginacao"]
 properties:
   inicio:
-    $ref: "../../tipos/recorrencias/ParametrosConsultaRec/inicio.yaml"
+    $ref: "../atributos/herdados/InicioConsultaRecorrencia.yaml"
   fim:
-    $ref: "../../tipos/recorrencias/ParametrosConsultaRec/fim.yaml"
+    $ref: "../atributos/herdados/FimConsultaRecorrencia.yaml"
   cpf:
-    $ref: "../../tipos/comum/identificacao/Documentos.yaml#/FiltroCpfDoDevedor"
+    $ref: "../../cobrancas/comum/atributos/herdados/FiltroCpfDoDevedor.yaml"
   cnpj:
-    $ref: "../../tipos/comum/identificacao/Documentos.yaml#/FiltroCnpjDoDevedor"
+    $ref: "../../cobrancas/comum/atributos/herdados/FiltroCnpjDoDevedor.yaml"
   locationPresente:
     type: "boolean"
     description: "Filtro pela existência de location vinculada."
   status:
-    $ref: "../../tipos/recorrencias/ParametrosConsultaRec/status.yaml"
+    $ref: "../atributos/locais/StatusConsultaRecorrencia.yaml"
   recebedor:
     type: "object"
     title: "Recebedor"
     properties:
       convenio:
-        $ref: "../../tipos/recorrencias/Convenio.yaml"
+        $ref: "../atributos/locais/Convenio.yaml"
   paginacao:
     $ref: "../../comum/paginacao/schemas/Paginacao.yaml"

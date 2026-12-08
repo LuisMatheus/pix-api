@@ -4,24 +4,24 @@ get:
       name: "inicio"
       required: true
       schema:
-        $ref: "../../tipos/comum/consulta/Inicio.yaml"
+        $ref: "../../base/consulta/Inicio.yaml"
     - in: "query"
       name: "fim"
       required: true
       schema:
-        $ref: "../../tipos/comum/consulta/Fim.yaml"
+        $ref: "../../base/consulta/Fim.yaml"
     - name: "cpf"
       in: "query"
       schema:
         allOf:
-          - $ref: "../../tipos/comum/identificacao/Documentos.yaml#/CPF"
+          - $ref: "../../base/identificacao/CPF.yaml"
         title: "CPF"
         description: "Filtro pelo CPF do devedor. Não pode ser utilizado ao mesmo tempo que o CNPJ."
     - name: "cnpj"
       in: "query"
       schema:
         allOf:
-          - $ref: "../../tipos/comum/identificacao/Documentos.yaml#/CNPJ"
+          - $ref: "../../base/identificacao/CNPJ.yaml"
         title: "CNPJ"
         description: "Filtro pelo CNPJ do devedor. Não pode ser utilizado ao mesmo tempo que o CPF."
     - name: "locationPresente"

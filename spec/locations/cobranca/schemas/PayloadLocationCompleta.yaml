@@ -4,12 +4,12 @@ description: "Identificador da localização do payload completo."
 required: ["id", "location", "tipoCob", "criacao"]
 properties:
   id:
-    $ref: "../../../tipos/locations/cobranca/PayloadLocationId.yaml"
+    $ref: "../../../base/locations/PayloadLocationId.yaml"
   txid:
-    $ref: "../../../tipos/comum/identificacao/TxId.yaml"
+    $ref: "../../../base/identificacao/TxId.yaml"
   location:
-    $ref: "../../../tipos/locations/cobranca/LocalizacaoPayloadCobranca.yaml"
+    $ref: "../atributos/herdados/LocalizacaoPayloadCobranca.yaml"
   tipoCob:
-    $ref: "../../../tipos/enums/locations/cobranca/TipoCobrancaLocation.yaml"
+    $ref: "../atributos/enums/TipoCobrancaLocation.yaml"
   criacao:
-    $ref: "../../../tipos/locations/comum/DadosLocation.yaml#/Criacao"
+    $ref: "../../comum/atributos/herdados/CriacaoLocation.yaml"

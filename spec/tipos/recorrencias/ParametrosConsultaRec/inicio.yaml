@@ -1,3 +1,0 @@
-allOf:
-  - $ref: "../../comum/consulta/Inicio.yaml"
-example: "2020-04-01T00:00:00Z"

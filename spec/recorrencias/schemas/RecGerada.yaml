@@ -6,7 +6,7 @@ allOf:
   - type: "object"
     properties:
       idRec:
-        $ref: "../../tipos/recorrencias/identidade/RecId.yaml"
+        $ref: "../../base/identificacao/RecId.yaml"
   - $ref: "RecBase.yaml"
   - type: "object"
     properties:
@@ -17,7 +17,7 @@ allOf:
           - type: "object"
             properties:
               convenio:
-                $ref: "../../tipos/recorrencias/Convenio.yaml"
+                $ref: "../atributos/locais/Convenio.yaml"
   - $ref: "RecStatus.yaml"
   - type: "object"
     properties:

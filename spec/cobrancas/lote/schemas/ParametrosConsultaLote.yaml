@@ -4,8 +4,8 @@ description: "Parâmetros utilizados para a realização de uma consulta de lote
 required: ["inicio", "fim", "paginacao"]
 properties:
   inicio:
-    $ref: "../../../tipos/cobrancas/lote/ParametrosConsultaLote/inicio.yaml"
+    $ref: "../atributos/herdados/InicioConsultaLote.yaml"
   fim:
-    $ref: "../../../tipos/cobrancas/lote/ParametrosConsultaLote/fim.yaml"
+    $ref: "../atributos/herdados/FimConsultaLote.yaml"
   paginacao:
     $ref: "../../../comum/paginacao/schemas/Paginacao.yaml"

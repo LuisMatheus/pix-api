@@ -14,9 +14,9 @@ properties:
             description: "Informações sobre a rejeição da recorrência"
             properties:
               codigo:
-                $ref: "../../tipos/enums/recorrencias/RecEncerramento/encerramento.rejeicao.codigo.yaml"
+                $ref: "../atributos/enums/RecEncerramento.encerramento.rejeicao.codigo.yaml"
               descricao:
-                $ref: "../../tipos/recorrencias/RecEncerramento/encerramento.rejeicao.descricao.yaml"
+                $ref: "../atributos/locais/RecEncerramento.encerramento.rejeicao.descricao.yaml"
       - type: "object"
         properties:
           cancelamento:
@@ -26,8 +26,8 @@ properties:
             description: "Informações sobre o cancelamento da recorrência"
             properties:
               solicitante:
-                $ref: "../../tipos/enums/recorrencias/RecEncerramento/encerramento.cancelamento.solicitante.yaml"
+                $ref: "../atributos/enums/RecEncerramento.encerramento.cancelamento.solicitante.yaml"
               codigo:
-                $ref: "../../tipos/enums/recorrencias/RecEncerramento/encerramento.cancelamento.codigo.yaml"
+                $ref: "../atributos/enums/RecEncerramento.encerramento.cancelamento.codigo.yaml"
               descricao:
-                $ref: "../../tipos/recorrencias/RecEncerramento/encerramento.cancelamento.descricao.yaml"
+                $ref: "../atributos/locais/RecEncerramento.encerramento.cancelamento.descricao.yaml"

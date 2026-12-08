@@ -3,4 +3,4 @@ required: ["webhookUrl"]
 title: "Webhook Base"
 properties:
   webhookUrl:
-    $ref: "../../../tipos/webhooks/cobranca-recorrente/WebhookCobRSolicitado/webhookUrl.yaml"
+    $ref: "../atributos/locais/WebhookCobRSolicitado.webhookUrl.yaml"

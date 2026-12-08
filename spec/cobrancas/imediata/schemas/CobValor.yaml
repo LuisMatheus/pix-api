@@ -3,9 +3,9 @@ title: "Valor da cobrança imediata"
 description: "valores monetários referentes à cobrança."
 properties:
   original:
-    $ref: "../../../tipos/cobrancas/comum/ValorOriginalCobranca.yaml"
+    $ref: "../../../base/valores/ValorOriginalCobranca.yaml"
   modalidadeAlteracao:
-    $ref: "../../../tipos/cobrancas/imediata/ModalidadeAlteracao.yaml"
+    $ref: "../atributos/locais/ModalidadeAlteracao.yaml"
   retirada:
     description: |
       É uma estrutura opcional relacionada ao conceito de recebimento de numerário. Apenas um agrupamento por vez é permitido, quando há `saque` não há `troco` e vice-versa. 
@@ -220,13 +220,13 @@ properties:
             description: "Informações relacionadas ao saque"
             properties:
               valor:
-                $ref: "../../../tipos/cobrancas/imediata/ValoresRetirada.yaml#/Saque"
+                $ref: "../atributos/herdados/ValorSaque.yaml"
               modalidadeAlteracao:
-                $ref: "../../../tipos/cobrancas/imediata/ModalidadeAlteracaoSaque.yaml"
+                $ref: "../atributos/locais/ModalidadeAlteracaoSaque.yaml"
               modalidadeAgente:
-                $ref: "../../../tipos/enums/comum/identificacao/ModalidadeAgenteSaque.yaml"
+                $ref: "../../../base/enums/ModalidadeAgenteSaque.yaml"
               prestadorDoServicoDeSaque:
-                $ref: "../../../tipos/comum/identificacao/PrestadorDoServicoDeSaque.yaml"
+                $ref: "../../../base/bancario/PrestadorDoServicoDeSaque.yaml"
       - type: "object"
         required: ["troco"]
         not:
@@ -240,10 +240,10 @@ properties:
             description: "Informações relacionadas ao troco"
             properties:
               valor:
-                $ref: "../../../tipos/cobrancas/imediata/ValoresRetirada.yaml#/Troco"
+                $ref: "../atributos/herdados/ValorTroco.yaml"
               modalidadeAlteracao:
-                $ref: "../../../tipos/cobrancas/imediata/ModalidadeAlteracaoTroco.yaml"
+                $ref: "../atributos/locais/ModalidadeAlteracaoTroco.yaml"
               modalidadeAgente:
-                $ref: "../../../tipos/enums/comum/identificacao/ModalidadeAgenteTroco.yaml"
+                $ref: "../../../base/enums/ModalidadeAgenteTroco.yaml"
               prestadorDoServicoDeSaque:
-                $ref: "../../../tipos/comum/identificacao/PrestadorDoServicoDeSaque.yaml"
+                $ref: "../../../base/bancario/PrestadorDoServicoDeSaque.yaml"

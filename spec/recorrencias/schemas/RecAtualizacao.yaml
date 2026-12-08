@@ -11,6 +11,6 @@ properties:
       required: ["status", "data"]
       properties:
         status:
-          $ref: "../../tipos/enums/recorrencias/RecAtualizacao/atualizacao.items.status.yaml"
+          $ref: "../atributos/enums/RecAtualizacao.atualizacao.status.yaml"
         data:
-          $ref: "../../tipos/recorrencias/RecAtualizacao/atualizacao.items.data.yaml"
+          $ref: "../atributos/herdados/RecAtualizacao.atualizacao.data.yaml"

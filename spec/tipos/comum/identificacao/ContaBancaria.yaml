@@ -1,6 +1,0 @@
-Agencia:
-  type: "string"
-  maxLength: 4
-Conta:
-  type: "string"
-  maxLength: 20

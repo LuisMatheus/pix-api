@@ -3,9 +3,9 @@ title: "Cobrança Base"
 description: "Atributos comuns a todas entidades de Cobrança"
 properties:
   chave:
-    $ref: "../../../tipos/comum/identificacao/ChavePixCobranca.yaml"
+    $ref: "../../../base/identificacao/ChavePixCobranca.yaml"
   solicitacaoPagador:
-    $ref: "../../../tipos/cobrancas/comum/CobBase/solicitacaoPagador.yaml"
+    $ref: "../atributos/locais/CobBase.solicitacaoPagador.yaml"
   infoAdicionais:
     type: "array"
     title: "Informações adicionais"
@@ -16,6 +16,6 @@ properties:
       required: ["nome", "valor"]
       properties:
         nome:
-          $ref: "../../../tipos/cobrancas/comum/CobBase/infoAdicionais.items.nome.yaml"
+          $ref: "../atributos/locais/CobBase.infoAdicionais.nome.yaml"
         valor:
-          $ref: "../../../tipos/cobrancas/comum/CobBase/infoAdicionais.items.valor.yaml"
+          $ref: "../atributos/locais/CobBase.infoAdicionais.valor.yaml"

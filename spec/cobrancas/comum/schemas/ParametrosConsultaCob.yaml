@@ -4,17 +4,17 @@ description: "[DEPRECADO] Parâmetros utilizados para a realização de uma cons
 required: ["inicio", "fim", "paginacao"]
 properties:
   inicio:
-    $ref: "../../../tipos/cobrancas/comum/ParametrosConsultaCob/inicio.yaml"
+    $ref: "../atributos/herdados/InicioConsultaCobranca.yaml"
   fim:
-    $ref: "../../../tipos/cobrancas/comum/ParametrosConsultaCob/fim.yaml"
+    $ref: "../atributos/herdados/FimConsultaCobranca.yaml"
   cpf:
-    $ref: "../../../tipos/comum/identificacao/Documentos.yaml#/FiltroCpfDoDevedor"
+    $ref: "../atributos/herdados/FiltroCpfDoDevedor.yaml"
   cnpj:
-    $ref: "../../../tipos/comum/identificacao/Documentos.yaml#/FiltroCnpjDoDevedor"
+    $ref: "../atributos/herdados/FiltroCnpjDoDevedor.yaml"
   locationPresente:
     type: "boolean"
     description: "Filtro pela existência de location vinculada."
   status:
-    $ref: "../../../tipos/cobrancas/comum/ParametrosConsultaCob/status.yaml"
+    $ref: "../atributos/locais/StatusConsultaCobranca.yaml"
   paginacao:
     $ref: "../../../comum/paginacao/schemas/Paginacao.yaml"

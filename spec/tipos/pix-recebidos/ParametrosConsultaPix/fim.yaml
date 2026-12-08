@@ -1,3 +1,0 @@
-allOf:
-  - $ref: "../../comum/consulta/Fim.yaml"
-example: "2020-12-01T17:00:00Z"

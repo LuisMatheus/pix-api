@@ -3,11 +3,11 @@ type: "object"
 required: ["id", "descricao", "criacao", "cobsv"]
 properties:
   id:
-    $ref: "../../../tipos/cobrancas/lote/LoteCobVGerado/id.yaml"
+    $ref: "../atributos/locais/LoteCobVGerado.id.yaml"
   descricao:
-    $ref: "../../../tipos/cobrancas/lote/DadosLote.yaml#/Descricao"
+    $ref: "../atributos/locais/DescricaoLote.yaml"
   criacao:
-    $ref: "../../../tipos/cobrancas/lote/DadosLote.yaml#/Criacao"
+    $ref: "../atributos/herdados/CriacaoLote.yaml"
   cobsv:
     type: "array"
     items:

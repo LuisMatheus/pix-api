@@ -6,7 +6,7 @@ allOf:
   - type: "object"
     properties:
       idRec:
-        $ref: "../../tipos/recorrencias/identidade/RecId.yaml"
+        $ref: "../../base/identificacao/RecId.yaml"
   - $ref: "RecBase.yaml"
   - type: "object"
     properties:
@@ -17,7 +17,7 @@ allOf:
           - type: "object"
             properties:
               convenio:
-                $ref: "../../tipos/recorrencias/Convenio.yaml"
+                $ref: "../atributos/locais/Convenio.yaml"
   - $ref: "DadosPagadorRec.yaml"
   - $ref: "RecStatus.yaml"
   - $ref: "RecConfiguracao.yaml"
@@ -62,6 +62,6 @@ allOf:
 
         properties:
           jornada:
-            $ref: "../../tipos/enums/recorrencias/RecCompleta/dadosQR.jornada.yaml"
+            $ref: "../atributos/enums/RecCompleta.dadosQR.jornada.yaml"
           pixCopiaECola:
-            $ref: "../../tipos/recorrencias/RecCompleta/dadosQR.pixCopiaECola.yaml"
+            $ref: "../atributos/locais/RecCompleta.dadosQR.pixCopiaECola.yaml"

@@ -7,11 +7,11 @@ properties:
       - type: "object"
         properties:
           ispbParticipante:
-            $ref: "../../tipos/recorrencias/DadosPagadorRec/pagador.ispbParticipante.yaml"
+            $ref: "../atributos/herdados/DadosPagadorRec.pagador.ispbParticipante.yaml"
       - type: "object"
         properties:
           codMun:
-            $ref: "../../tipos/recorrencias/DadosPagadorRec/pagador.codMun.yaml"
+            $ref: "../atributos/herdados/DadosPagadorRec.pagador.codMun.yaml"
     oneOf:
       - $ref: "../../comum/identificacao/schemas/CPF.yaml"
       - $ref: "../../comum/identificacao/schemas/CNPJ.yaml"

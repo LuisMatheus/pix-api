@@ -14,9 +14,9 @@ allOf:
           - $ref: "../../../comum/schemas/CobApresentacao.yaml"
           - $ref: "../../schemas/CobExpiracao.yaml"
       txid:
-        $ref: "../../../../tipos/comum/identificacao/TxId.yaml"
+        $ref: "../../../../base/identificacao/TxId.yaml"
       revisao:
-        $ref: "../../../../tipos/cobrancas/comum/Revisao.yaml"
+        $ref: "../../../../base/identificacao/Revisao.yaml"
   - type: "object"
     properties:
       devedor:
@@ -27,7 +27,7 @@ allOf:
   - type: "object"
     properties:
       status:
-        $ref: "../../../../tipos/enums/cobrancas/imediata/CobStatus.yaml"
+        $ref: "../../atributos/enums/CobStatus.yaml"
   - type: "object"
     properties:
       valor:

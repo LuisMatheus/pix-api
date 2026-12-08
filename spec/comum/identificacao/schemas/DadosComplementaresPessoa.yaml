@@ -1,10 +1,10 @@
 type: "object"
 properties:
   logradouro:
-    $ref: "../../../tipos/comum/identificacao/DadosComplementaresPessoa/logradouro.yaml"
+    $ref: "../atributos/locais/DadosComplementaresPessoa.logradouro.yaml"
   cidade:
-    $ref: "../../../tipos/comum/identificacao/DadosComplementaresPessoa/cidade.yaml"
+    $ref: "../atributos/locais/DadosComplementaresPessoa.cidade.yaml"
   uf:
-    $ref: "../../../tipos/comum/identificacao/DadosComplementaresPessoa/uf.yaml"
+    $ref: "../atributos/locais/DadosComplementaresPessoa.uf.yaml"
   cep:
-    $ref: "../../../tipos/comum/identificacao/DadosComplementaresPessoa/cep.yaml"
+    $ref: "../atributos/locais/DadosComplementaresPessoa.cep.yaml"

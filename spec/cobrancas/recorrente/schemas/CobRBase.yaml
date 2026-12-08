@@ -4,7 +4,7 @@ required: ["ajusteDiaUtil"]
 description: "Atributos de cobrança recorrente"
 properties:
   infoAdicional:
-    $ref: "../../../tipos/cobrancas/recorrente/CobRBase/infoAdicional.yaml"
+    $ref: "../atributos/locais/CobRBase.infoAdicional.yaml"
   calendario:
     type: "object"
     title: "Informações sobre calendário da cobrança"
@@ -12,7 +12,7 @@ properties:
     description: ""
     properties:
       dataDeVencimento:
-        $ref: "../../../tipos/cobrancas/recorrente/CobRBase/calendario.dataDeVencimento.yaml"
+        $ref: "../atributos/herdados/CobRBase.calendario.dataDeVencimento.yaml"
   valor:
     type: "object"
     title: "Valor da cobrança recorrente"
@@ -20,7 +20,7 @@ properties:
     description: "Valor da cobrança recorrente"
     properties:
       original:
-        $ref: "../../../tipos/cobrancas/comum/ValorOriginalCobranca.yaml"
+        $ref: "../../../base/valores/ValorOriginalCobranca.yaml"
   ajusteDiaUtil:
     type: "boolean"
     title: "Ajuste data prevista para liquidação para próximo dia útil"

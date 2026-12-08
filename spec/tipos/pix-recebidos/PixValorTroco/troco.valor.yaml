@@ -1,4 +1,0 @@
-allOf:
-  - $ref: "../../comum/valores/ValorDecimal.yaml"
-title: "Valor do Troco Pix"
-description: "Valor do Troco Pix."

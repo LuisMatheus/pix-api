@@ -1,0 +1,4 @@
+title: "Juro aplicado"
+description: "Juro aplicado à cobrança"
+allOf:
+  - $ref: "../../../../../base/valores/ValorDecimal.yaml"

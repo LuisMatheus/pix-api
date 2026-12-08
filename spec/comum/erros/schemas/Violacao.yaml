@@ -2,8 +2,8 @@ type: "object"
 title: "Violações"
 properties:
   razao:
-    $ref: "../../../tipos/comum/erros/Violacao/razao.yaml"
+    $ref: "../atributos/locais/Violacao.razao.yaml"
   propriedade:
-    $ref: "../../../tipos/comum/erros/Violacao/propriedade.yaml"
+    $ref: "../atributos/locais/Violacao.propriedade.yaml"
   valor:
-    $ref: "../../../tipos/comum/erros/Violacao/valor.yaml"
+    $ref: "../atributos/locais/Violacao.valor.yaml"

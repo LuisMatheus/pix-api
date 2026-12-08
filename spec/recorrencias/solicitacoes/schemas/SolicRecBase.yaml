@@ -4,14 +4,14 @@ required: ["calendario", "pagador", "idRec","destinatario"]
 description: "Dados criados ou alterados da cobrança recorrente via API Pix"
 properties:
   idRec:
-    $ref: "../../../tipos/recorrencias/identidade/RecId.yaml"
+    $ref: "../../../base/identificacao/RecId.yaml"
   calendario:
     type: "object"
     title: "Informações de Calendário da Solicitação da Recorrência"
     required: ["dataExpiracaoSolicitacao"]
     properties:
       dataExpiracaoSolicitacao:
-        $ref: "../../../tipos/recorrencias/solicitacoes/SolicRecBase/calendario.dataExpiracaoSolicitacao.yaml"
+        $ref: "../atributos/herdados/SolicRecBase.calendario.dataExpiracaoSolicitacao.yaml"
   destinatario:
     allOf:
       - $ref: "../../../comum/identificacao/schemas/DadosBancarios.yaml"

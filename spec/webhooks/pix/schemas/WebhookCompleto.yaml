@@ -3,11 +3,8 @@ required: ["webhookUrl", "cnpj", "criacao"]
 title: "Webhook"
 properties:
   webhookUrl:
-    $ref: "../../../tipos/webhooks/pix/WebhookCompleto/webhookUrl.yaml"
+    $ref: "../atributos/locais/WebhookCompleto.webhookUrl.yaml"
   cnpj:
-    allOf:
-      - $ref: "../../../tipos/comum/identificacao/Documentos.yaml#/CNPJ"
-    title: "CNPJ"
-    description: "Filtro pelo CNPJ do devedor. Não pode ser utilizado ao mesmo tempo que o CPF."
+    $ref: "../atributos/herdados/CnpjWebhookPix.yaml"
   criacao:
-    $ref: "../../../tipos/webhooks/comum/CriacaoWebhook.yaml"
+    $ref: "../../comum/atributos/herdados/CriacaoWebhook.yaml"

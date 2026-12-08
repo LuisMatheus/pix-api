@@ -4,4 +4,4 @@ description: "Informações detalhadas acerca da documentação fiscal."
 required: ["chaveDeAcesso"]
 properties:
   chaveDeAcesso:
-    $ref: "../../tipos/tributos/DocumentoFiscal/chaveDeAcesso.yaml"
+    $ref: "../atributos/locais/DocumentoFiscal.chaveDeAcesso.yaml"

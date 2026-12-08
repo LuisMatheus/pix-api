@@ -2,8 +2,8 @@ type: "object"
 required: ["valor"]
 properties:
   valor:
-    $ref: "../../../tipos/pix-recebidos/devolucoes/DevolucaoSolicitada/valor.yaml"
+    $ref: "../atributos/herdados/DevolucaoSolicitada.valor.yaml"
   natureza:
-    $ref: "../../../tipos/enums/pix-recebidos/devolucoes/DevolucaoSolicitadaNatureza.yaml"
+    $ref: "../atributos/enums/DevolucaoSolicitadaNatureza.yaml"
   descricao:
-    $ref: "../../../tipos/pix-recebidos/devolucoes/DadosDevolucao.yaml#/Descricao"
+    $ref: "../atributos/locais/DescricaoDevolucao.yaml"

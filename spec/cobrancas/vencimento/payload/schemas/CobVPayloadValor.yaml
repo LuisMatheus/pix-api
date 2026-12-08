@@ -4,14 +4,14 @@ required: ["final"]
 description: "Todos os campos que indicam valores monetários obedecem ao pattern \\d{1,10}\\.\\d{2}. O separador decimal é o caractere ponto. Não é aplicável utilizar separador de milhar. Exemplos de valores aderentes ao padrão: “1.00”, “123.99”, “123456789.23"
 properties:
   original:
-    $ref: "../../../../tipos/cobrancas/comum/ValorOriginalCobranca.yaml"
+    $ref: "../../../../base/valores/ValorOriginalCobranca.yaml"
   multa:
-    $ref: "../../../../tipos/cobrancas/vencimento/payload/CobVPayloadValor/multa.yaml"
+    $ref: "../atributos/herdados/CobVPayloadValor.multa.yaml"
   juros:
-    $ref: "../../../../tipos/cobrancas/vencimento/payload/CobVPayloadValor/juros.yaml"
+    $ref: "../atributos/herdados/CobVPayloadValor.juros.yaml"
   abatimento:
-    $ref: "../../../../tipos/cobrancas/vencimento/payload/CobVPayloadValor/abatimento.yaml"
+    $ref: "../atributos/herdados/CobVPayloadValor.abatimento.yaml"
   desconto:
-    $ref: "../../../../tipos/cobrancas/vencimento/payload/CobVPayloadValor/desconto.yaml"
+    $ref: "../atributos/herdados/CobVPayloadValor.desconto.yaml"
   final:
-    $ref: "../../../../tipos/cobrancas/vencimento/payload/CobVPayloadValor/final.yaml"
+    $ref: "../atributos/herdados/CobVPayloadValor.final.yaml"

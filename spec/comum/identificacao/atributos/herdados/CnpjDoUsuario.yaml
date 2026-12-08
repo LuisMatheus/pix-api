@@ -1,0 +1,4 @@
+allOf:
+  - $ref: "../../../../base/identificacao/CNPJ.yaml"
+title: "CNPJ"
+description: "CNPJ do usuário."

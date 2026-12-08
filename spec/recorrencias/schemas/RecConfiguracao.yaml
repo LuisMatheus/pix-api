@@ -3,4 +3,4 @@ title: "Configuração da Recorrência"
 required: ["politicaRetentativa"]
 properties:
   politicaRetentativa:
-    $ref: "../../tipos/enums/recorrencias/RecConfiguracao/politicaRetentativa.yaml"
+    $ref: "../atributos/enums/RecConfiguracao.politicaRetentativa.yaml"

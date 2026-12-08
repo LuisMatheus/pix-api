@@ -1,0 +1,4 @@
+allOf:
+  - $ref: "../../../base/valores/ValorDecimal.yaml"
+title: "Valor relativo aos juros."
+description: "Valor dos juros."

@@ -1,3 +1,0 @@
-allOf:
-  - $ref: "../../../comum/valores/ValorDecimal.yaml"
-title: "Valor"

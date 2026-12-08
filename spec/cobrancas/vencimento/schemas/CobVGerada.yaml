@@ -24,9 +24,9 @@ allOf:
           - $ref: "../../comum/schemas/CobCriacao.yaml"
           - $ref: "CobDataDeVencimento.yaml"
       txid:
-        $ref: "../../../tipos/comum/identificacao/TxId.yaml"
+        $ref: "../../../base/identificacao/TxId.yaml"
       revisao:
-        $ref: "../../../tipos/cobrancas/comum/Revisao.yaml"
+        $ref: "../../../base/identificacao/Revisao.yaml"
   - $ref: "../../../comum/identificacao/schemas/DadosDevedor.yaml"
   - $ref: "../../../comum/identificacao/schemas/DadosRecebedor.yaml"
   - type: "object"
@@ -40,7 +40,7 @@ allOf:
   - type: "object"
     properties:
       status:
-        $ref: "../../../tipos/enums/cobrancas/vencimento/CobVStatus.yaml"
+        $ref: "../atributos/enums/CobVStatus.yaml"
   - type: "object"
     properties:
       valor:

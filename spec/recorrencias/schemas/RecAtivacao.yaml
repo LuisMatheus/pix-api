@@ -8,7 +8,7 @@ properties:
     description: "Dados relacionados à confirmação da ativação da recorrência."
     properties:
       tipoJornada:
-        $ref: "../../tipos/enums/recorrencias/RecAtivacao/ativacao.tipoJornada.yaml"
+        $ref: "../atributos/enums/RecAtivacao.ativacao.tipoJornada.yaml"
       dadosJornada:
         type: "object"
         title: "Dados de confirmação da jornada e início da recorrência"
@@ -19,4 +19,4 @@ properties:
             description: "Dado de preenchimento obrigatório quando utilizada a Jornada 3. Este campo deve ser removido pelo PSP Recebedor quando a ativação for realizada pelas jornadas 1, 2 ou 4."
             properties:
               txid:
-                $ref: "../../tipos/comum/identificacao/TxId.yaml"
+                $ref: "../../base/identificacao/TxId.yaml"

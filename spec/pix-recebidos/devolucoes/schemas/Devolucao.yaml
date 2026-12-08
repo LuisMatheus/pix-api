@@ -3,18 +3,18 @@ title: "Devolução"
 required: ["id", "rtrId", "valor", "horario", "status"]
 properties:
   id:
-    $ref: "../../../tipos/pix-recebidos/devolucoes/DevolucaoId.yaml"
+    $ref: "../../../base/identificacao/DevolucaoId.yaml"
   rtrId:
-    $ref: "../../../tipos/pix-recebidos/devolucoes/RtrId.yaml"
+    $ref: "../../../base/identificacao/RtrId.yaml"
   valor:
-    $ref: "../../../tipos/pix-recebidos/devolucoes/DadosDevolucao.yaml#/Valor"
+    $ref: "../atributos/herdados/ValorDevolucao.yaml"
   natureza:
-    $ref: "../../../tipos/enums/pix-recebidos/devolucoes/DevolucaoNatureza.yaml"
+    $ref: "../atributos/enums/DevolucaoNatureza.yaml"
   descricao:
-    $ref: "../../../tipos/pix-recebidos/devolucoes/DadosDevolucao.yaml#/Descricao"
+    $ref: "../atributos/locais/DescricaoDevolucao.yaml"
   horario:
     $ref: "HorarioDevolucao.yaml"
   status:
-    $ref: "../../../tipos/enums/pix-recebidos/devolucoes/DevolucaoStatus.yaml"
+    $ref: "../atributos/enums/DevolucaoStatus.yaml"
   motivo:
-    $ref: "../../../tipos/pix-recebidos/devolucoes/DadosDevolucao.yaml#/Motivo"
+    $ref: "../atributos/locais/MotivoDevolucao.yaml"

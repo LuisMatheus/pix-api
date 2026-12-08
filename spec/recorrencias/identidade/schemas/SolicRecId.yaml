@@ -4,4 +4,4 @@ required: ["idSolicRec"]
 description: "Dados criados ou alterados da cobrança recorrente via API Pix"
 properties:
   idSolicRec:
-    $ref: "../../../tipos/recorrencias/identidade/SolicRecId/idSolicRec.yaml"
+    $ref: "../atributos/locais/SolicRecId.idSolicRec.yaml"

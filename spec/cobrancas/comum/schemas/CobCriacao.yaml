@@ -3,4 +3,4 @@ title: "Criação"
 required: ["criacao"]
 properties:
   criacao:
-    $ref: "../../../tipos/cobrancas/comum/CobCriacao/criacao.yaml"
+    $ref: "../atributos/herdados/CobCriacao.criacao.yaml"

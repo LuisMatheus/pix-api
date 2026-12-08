@@ -3,7 +3,7 @@ parameters:
     in: "path"
     required: true
     schema:
-      $ref: "../../tipos/pix-recebidos/EndToEndId.yaml"
+      $ref: "../../base/identificacao/EndToEndId.yaml"
 get:
   tags:
     - "Pix"

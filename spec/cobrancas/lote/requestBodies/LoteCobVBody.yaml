@@ -6,7 +6,7 @@ content:
       required: ["descricao", "cobsv"]
       properties:
         descricao:
-          $ref: "../../../tipos/cobrancas/lote/DadosLote.yaml#/Descricao"
+          $ref: "../atributos/locais/DescricaoLote.yaml"
         cobsv:
           type: "array"
           items:
@@ -15,7 +15,7 @@ content:
                 required: ["txid"]
                 properties:
                   txid:
-                    $ref: "../../../tipos/comum/identificacao/TxId.yaml"
+                    $ref: "../../../base/identificacao/TxId.yaml"
               - $ref: "../../vencimento/schemas/CobVSolicitada.yaml"
     examples:
       exemplo1:

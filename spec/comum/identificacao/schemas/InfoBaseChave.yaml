@@ -3,6 +3,6 @@ required: ["tipo", "chave"]
 title: "Informação de Chave DICT"
 properties:
   tipo:
-    $ref: "../../../tipos/enums/comum/identificacao/InfoBaseChave/tipo.yaml"
+    $ref: "../atributos/enums/InfoBaseChave.tipo.yaml"
   chave:
-    $ref: "../../../tipos/comum/identificacao/ChavePixCobranca.yaml"
+    $ref: "../../../base/identificacao/ChavePixCobranca.yaml"

@@ -5,8 +5,8 @@ properties:
     required: ["valor", "modalidadeAgente", "prestadorDoServicoDeSaque"]
     properties:
       valor:
-        $ref: "../../tipos/pix-recebidos/PixValorSaque/saque.valor.yaml"
+        $ref: "../atributos/herdados/PixValorSaque.saque.valor.yaml"
       modalidadeAgente:
-        $ref: "../../tipos/enums/comum/identificacao/ModalidadeAgenteSaque.yaml"
+        $ref: "../../base/enums/ModalidadeAgenteSaque.yaml"
       prestadorDoServicoDeSaque:
-        $ref: "../../tipos/comum/identificacao/PrestadorDoServicoDeSaque.yaml"
+        $ref: "../../base/bancario/PrestadorDoServicoDeSaque.yaml"

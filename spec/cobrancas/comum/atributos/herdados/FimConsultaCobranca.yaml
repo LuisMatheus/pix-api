@@ -1,0 +1,3 @@
+allOf:
+  - $ref: "../../../../base/consulta/Fim.yaml"
+example: "2020-04-01T17:00:00Z"

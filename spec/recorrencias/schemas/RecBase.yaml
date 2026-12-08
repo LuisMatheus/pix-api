@@ -10,14 +10,14 @@ properties:
     description: "Informações sobre o objeto da recorrência."
     properties:
       objeto:
-        $ref: "../../tipos/recorrencias/RecBase/vinculo.objeto.yaml"
+        $ref: "../atributos/locais/RecBase.vinculo.objeto.yaml"
       devedor:
         description: "O objeto devedor organiza as informações sobre o devedor da recorrência."
         oneOf:
           - $ref: "PessoaFisicaRecorrencia.yaml"
           - $ref: "PessoaJuridicaRecorrencia.yaml"
       contrato:
-        $ref: "../../tipos/recorrencias/RecBase/vinculo.contrato.yaml"
+        $ref: "../atributos/locais/RecBase.vinculo.contrato.yaml"
   calendario:
     type: "object"
     title: "Informações sobre calendário da recorrência"
@@ -25,15 +25,15 @@ properties:
     description: "Informações sobre calendário da recorrência"
     properties:
       dataInicial:
-        $ref: "../../tipos/recorrencias/DataInicialRecorrencia.yaml"
+        $ref: "../atributos/herdados/DataInicialRecorrencia.yaml"
       dataFinal:
-        $ref: "../../tipos/recorrencias/RecBase/calendario.dataFinal.yaml"
+        $ref: "../atributos/herdados/RecBase.calendario.dataFinal.yaml"
       periodicidade:
-        $ref: "../../tipos/enums/recorrencias/RecBase/calendario.periodicidade.yaml"
+        $ref: "../atributos/enums/RecBase.calendario.periodicidade.yaml"
   valor:
     type: "object"
     properties:
       valorRec:
-        $ref: "../../tipos/recorrencias/RecBase/valor.valorRec.yaml"
+        $ref: "../atributos/herdados/RecBase.valor.valorRec.yaml"
       valorMinimoRecebedor:
-        $ref: "../../tipos/recorrencias/RecBase/valor.valorMinimoRecebedor.yaml"
+        $ref: "../atributos/herdados/RecBase.valor.valorMinimoRecebedor.yaml"

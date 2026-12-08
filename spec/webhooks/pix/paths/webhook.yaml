@@ -4,12 +4,12 @@ get:
       name: "inicio"
       required: false
       schema:
-        $ref: "../../../tipos/comum/consulta/Inicio.yaml"
+        $ref: "../../../base/consulta/Inicio.yaml"
     - in: "query"
       name: "fim"
       required: false
       schema:
-        $ref: "../../../tipos/comum/consulta/Fim.yaml"
+        $ref: "../../../base/consulta/Fim.yaml"
     - $ref: "../../../comum/paginacao/parameters/paginaAtual.yaml"
     - $ref: "../../../comum/paginacao/parameters/itensPorPagina.yaml"
   tags:

@@ -1,0 +1,4 @@
+allOf:
+  - $ref: "../../../../base/bancario/Agencia.yaml"
+title: "Agência"
+description: "Número da agência do usuário."

@@ -29,12 +29,24 @@ O comando `npm run bundle` insere os fragmentos na ordem de `spec/openapi.yaml` 
 ```text
 spec/
   openapi.yaml
+  base/
+    bancario/
+    consulta/
+    datas/
+    enums/
+    identificacao/
+    locations/
+    valores/
   cobrancas/
     comum/
     imediata/
     vencimento/
     recorrente/
     lote/
+      atributos/
+        enums/
+        herdados/
+        locais/
   recorrencias/
     identidade/
     payload/
@@ -47,8 +59,6 @@ spec/
   webhooks/
   tributos/
   comum/
-  tipos/
-    enums/
   documentacao/
   redoc/
 ```
@@ -57,9 +67,11 @@ Abra `spec/openapi.yaml` no VS Code e siga os `$ref` relativos para navegar até
 
 Para adicionar um modelo ou uma operação, crie o arquivo YAML no domínio e registre um único `$ref` para ele na chave pública correspondente em `spec/openapi.yaml`. Em `info.x-pix-descricao`, a ordem dos arquivos Markdown define o texto de abertura publicado no Redoc.
 
-Guarde tipos simples em `spec/tipos/<domínio>/` e enums em `spec/tipos/enums/<domínio>/`. Procure primeiro um tipo reutilizável e deixe no modelo o título ou a descrição que depende do contexto. Para agrupar tipos relacionados em um arquivo, use um `$ref` relativo com o ponteiro da definição, como `ContaBancaria.yaml#/Agencia`. [Tipos de conta bancária](spec/tipos/comum/identificacao/ContaBancaria.yaml)
+Guarde cada tipo compartilhado em um arquivo de `spec/base/<assunto>/`. Enums compartilhados ficam em `spec/base/enums/`. [Agencia.yaml](spec/base/bancario/Agencia.yaml)
 
-O bundle insere no ponto de uso os tipos sem registro no índice, como as definições compartilhadas de [DadosDevolucao.yaml](spec/tipos/pix-recebidos/devolucoes/DadosDevolucao.yaml). Registre em `spec/openapi.yaml` os tipos que têm entrada própria em `components.schemas`, como [ValorDecimal](spec/tipos/comum/valores/ValorDecimal.yaml).
+Dentro de cada domínio, use `atributos/locais/` para definições próprias, `atributos/herdados/` para especializações de outros tipos e `atributos/enums/` para enums locais. Procure manter até três definições por cadeia de herança. Em lotes, `InicioConsultaLote` reutiliza `Inicio`, que reutiliza `DataHora`. [InicioConsultaLote.yaml](spec/cobrancas/lote/atributos/herdados/InicioConsultaLote.yaml)
+
+Modelos, rotas e corpos de requisição compõem seus campos por `$ref` relativos. O bundle insere as definições sem registro no ponto de uso. Registre em `spec/openapi.yaml` os tipos que têm entrada própria em `components.schemas`. [ParametrosConsultaLote.yaml](spec/cobrancas/lote/schemas/ParametrosConsultaLote.yaml)
 
 ### Execução local (padrão)
 

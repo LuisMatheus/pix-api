@@ -3,12 +3,6 @@ required: ["agencia", "conta"]
 title: "Informações de Agência e Conta"
 properties:
   agencia:
-    allOf:
-      - $ref: "../../../tipos/comum/identificacao/ContaBancaria.yaml#/Agencia"
-    title: "Agência"
-    description: "Número da agência do usuário."
+    $ref: "../atributos/herdados/AgenciaUsuario.yaml"
   conta:
-    allOf:
-      - $ref: "../../../tipos/comum/identificacao/ContaBancaria.yaml#/Conta"
-    title: "Conta Corrente"
-    description: "Número da conta do usuário."
+    $ref: "../atributos/herdados/ContaUsuario.yaml"

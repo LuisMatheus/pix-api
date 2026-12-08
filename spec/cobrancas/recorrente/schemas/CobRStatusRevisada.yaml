@@ -2,4 +2,4 @@ type: "object"
 title: "Status da Cobrança Recorrente"
 properties:
   status:
-    $ref: "../../../tipos/enums/cobrancas/recorrente/CobRStatusRevisada/status.yaml"
+    $ref: "../atributos/enums/CobRStatusRevisada.status.yaml"

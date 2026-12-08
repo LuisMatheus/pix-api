@@ -10,13 +10,13 @@ properties:
       required: ["dataLiquidacao", "tipo", "endToEndId", "status","atualizacao"]
       properties:
         dataLiquidacao:
-          $ref: "../../../tipos/cobrancas/recorrente/CobRTentativas/tentativas.items.dataLiquidacao.yaml"
+          $ref: "../atributos/herdados/CobRTentativas.tentativas.dataLiquidacao.yaml"
         tipo:
-          $ref: "../../../tipos/enums/cobrancas/recorrente/CobRTentativas/tentativas.items.tipo.yaml"
+          $ref: "../atributos/enums/CobRTentativas.tentativas.tipo.yaml"
         status:
-          $ref: "../../../tipos/enums/cobrancas/recorrente/StatusTentativaCobranca.yaml"
+          $ref: "../atributos/enums/StatusTentativaCobranca.yaml"
         endToEndId:
-          $ref: "../../../tipos/pix-recebidos/EndToEndId.yaml"
+          $ref: "../../../base/identificacao/EndToEndId.yaml"
         atualizacao:
           type: "array"
           title: "Histórico de Status da Tentativa"
@@ -26,9 +26,9 @@ properties:
             required: ["status", "data"]
             properties:
               status:
-                $ref: "../../../tipos/enums/cobrancas/recorrente/StatusTentativaCobranca.yaml"
+                $ref: "../atributos/enums/StatusTentativaCobranca.yaml"
               data:
-                $ref: "../../../tipos/cobrancas/recorrente/CobRTentativas/tentativas.items.atualizacao.items.data.yaml"
+                $ref: "../atributos/herdados/CobRTentativas.tentativas.atualizacao.data.yaml"
         rejeicao:
           type: "object"
           title: "Informações sobre a rejeição da tentativa da cobrança"
@@ -36,6 +36,6 @@ properties:
           description: "Informações sobre a rejeição da tentativa da cobrança"
           properties:
             codigo:
-              $ref: "../../../tipos/enums/cobrancas/recorrente/CobRTentativas/tentativas.items.rejeicao.codigo.yaml"
+              $ref: "../atributos/enums/CobRTentativas.tentativas.rejeicao.codigo.yaml"
             descricao:
-              $ref: "../../../tipos/cobrancas/recorrente/CobRTentativas/tentativas.items.rejeicao.descricao.yaml"
+              $ref: "../atributos/locais/CobRTentativas.tentativas.rejeicao.descricao.yaml"

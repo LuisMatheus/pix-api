@@ -3,6 +3,6 @@ title: "Data de Vencimento"
 required: ["dataDeVencimento"]
 properties:
   dataDeVencimento:
-    $ref: "../../../tipos/cobrancas/vencimento/CobDataDeVencimento/dataDeVencimento.yaml"
+    $ref: "../atributos/herdados/CobDataDeVencimento.dataDeVencimento.yaml"
   validadeAposVencimento:
-    $ref: "../../../tipos/cobrancas/vencimento/CobDataDeVencimento/validadeAposVencimento.yaml"
+    $ref: "../atributos/locais/CobDataDeVencimento.validadeAposVencimento.yaml"

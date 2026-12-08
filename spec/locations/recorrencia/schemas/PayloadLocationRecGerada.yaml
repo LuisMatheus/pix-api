@@ -4,8 +4,8 @@ description: "Identificador da localização do payload completo."
 required: ["id", "location", "tipo", "criacao"]
 properties:
   id:
-    $ref: "../../../tipos/locations/recorrencia/PayloadLocationRecId.yaml"
+    $ref: "../../../base/locations/PayloadLocationRecId.yaml"
   location:
-    $ref: "../../../tipos/locations/recorrencia/PayloadLocationRecGerada/location.yaml"
+    $ref: "../atributos/herdados/PayloadLocationRecGerada.location.yaml"
   criacao:
-    $ref: "../../../tipos/locations/comum/DadosLocation.yaml#/Criacao"
+    $ref: "../../comum/atributos/herdados/CriacaoLocation.yaml"

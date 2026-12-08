@@ -14,7 +14,7 @@ post:
       headers:
         location:
           schema:
-            $ref: "../../../tipos/locations/comum/DadosLocation.yaml#/CabecalhoLocationCriada"
+            $ref: "../../comum/atributos/locais/CabecalhoLocationCriada.yaml"
       content:
         "application/json":
           schema:
@@ -43,12 +43,12 @@ get:
       name: "inicio"
       required: true
       schema:
-        $ref: "../../../tipos/comum/consulta/Inicio.yaml"
+        $ref: "../../../base/consulta/Inicio.yaml"
     - in: "query"
       name: "fim"
       required: true
       schema:
-        $ref: "../../../tipos/comum/consulta/Fim.yaml"
+        $ref: "../../../base/consulta/Fim.yaml"
     - name: "txIdPresente"
       in: "query"
       schema:
@@ -56,7 +56,7 @@ get:
     - name: "tipoCob"
       in: "query"
       schema:
-        $ref: "../../../tipos/enums/locations/cobranca/FiltroTipoCobrancaLocation.yaml"
+        $ref: "../atributos/enums/FiltroTipoCobrancaLocation.yaml"
     - $ref: "../../../comum/paginacao/parameters/paginaAtual.yaml"
     - $ref: "../../../comum/paginacao/parameters/itensPorPagina.yaml"
   tags:

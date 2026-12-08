@@ -2,4 +2,4 @@ type: "object"
 title: "Expiração"
 properties:
   expiracao:
-    $ref: "../../../tipos/cobrancas/imediata/CobExpiracao/expiracao.yaml"
+    $ref: "../atributos/locais/CobExpiracao.expiracao.yaml"

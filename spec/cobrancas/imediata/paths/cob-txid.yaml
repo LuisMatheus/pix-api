@@ -3,7 +3,7 @@ parameters:
     in: path
     required: true
     schema:
-      $ref: "../../../tipos/comum/identificacao/TxId.yaml"
+      $ref: "../../../base/identificacao/TxId.yaml"
 put:
   tags:
     - "Cob"
@@ -84,7 +84,7 @@ get:
       in: "query"
       required: false
       schema:
-        $ref: "../../../tipos/cobrancas/comum/Revisao.yaml"
+        $ref: "../../../base/identificacao/Revisao.yaml"
   tags:
     - "Cob"
   summary: "Consultar cobrança imediata."

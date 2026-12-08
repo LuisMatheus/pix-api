@@ -34,13 +34,13 @@ allOf:
   - type: "object"
     properties:
       txid:
-        $ref: "../../../../tipos/comum/identificacao/TxId.yaml"
+        $ref: "../../../../base/identificacao/TxId.yaml"
       revisao:
-        $ref: "../../../../tipos/cobrancas/comum/Revisao.yaml"
+        $ref: "../../../../base/identificacao/Revisao.yaml"
   - type: "object"
     properties:
       status:
-        $ref: "../../../../tipos/enums/cobrancas/vencimento/CobVStatus.yaml"
+        $ref: "../../atributos/enums/CobVStatus.yaml"
   - type: "object"
     properties:
       valor:

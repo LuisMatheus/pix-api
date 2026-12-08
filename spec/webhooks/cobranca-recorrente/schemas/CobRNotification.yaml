@@ -6,11 +6,11 @@ allOf:
   - type: "object"
     properties:
       idRec:
-        $ref: "../../../tipos/recorrencias/identidade/RecId.yaml"
+        $ref: "../../../base/identificacao/RecId.yaml"
   - type: "object"
     properties:
       txid:
-        $ref: "../../../tipos/comum/identificacao/TxId.yaml"
+        $ref: "../../../base/identificacao/TxId.yaml"
   - $ref: "../../../cobrancas/recorrente/schemas/CobRStatus.yaml"
   - $ref: "../../../cobrancas/recorrente/schemas/CobRAtualizacao.yaml"
   - $ref: "../../../cobrancas/recorrente/schemas/CobRTentativas.yaml"
@@ -23,7 +23,7 @@ allOf:
         description: "Valor da cobrança recorrente. Deve ser preenchido quando houver informação de tributo preenchida."
         properties:
           original:
-            $ref: "../../../tipos/cobrancas/comum/ValorOriginalCobranca.yaml"
+            $ref: "../../../base/valores/ValorOriginalCobranca.yaml"
   - type: "object"
     properties:
       tributo:

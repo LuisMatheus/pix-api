@@ -3,4 +3,4 @@ title: "Apresentação"
 required: ["apresentacao"]
 properties:
   apresentacao:
-    $ref: "../../../tipos/cobrancas/comum/CobApresentacao/apresentacao.yaml"
+    $ref: "../atributos/herdados/CobApresentacao.apresentacao.yaml"

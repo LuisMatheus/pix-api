@@ -1,0 +1,4 @@
+allOf:
+  - $ref: "../../../base/valores/ValorDecimal.yaml"
+title: "Valor relativo a desconto."
+description: "Valor do desconto."

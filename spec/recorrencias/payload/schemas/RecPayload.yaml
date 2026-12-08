@@ -6,7 +6,7 @@ allOf:
   - type: "object"
     properties:
       idRec:
-        $ref: "../../../tipos/recorrencias/identidade/RecId.yaml"
+        $ref: "../../../base/identificacao/RecId.yaml"
   - $ref: "../../schemas/RecBase.yaml"
   - type: "object"
     properties:
@@ -18,6 +18,6 @@ allOf:
             required: ["ispbParticipante"]
             properties:
               ispbParticipante:
-                $ref: "../../../tipos/recorrencias/payload/RecPayload/recebedor.ispbParticipante.yaml"
+                $ref: "../atributos/herdados/RecPayload.recebedor.ispbParticipante.yaml"
   - $ref: "../../schemas/RecConfiguracao.yaml"
   - $ref: "../../schemas/RecAtualizacao.yaml"

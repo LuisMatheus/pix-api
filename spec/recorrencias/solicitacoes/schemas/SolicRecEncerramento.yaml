@@ -12,4 +12,4 @@ properties:
         description: "Informações sobre a rejeição da solicitação de recorrência"
         properties:
           motivo:
-            $ref: "../../../tipos/enums/recorrencias/solicitacoes/SolicRecEncerramento/encerramento.rejeicao.motivo.yaml"
+            $ref: "../atributos/enums/SolicRecEncerramento.encerramento.rejeicao.motivo.yaml"

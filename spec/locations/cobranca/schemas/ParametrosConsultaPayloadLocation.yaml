@@ -4,13 +4,13 @@ description: "Parâmetros utilizados para a realização de uma consulta de loca
 required: ["inicio", "fim", "paginacao"]
 properties:
   inicio:
-    $ref: "../../../tipos/locations/cobranca/ParametrosConsultaPayloadLocation/inicio.yaml"
+    $ref: "../atributos/herdados/InicioConsultaLocation.yaml"
   fim:
-    $ref: "../../../tipos/locations/cobranca/ParametrosConsultaPayloadLocation/fim.yaml"
+    $ref: "../atributos/herdados/FimConsultaLocation.yaml"
   txIdPresente:
     type: "boolean"
     description: "Filtro pela existência de txid."
   tipoCob:
-    $ref: "../../../tipos/enums/locations/cobranca/FiltroTipoCobrancaLocation.yaml"
+    $ref: "../atributos/enums/FiltroTipoCobrancaLocation.yaml"
   paginacao:
     $ref: "../../../comum/paginacao/schemas/Paginacao.yaml"

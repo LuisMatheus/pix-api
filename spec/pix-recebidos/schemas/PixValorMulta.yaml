@@ -5,4 +5,4 @@ properties:
     required: ["valor"]
     properties:
       valor:
-        $ref: "../../tipos/pix-recebidos/PixValorMulta/multa.valor.yaml"
+        $ref: "../atributos/herdados/PixValorMulta.multa.valor.yaml"

@@ -1,0 +1,4 @@
+title: "Desconto aplicado"
+description: "Descontos aplicados à cobrança"
+allOf:
+  - $ref: "../../../../../base/valores/ValorDecimal.yaml"

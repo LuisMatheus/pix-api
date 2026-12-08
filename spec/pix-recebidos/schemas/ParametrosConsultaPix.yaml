@@ -4,12 +4,12 @@ description: "Parâmetros utilizados para a realização de uma consulta de Pix.
 required: ["inicio", "fim", "paginacao"]
 properties:
   inicio:
-    $ref: "../../tipos/pix-recebidos/ParametrosConsultaPix/inicio.yaml"
+    $ref: "../atributos/herdados/InicioConsultaPix.yaml"
   fim:
-    $ref: "../../tipos/pix-recebidos/ParametrosConsultaPix/fim.yaml"
+    $ref: "../atributos/herdados/FimConsultaPix.yaml"
   txid:
     allOf:
-      - $ref: "../../tipos/comum/identificacao/TxId.yaml"
+      - $ref: "../../base/identificacao/TxId.yaml"
       - pattern: "[a-zA-Z0-9]{1,35}"
   txIdPresente:
     type: "boolean"
@@ -21,12 +21,8 @@ properties:
     type: "boolean"
     description: "Filtro pela finalidade MED. Quando preenchido com `true` apenas os Pix (PACS008) cuja finalidade seja uma devolução no âmbito do MED serão retornados. Quando preenchido com `false` todos os Pix que não forem MED serão retornados. Na ausência deste filtro, qualquer Pix que atenda aos demais parâmetros de pesquisa será retornado na resposta."
   cpf:
-    allOf:
-      - $ref: "../../tipos/comum/identificacao/Documentos.yaml#/CPF"
-    description: "CPF"
+    $ref: "../atributos/herdados/CpfConsultaPix.yaml"
   cnpj:
-    allOf:
-      - $ref: "../../tipos/comum/identificacao/Documentos.yaml#/CNPJ"
-    description: "CNPJ"
+    $ref: "../atributos/herdados/CnpjConsultaPix.yaml"
   paginacao:
     $ref: "../../comum/paginacao/schemas/Paginacao.yaml"

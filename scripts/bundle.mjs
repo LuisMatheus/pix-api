@@ -197,7 +197,6 @@ export function bundle(root = specRoot) {
     pointers.set(target.id, pointer);
   }
 
-  const typesDirectory = resolve(root, 'tipos') + sep;
   function renderModule(module, pointer, trail = []) {
     const { file, id } = module;
     if (trail.includes(id)) {
@@ -212,7 +211,9 @@ export function bundle(root = specRoot) {
         const [start, end] = scalar.range;
         return { start, end, replacement: quote(registered, scalar) };
       }
-      if (!target.file.startsWith(typesDirectory) || !target.file.endsWith('.yaml')) {
+      const directories = relative(root, dirname(target.file)).split(sep);
+      const isAttribute = directories[0] === 'base' || directories.includes('atributos');
+      if (!isAttribute || !target.file.endsWith('.yaml')) {
         throw new Error(`${file}: $ref sem registro no índice: ${scalar.value}`);
       }
       if (map.items.length !== 1) {

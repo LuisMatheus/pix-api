@@ -1,6 +1,6 @@
 type: "object"
 properties:
   solicitacao:
-    $ref: "../../../tipos/pix-recebidos/devolucoes/HorarioDevolucao/solicitacao.yaml"
+    $ref: "../atributos/herdados/HorarioDevolucao.solicitacao.yaml"
   liquidacao:
-    $ref: "../../../tipos/pix-recebidos/devolucoes/HorarioDevolucao/liquidacao.yaml"
+    $ref: "../atributos/herdados/HorarioDevolucao.liquidacao.yaml"

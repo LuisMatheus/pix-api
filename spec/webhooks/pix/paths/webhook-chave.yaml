@@ -3,7 +3,7 @@ parameters:
     in: "path"
     required: true
     schema:
-      $ref: "../../../tipos/comum/identificacao/ChavePix.yaml"
+      $ref: "../../../base/identificacao/ChavePix.yaml"
 put:
   tags:
     - Webhook

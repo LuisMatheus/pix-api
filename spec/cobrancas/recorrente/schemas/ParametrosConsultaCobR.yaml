@@ -4,22 +4,22 @@ description: "Parâmetros utilizados para a realização de uma consulta de cobr
 required: ["inicio", "fim", "paginacao"]
 properties:
   inicio:
-    $ref: "../../../tipos/cobrancas/recorrente/ParametrosConsultaCobR/inicio.yaml"
+    $ref: "../atributos/herdados/InicioConsultaCobrancaRecorrente.yaml"
   fim:
-    $ref: "../../../tipos/cobrancas/recorrente/ParametrosConsultaCobR/fim.yaml"
+    $ref: "../atributos/herdados/FimConsultaCobrancaRecorrente.yaml"
   idRec:
-    $ref: "../../../tipos/recorrencias/identidade/RecId.yaml"
+    $ref: "../../../base/identificacao/RecId.yaml"
   cpf:
-    $ref: "../../../tipos/comum/identificacao/Documentos.yaml#/FiltroCpfDoDevedor"
+    $ref: "../../comum/atributos/herdados/FiltroCpfDoDevedor.yaml"
   cnpj:
-    $ref: "../../../tipos/comum/identificacao/Documentos.yaml#/FiltroCnpjDoDevedor"
+    $ref: "../../comum/atributos/herdados/FiltroCnpjDoDevedor.yaml"
   status:
-    $ref: "../../../tipos/cobrancas/recorrente/ParametrosConsultaCobR/status.yaml"
+    $ref: "../atributos/locais/StatusConsultaCobrancaRecorrente.yaml"
   recebedor:
     type: "object"
     title: "Recebedor"
     properties:
       convenio:
-        $ref: "../../../tipos/recorrencias/Convenio.yaml"
+        $ref: "../../../recorrencias/atributos/locais/Convenio.yaml"
   paginacao:
     $ref: "../../../comum/paginacao/schemas/Paginacao.yaml"

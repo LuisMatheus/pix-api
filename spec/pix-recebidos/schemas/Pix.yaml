@@ -3,13 +3,13 @@ title: "Pix"
 required: ["endToEndId", "valor", "horario"]
 properties:
   endToEndId:
-    $ref: "../../tipos/pix-recebidos/EndToEndId.yaml"
+    $ref: "../../base/identificacao/EndToEndId.yaml"
   txid:
     allOf:
-      - $ref: "../../tipos/comum/identificacao/TxId.yaml"
+      - $ref: "../../base/identificacao/TxId.yaml"
       - pattern: "[a-zA-Z0-9]{1,35}"
   valor:
-    $ref: "../../tipos/pix-recebidos/DadosPagamentoPix.yaml#/Valor"
+    $ref: "../atributos/herdados/ValorPix.yaml"
   componentesValor:
     type: "object"
     title: "Informações sobre o valor do Pix"
@@ -178,11 +178,11 @@ properties:
       - $ref: "PixValorAbatimento.yaml"
       - $ref: "PixValorDesconto.yaml"
   chave:
-    $ref: "../../tipos/pix-recebidos/Pix/chave.yaml"
+    $ref: "../atributos/herdados/Pix.chave.yaml"
   horario:
-    $ref: "../../tipos/pix-recebidos/HorarioProcessamentoPix.yaml"
+    $ref: "../atributos/herdados/HorarioProcessamentoPix.yaml"
   infoPagador:
-    $ref: "../../tipos/pix-recebidos/DadosPagamentoPix.yaml#/InformacaoPagador"
+    $ref: "../atributos/locais/InformacaoPagadorPix.yaml"
   devolucoes:
     type: "array"
     title: "Devoluções"
@@ -192,4 +192,4 @@ properties:
     allOf:
       - $ref: "../../tributos/schemas/TributoCompletoPix.yaml"
   valorLiquido:
-    $ref: "../../tipos/pix-recebidos/DadosPagamentoPix.yaml#/ValorLiquido"
+    $ref: "../atributos/herdados/ValorLiquidoPix.yaml"

@@ -3,11 +3,11 @@ type: "object"
 required: ["id", "descricao", "criacao", "cobsv"]
 properties:
   id:
-    $ref: "../../../tipos/cobrancas/lote/LoteCobVConsultado/id.yaml"
+    $ref: "../atributos/locais/LoteCobVConsultado.id.yaml"
   descricao:
-    $ref: "../../../tipos/cobrancas/lote/DadosLote.yaml#/Descricao"
+    $ref: "../atributos/locais/DescricaoLote.yaml"
   criacao:
-    $ref: "../../../tipos/cobrancas/lote/DadosLote.yaml#/Criacao"
+    $ref: "../atributos/herdados/CriacaoLote.yaml"
   cobsv:
     type: "array"
     items:
@@ -15,10 +15,10 @@ properties:
       required: ["txid", "status"]
       properties:
         txid:
-          $ref: "../../../tipos/comum/identificacao/TxId.yaml"
+          $ref: "../../../base/identificacao/TxId.yaml"
         status:
-          $ref: "../../../tipos/enums/cobrancas/lote/LoteCobVConsultado/cobsv.items.status.yaml"
+          $ref: "../atributos/enums/LoteCobVConsultado.cobsv.status.yaml"
         problema:
           $ref: "../../../comum/erros/schemas/Problema.yaml"
         criacao:
-          $ref: "../../../tipos/cobrancas/lote/LoteCobVConsultado/cobsv.items.criacao.yaml"
+          $ref: "../atributos/herdados/LoteCobVConsultado.cobsv.criacao.yaml"

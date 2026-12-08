@@ -2,15 +2,15 @@ type: object
 required: ["type", "title", "status"]
 properties:
   type:
-    $ref: "../../../tipos/comum/erros/Problema/type.yaml"
+    $ref: "../atributos/locais/Problema.type.yaml"
   title:
-    $ref: "../../../tipos/comum/erros/Problema/title.yaml"
+    $ref: "../atributos/locais/Problema.title.yaml"
   status:
-    $ref: "../../../tipos/comum/erros/Problema/status.yaml"
+    $ref: "../atributos/locais/Problema.status.yaml"
   detail:
-    $ref: "../../../tipos/comum/erros/Problema/detail.yaml"
+    $ref: "../atributos/locais/Problema.detail.yaml"
   correlationId:
-    $ref: "../../../tipos/comum/erros/Problema/correlationId.yaml"
+    $ref: "../atributos/locais/Problema.correlationId.yaml"
   violacoes:
     type: array
     items:

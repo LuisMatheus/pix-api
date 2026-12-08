@@ -3,4 +3,4 @@ title: "Status da Solicitação de Recorrência"
 required: ["status"]
 properties:
   status:
-    $ref: "../../../tipos/enums/recorrencias/solicitacoes/StatusSolicitacaoRecorrencia.yaml"
+    $ref: "../atributos/enums/StatusSolicitacaoRecorrencia.yaml"

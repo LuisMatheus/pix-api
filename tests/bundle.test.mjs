@@ -95,12 +95,14 @@ test('a montagem insere os valores dos exemplos declarados com x-pix-exemplo', (
   assert.throws(() => bundle(root), /x-pix-exemplo aponta para um exemplo sem value: Amostra/);
 });
 
-test('a montagem resolve tipos locais e registrados em um mesmo arquivo', (t) => {
+test('a montagem resolve bases registradas e atributos do domínio', (t) => {
   mkdirSync('reports', { recursive: true });
   const root = mkdtempSync(join('reports', 'test-bundle-tipos-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const write = (file, text) => writeFileSync(join(root, file), text);
-  mkdirSync(join(root, 'tipos', 'enums'), { recursive: true });
+  mkdirSync(join(root, 'base'), { recursive: true });
+  mkdirSync(join(root, 'cobrancas', 'atributos', 'herdados'), { recursive: true });
+  mkdirSync(join(root, 'cobrancas', 'atributos', 'enums'), { recursive: true });
   write('openapi.yaml', `openapi: 3.0.0
 paths: {}
 components:
@@ -108,30 +110,31 @@ components:
     Modelo:
       $ref: modelo.yaml
     Texto:
-      $ref: tipos/campos.yaml#/Texto
+      $ref: base/campos.yaml#/Texto
     Numero:
-      $ref: tipos/campos.yaml#/Numero
+      $ref: base/campos.yaml#/Numero
 `);
   write('modelo.yaml', `type: object
 properties:
   descricao:
-    $ref: "tipos/campos.yaml#/Descricao"
-  status: { $ref: "tipos/enums/status.yaml" }
+    $ref: "cobrancas/atributos/herdados/Descricao.yaml"
+  status: { $ref: "cobrancas/atributos/enums/Status.yaml" }
 example:
-  $ref: "tipos/campos.yaml#/Descricao"
+  $ref: "cobrancas/atributos/herdados/Descricao.yaml"
 `);
   const campos = `Texto:
   type: string
 Numero:
   type: integer
-Descricao:
-  allOf:
-    - $ref: "campos.yaml#/Texto"
-  description: Descrição do modelo.
-  maxLength: 140
 `;
-  write('tipos/campos.yaml', campos);
-  write('tipos/enums/status.yaml', 'type: string\nenum: ["ATIVA", "ENCERRADA"]\n');
+  const descricao = `allOf:
+  - $ref: "../../../base/campos.yaml#/Texto"
+description: Descrição do modelo.
+maxLength: 140
+`;
+  write('base/campos.yaml', campos);
+  write('cobrancas/atributos/herdados/Descricao.yaml', descricao);
+  write('cobrancas/atributos/enums/Status.yaml', 'type: string\nenum: ["ATIVA", "ENCERRADA"]\n');
 
   const { schemas } = parse(bundle(root)).components;
   assert.deepEqual(schemas, {
@@ -145,14 +148,14 @@ Descricao:
         },
         status: { type: 'string', enum: ['ATIVA', 'ENCERRADA'] },
       },
-      example: { $ref: 'tipos/campos.yaml#/Descricao' },
+      example: { $ref: 'cobrancas/atributos/herdados/Descricao.yaml' },
     },
     Texto: { type: 'string' },
     Numero: { type: 'integer' },
   });
 
-  write('tipos/campos.yaml', campos.replace('campos.yaml#/Texto', 'campos.yaml#/Ausente'));
+  write('cobrancas/atributos/herdados/Descricao.yaml', descricao.replace('campos.yaml#/Texto', 'campos.yaml#/Ausente'));
   assert.throws(() => bundle(root), /campos\.yaml#\/Ausente: esperado um objeto OpenAPI/);
-  write('tipos/campos.yaml', campos.replace('campos.yaml#/Texto', 'campos.yaml#/Descricao'));
+  write('cobrancas/atributos/herdados/Descricao.yaml', '$ref: "Descricao.yaml"\n');
   assert.throws(() => bundle(root), /Referência circular em tipos/);
 });
