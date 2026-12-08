@@ -190,10 +190,7 @@ properties:
       * Os tipos de chave podem ser: telefone, e-mail, cpf/cnpj ou EVP.
       * O formato das chaves pode ser encontrado na seção "Formatação das chaves do DICT no BR Code" do [Manual de Padrões para iniciação do Pix](https://www.bcb.gov.br/estabilidadefinanceira/pix).
   horario:
-    type: "string"
-    format: "date-time"
-    title: "Horário"
-    description: "Horário em que o Pix foi processado no PSP."
+    $ref: "HorarioProcessamentoPix.yaml"
   infoPagador:
     type: "string"
     title: "Informação livre do pagador"

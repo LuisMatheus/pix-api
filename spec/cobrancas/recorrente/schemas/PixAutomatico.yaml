@@ -179,10 +179,7 @@ properties:
       - $ref: "../../../pix-recebidos/schemas/PixValorAbatimento.yaml"
       - $ref: "../../../pix-recebidos/schemas/PixValorDesconto.yaml"
   horario:
-    type: "string"
-    format: "date-time"
-    title: "Horário"
-    description: "Horário em que o Pix foi processado no PSP."
+    $ref: "../../../pix-recebidos/schemas/HorarioProcessamentoPix.yaml"
   infoPagador:
     type: "string"
     title: "Informação livre do pagador"

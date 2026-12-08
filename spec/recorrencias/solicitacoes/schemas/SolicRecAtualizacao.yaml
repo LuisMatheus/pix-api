@@ -22,6 +22,6 @@ properties:
             - "EXPIRADA"
             - "CANCELADA"
         data:
-          type: "string"
-          format: "date-time"
+          allOf:
+            - $ref: "../../../comum/datas/schemas/DataHora.yaml"
           description: "Data e hora do registro de status atualizado. Respeita RFC 3339."

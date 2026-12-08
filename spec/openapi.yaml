@@ -703,6 +703,8 @@ components:
       $ref: "cobrancas/recorrente/schemas/CobsRConsultadas.yaml"
     RecsConsultadas:
       $ref: "recorrencias/schemas/RecsConsultadas.yaml"
+    HorarioProcessamentoPix:
+      $ref: "pix-recebidos/schemas/HorarioProcessamentoPix.yaml"
     Pix:
       $ref: "pix-recebidos/schemas/Pix.yaml"
     PixAutomatico:
@@ -723,6 +725,8 @@ components:
       $ref: "pix-recebidos/schemas/PixValorDesconto.yaml"
     PixValorAbatimento:
       $ref: "pix-recebidos/schemas/PixValorAbatimento.yaml"
+    HorarioDevolucao:
+      $ref: "pix-recebidos/devolucoes/schemas/HorarioDevolucao.yaml"
     RtrId:
       $ref: "pix-recebidos/devolucoes/schemas/RtrId.yaml"
     Devolucao:
@@ -763,6 +767,8 @@ components:
       $ref: "comum/datas/schemas/Data.yaml"
     DataCriacao:
       $ref: "comum/datas/schemas/DataCriacao.yaml"
+    DataHora:
+      $ref: "comum/datas/schemas/DataHora.yaml"
     DataHoraCriacao:
       $ref: "comum/datas/schemas/DataHoraCriacao.yaml"
     Inicio:

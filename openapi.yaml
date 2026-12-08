@@ -6051,8 +6051,8 @@ components:
       required: ["apresentacao"]
       properties:
         apresentacao:
-          type: "string"
-          format: "date-time"
+          allOf:
+            - $ref: "#/components/schemas/DataHora"
           title: "Timestamp de apresentação do QR Code"
           description: "Timestamp que indica o momento em que o payload JSON que representa a cobrança foi recuperado. Ou seja, idealmente, é o momento em que o usuário realizou a captura do QR Code para verificar os dados de pagamento. Respeita o formato definido na RFC 3339."
     CobCriacao:
@@ -7155,8 +7155,8 @@ components:
                   - "EXPIRADA"
                   - "CANCELADA"
               data:
-                type: "string"
-                format: "date-time"
+                allOf:
+                  - $ref: "#/components/schemas/DataHora"
                 description: "Data e hora do registro de status atualizado. Respeita RFC 3339."
     RecEncerramento:
       type: "object"
@@ -7359,8 +7359,8 @@ components:
           required: ["dataExpiracaoSolicitacao"]
           properties:
             dataExpiracaoSolicitacao:
-              type: "string"
-              format: "date-time"
+              allOf:
+                - $ref: "#/components/schemas/DataHora"
               title: "Data da expiração da solicitação enviada ao usuário pagador."
               description: "Data da expiração da solicitação enviada ao usuário pagador. Respeita RFC 3339."
         destinatario:
@@ -7410,8 +7410,8 @@ components:
                   - "EXPIRADA"
                   - "CANCELADA"
               data:
-                type: "string"
-                format: "date-time"
+                allOf:
+                  - $ref: "#/components/schemas/DataHora"
                 description: "Data e hora do registro de status atualizado. Respeita RFC 3339."
     SolicRecEncerramento:
       type: "object"
@@ -7647,8 +7647,8 @@ components:
           title: "Valor do tributo"
           #description: "Valor do tributo relacionado ao pagamento."
         data:
-          type: "string"
-          format: "date-time"
+          allOf:
+            - $ref: "#/components/schemas/DataHora"
           title: "Data de referência do tributo"
     ValorTributoDetalheSolicitado:
       type: "object"
@@ -7787,8 +7787,8 @@ components:
                   - "REJEITADA"
                   - "CANCELADA"
               data:
-                type: "string"
-                format: "date-time"
+                allOf:
+                  - $ref: "#/components/schemas/DataHora"
                 description: "Data e hora do registro de status atualizado. Respeita RFC 3339."
         encerramento:
           type: "object"
@@ -7930,8 +7930,8 @@ components:
                         - "REJEITADA"
                         - "EXPIRADA"
                     data:
-                      type: "string"
-                      format: "date-time"
+                      allOf:
+                        - $ref: "#/components/schemas/DataHora"
                       description: "Data e hora do registro de status atualizado. Respeita RFC 3339."
               rejeicao:
                 type: "object"
@@ -8983,6 +8983,11 @@ components:
           items:
             allOf:
               - $ref: "#/components/schemas/RecCompletaPesquisada"
+    HorarioProcessamentoPix:
+      allOf:
+        - $ref: "#/components/schemas/DataHora"
+      title: "Horário"
+      description: "Horário em que o Pix foi processado no PSP."
     Pix:
       type: "object"
       title: "Pix"
@@ -9176,10 +9181,7 @@ components:
             * Os tipos de chave podem ser: telefone, e-mail, cpf/cnpj ou EVP.
             * O formato das chaves pode ser encontrado na seção "Formatação das chaves do DICT no BR Code" do [Manual de Padrões para iniciação do Pix](https://www.bcb.gov.br/estabilidadefinanceira/pix).
         horario:
-          type: "string"
-          format: "date-time"
-          title: "Horário"
-          description: "Horário em que o Pix foi processado no PSP."
+          $ref: "#/components/schemas/HorarioProcessamentoPix"
         infoPagador:
           type: "string"
           title: "Informação livre do pagador"
@@ -9383,10 +9385,7 @@ components:
             - $ref: "#/components/schemas/PixValorAbatimento"
             - $ref: "#/components/schemas/PixValorDesconto"
         horario:
-          type: "string"
-          format: "date-time"
-          title: "Horário"
-          description: "Horário em que o Pix foi processado no PSP."
+          $ref: "#/components/schemas/HorarioProcessamentoPix"
         infoPagador:
           type: "string"
           title: "Informação livre do pagador"
@@ -9521,6 +9520,19 @@ components:
                 - $ref: "#/components/schemas/ValorDecimal"
               title: "Valor relativo a abatimento."
               description: "Valor do abatimento."
+    HorarioDevolucao:
+      type: "object"
+      properties:
+        solicitacao:
+          allOf:
+            - $ref: "#/components/schemas/DataHora"
+          title: "Horário de solicitação"
+          description: "Horário no qual a devolução foi solicitada no PSP."
+        liquidacao:
+          allOf:
+            - $ref: "#/components/schemas/DataHora"
+          title: "Horário de liquidacao"
+          description: "Horário no qual a devolução foi liquidada no PSP."
     RtrId:
       type: "string"
       title: "RtrId"
@@ -9551,18 +9563,7 @@ components:
           maxLength: 140
           description: "O campo `descricao`, opcional, determina um texto a ser apresentado ao pagador contendo informações sobre a devolução. Esse texto será preenchido, na pacs.004, pelo PSP do recebedor, no campo RemittanceInformation. O tamanho do campo na pacs.004 está limitado a 140 caracteres."
         horario:
-          type: "object"
-          properties:
-            solicitacao:
-              type: "string"
-              format: "date-time"
-              title: "Horário de solicitação"
-              description: "Horário no qual a devolução foi solicitada no PSP."
-            liquidacao:
-              type: "string"
-              format: "date-time"
-              title: "Horário de liquidacao"
-              description: "Horário no qual a devolução foi liquidada no PSP."
+          $ref: "#/components/schemas/HorarioDevolucao"
         status:
           type: "string"
           title: "Status"
@@ -9600,18 +9601,7 @@ components:
           maxLength: 140
           description: "O campo `descricao`, opcional, determina um texto a ser apresentado ao pagador contendo informações sobre a devolução. Esse texto será preenchido, na pacs.004, pelo PSP do recebedor, no campo RemittanceInformation. O tamanho do campo na pacs.004 está limitado a 140 caracteres."
         horario:
-          type: "object"
-          properties:
-            solicitacao:
-              type: "string"
-              format: "date-time"
-              title: "Horário de solicitação"
-              description: "Horário no qual a devolução foi solicitada no PSP."
-            liquidacao:
-              type: "string"
-              format: "date-time"
-              title: "Horário de liquidacao"
-              description: "Horário no qual a devolução foi liquidada no PSP."
+          $ref: "#/components/schemas/HorarioDevolucao"
         status:
           type: "string"
           title: "Status"
@@ -9917,19 +9907,22 @@ components:
         - $ref: "#/components/schemas/Data"
       title: "Data de Criação"
       description: "Data de criação do registro, no formato `YYYY-MM-DD`."
-    DataHoraCriacao:
+    DataHora:
       type: "string"
       format: "date-time"
+    DataHoraCriacao:
+      allOf:
+        - $ref: "#/components/schemas/DataHora"
       title: "Data de Criação"
       description: "Data e hora de criação do registro, no formato RFC 3339."
     Inicio:
-      type: "string"
-      format: "date-time"
+      allOf:
+        - $ref: "#/components/schemas/DataHora"
       title: "Data de início"
       description: "Data e hora inicial do intervalo da consulta, inclusive. O filtro considera registros criados nesse instante ou depois dele. Formato RFC 3339."
     Fim:
-      type: "string"
-      format: "date-time"
+      allOf:
+        - $ref: "#/components/schemas/DataHora"
       title: "Data de fim"
       description: "Data e hora final do intervalo da consulta, inclusive. O filtro considera registros criados nesse instante ou antes dele. Formato RFC 3339."
   parameters:

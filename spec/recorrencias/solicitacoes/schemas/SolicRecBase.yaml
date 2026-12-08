@@ -11,8 +11,8 @@ properties:
     required: ["dataExpiracaoSolicitacao"]
     properties:
       dataExpiracaoSolicitacao:
-        type: "string"
-        format: "date-time"
+        allOf:
+          - $ref: "../../../comum/datas/schemas/DataHora.yaml"
         title: "Data da expiração da solicitação enviada ao usuário pagador."
         description: "Data da expiração da solicitação enviada ao usuário pagador. Respeita RFC 3339."
   destinatario:

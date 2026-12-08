@@ -8,6 +8,6 @@ properties:
     title: "Valor do tributo"
     #description: "Valor do tributo relacionado ao pagamento."
   data:
-    type: "string"
-    format: "date-time"
+    allOf:
+      - $ref: "../../comum/datas/schemas/DataHora.yaml"
     title: "Data de referência do tributo"
