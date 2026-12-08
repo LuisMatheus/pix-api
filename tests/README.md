@@ -32,7 +32,7 @@ Para localizar outros comandos do projeto, veja o [guia dos scripts](../scripts/
 
 ## Testes unitários
 
-O Redocly valida cada exemplo associado a um schema. A saída informa o caminho do exemplo e marca como `TODO` os que divergem do schema. Exemplos nomeados sem uma associação a schema são conferidos como dados do contrato. A suíte também verifica CPF, identificador Pix, valor e paginação. Os casos conhecidos do original com CPF delimitado por barras, identificadores de 34 caracteres e total incorreto na lista Pix aparecem como `TODO`.
+O Redocly valida cada exemplo associado a um schema. A saída informa o caminho do exemplo e marca divergências como `TODO`. Os sete exemplos compostos de consulta e o callback de Pix têm verificações específicas que reprovam a suíte se houver divergência. A suíte também verifica CPF, identificador Pix, valor e paginação. A expressão de CPF com barras delimitadoras permanece registrada como `TODO`.
 
 Para reprovar a execução quando um exemplo divergir do schema, ative o modo estrito.
 

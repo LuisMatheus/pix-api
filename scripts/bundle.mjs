@@ -1,7 +1,7 @@
 import { mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { isMap, isScalar, isSeq, parseDocument, visit } from 'yaml';
+import { isMap, isScalar, isSeq, parseDocument, stringify, visit } from 'yaml';
 
 export const specRoot = fileURLToPath(new URL('../spec/', import.meta.url));
 
@@ -55,7 +55,7 @@ export function publicEntries(document) {
 }
 
 // Em exemplos, defaults e extensões, um objeto pode conter um $ref literal.
-export function referenceEdits(document, pointer, transform) {
+export function referenceEdits(document, pointer, transform, editExample) {
   const edits = [];
   visit(document, {
     Pair(_index, pair, ancestors) {
@@ -66,8 +66,12 @@ export function referenceEdits(document, pointer, transform) {
         || keys.at(-2) === 'examples';
       const namedMap = ['properties', 'patternProperties', 'examples', 'headers', 'links',
         'callbacks', 'scopes', 'variables', 'mapping'].includes(parent);
-      if (!namedMap && (['example', 'default', 'enum'].includes(name)
-        || (name === 'value' && exampleValue) || name?.startsWith('x-'))) {
+      if (!namedMap && (name === 'example' || (name === 'value' && exampleValue))) {
+        const edit = editExample?.(pair);
+        if (edit) edits.push(edit);
+        return visit.SKIP;
+      }
+      if (!namedMap && (['default', 'enum'].includes(name) || name?.startsWith('x-'))) {
         return visit.SKIP;
       }
       if (name === '$ref' && !namedMap) {
@@ -75,7 +79,7 @@ export function referenceEdits(document, pointer, transform) {
         if (!isScalar(value) || typeof value.value !== 'string') {
           throw new Error(`${pointer}: $ref precisa ser um escalar de texto.`);
         }
-        const replacement = transform(value);
+        const replacement = transform?.(value);
         if (replacement !== undefined) {
           const [start, end] = value.range;
           edits.push({ start, end, replacement });
@@ -102,6 +106,54 @@ function indent(text, width) {
 function quote(ref, node) {
   if (node.type === 'QUOTE_SINGLE') return "'" + ref.replaceAll("'", "''") + "'";
   return JSON.stringify(ref);
+}
+
+function expandirExemplo(valor, exemplos, visitados = []) {
+  if (Array.isArray(valor)) {
+    return valor.map(item => expandirExemplo(item, exemplos, visitados));
+  }
+  if (valor === null || typeof valor !== 'object') return valor;
+
+  if (Object.hasOwn(valor, 'x-pix-exemplo')) {
+    const nome = valor['x-pix-exemplo'];
+    if (typeof nome !== 'string' || Object.keys(valor).length !== 1) {
+      throw new Error('x-pix-exemplo deve ser a única chave do objeto e conter o nome do exemplo.');
+    }
+    if (!Object.hasOwn(exemplos, nome) || !Object.hasOwn(exemplos[nome] ?? {}, 'value')) {
+      throw new Error('x-pix-exemplo aponta para um exemplo sem value: ' + nome);
+    }
+    if (visitados.includes(nome)) {
+      throw new Error('Referência circular em x-pix-exemplo: ' + [...visitados, nome].join(' → '));
+    }
+    return expandirExemplo(exemplos[nome].value, exemplos, [...visitados, nome]);
+  }
+
+  return Object.fromEntries(
+    Object.entries(valor).map(([chave, item]) => [chave, expandirExemplo(item, exemplos, visitados)]),
+  );
+}
+
+function materializarExemplos(text) {
+  if (!text.includes('x-pix-exemplo')) return text;
+
+  const document = parseDocument(text);
+  const exemplos = document.getIn(['components', 'examples'], true)?.toJSON() ?? {};
+  const edits = referenceEdits(document, '#', undefined, ({ key, value }) => {
+    if (!value?.range) return;
+    const [start, end] = value.range;
+    if (!text.slice(start, end).includes('x-pix-exemplo')) return;
+    const original = value.toJSON();
+    const composto = expandirExemplo(original, exemplos);
+    if (JSON.stringify(original) === JSON.stringify(composto)) return;
+    const line = lineStart(text, start);
+    const inline = line === lineStart(text, key.range[0]) || value.flow;
+    const width = start - line;
+    const replacement = inline
+      ? JSON.stringify(composto)
+      : indent(stringify(composto, { lineWidth: 0 }), width).slice(width);
+    return { start, end, replacement };
+  });
+  return replaceRanges(text, edits);
 }
 
 export function bundle(root = specRoot) {
@@ -160,7 +212,7 @@ export function bundle(root = specRoot) {
       replacement: '  description: |-\n' + markdown.replace(/^(?=[^\r\n]*\S)/gm, '    '),
     });
   }
-  return replaceRanges(text, edits);
+  return materializarExemplos(replaceRanges(text, edits));
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {

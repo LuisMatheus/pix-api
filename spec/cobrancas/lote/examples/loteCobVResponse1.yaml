@@ -1,5 +1,6 @@
 summary: "Exemplo de lote de cobranças com vencimento 1"
 value:
+  id: 1
   descricao: "Cobranças dos alunos do turno vespertino"
   criacao: "2020-11-01T20:15:00.358Z"
   cobsv:

@@ -1,4 +1,4 @@
-summary: "Exemplo de retorno da consulta de Pix 1"
+summary: "Exemplo de retorno da consulta de lotes de cobranças com vencimento"
 value:
   parametros:
     inicio: "2020-01-01T00:00:00Z"
@@ -9,7 +9,5 @@ value:
       quantidadeDePaginas: 1
       quantidadeTotalDeItens: 2
   lotes:
-    - allOf:
-        - $ref: "#/components/examples/loteCobVResponse1/value"
-    - allOf:
-        - $ref: "#/components/examples/loteCobVResponse2/value"
+    - x-pix-exemplo: loteCobVResponse1
+    - x-pix-exemplo: loteCobVResponse2

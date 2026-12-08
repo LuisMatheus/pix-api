@@ -8,16 +8,19 @@ value:
   revisao: 0
   loc:
     id: 789
-    location: "pix.example.com/qr/c2/cobv/9d36b84fc70b478fb95c12729b90ca25"
+    location: "https://pix.example.com/qr/c2/cobv/9d36b84fc70b478fb95c12729b90ca25"
     tipoCob: "cobv"
+    txid: "7978c0c97ea847e78e8849634473c1f1"
+    criacao: "2020-09-09T20:15:00.358Z"
+  location: "https://pix.example.com/qr/c2/cobv/9d36b84fc70b478fb95c12729b90ca25"
   status: "ATIVA"
   devedor:
     logradouro: "Alameda Souza, Numero 80, Bairro Braz"
     cidade: "Recife"
     uf: "PE"
     cep: "70011750"
-    cpf: "12345678909"
-    nome: "Francisco da Silva"
+    cnpj: "12345678000195"
+    nome: "Empresa de Serviços SA"
   recebedor:
     logradouro: "Rua 15 Numero 1200, Bairro São Luiz"
     cidade: "São Paulo"

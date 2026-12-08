@@ -52,7 +52,7 @@ test('o formato decimal tem uma única definição nos modelos', () => {
   for (const [nome, schema] of Object.entries(schemas)) verificar(schema, nome);
 });
 
-test('referências literais das listas oficiais apontam para os exemplos esperados', () => {
+test('os sete exemplos de consulta publicam listas completas, válidas e com paginação coerente', () => {
   const listas = [
     ['getCobs1', 'cobs', ['cobResponse1', 'cobResponse2', 'cobResponse5', 'cobResponse6', 'cobResponse7']],
     ['getCobs2', 'cobs', ['cobResponse1']],
@@ -60,25 +60,25 @@ test('referências literais das listas oficiais apontam para os exemplos esperad
     ['getPix1', 'pix', ['pixResponse1', 'pixResponse2', 'pixResponse3']],
     ['getLotesCobsV', 'lotes', ['loteCobVResponse1', 'loteCobVResponse2']],
     ['getPayloadLocation1', 'loc', ['payloadLocationResponse1', 'payloadLocationResponse2', 'payloadLocationResponse3']],
-    ['getWebhook1', 'webhooks', ['recWebhookResponse1']],
+    ['getWebhook1', 'webhooks', ['webhookResponse1']],
   ];
-  const referencias = (nomes, sufixo = '/value') => nomes.map(nome => {
-    assert.ok(Object.hasOwn(examples[nome], 'value'), nome);
-    return { allOf: [{ $ref: '#/components/examples/' + nome + sufixo }] };
-  });
   for (const [nome, campo, fontes] of listas) {
-    const sufixo = nome === 'getWebhook1' ? '' : '/value';
-    assert.deepEqual(examples[nome].value[campo], referencias(fontes, sufixo), nome);
+    const { value } = examples[nome];
+    assert.deepEqual(value[campo], fontes.map(fonte => examples[fonte].value), nome);
+    assert.equal(value.parametros.paginacao.quantidadeTotalDeItens, value[campo].length, nome);
+    const exemplo = inventory.get('#/components/examples/' + nome + '/value');
+    assert.deepEqual([...exemplo.problems], [], nome);
   }
-
-  const schema = contract.components.requestBodies.WebhookPixBody.content['application/json'].schema;
-  assert.deepEqual(schema.properties.pix.example, referencias(['pixWebhook1', 'pixWebhook2']));
 });
 
-const idsComTamanhoDivergente = new Set([
-  'E12345678202009091221ghijk78901234',
-  'E88631478202009091221ghijk78901234',
-]);
+test('o exemplo publicado do webhook Pix contém os dois Pix e respeita o schema', () => {
+  const schema = contract.components.requestBodies.WebhookPixBody.content['application/json'].schema;
+  assert.deepEqual(schema.properties.pix.example, [examples.pixWebhook1.value, examples.pixWebhook2.value]);
+  const diagnosticos = problems.filter(problem => problem.location[0].pointer.startsWith(
+    '#/components/requestBodies/WebhookPixBody/',
+  ));
+  assert.deepEqual(diagnosticos.map(problem => problem.message), []);
+});
 
 async function checkPix(t, value) {
   for (const field of pixSchema.required) {
@@ -88,12 +88,9 @@ async function checkPix(t, value) {
   assert.match(value.endToEndId, new RegExp(idSchema.pattern));
   assert.equal(typeof value.valor, 'string');
   assert.match(value.valor, new RegExp(valorDecimal.pattern));
-  await t.test('comprimento do endToEndId', (lengthTest) => {
+  await t.test('comprimento do endToEndId', () => {
     const { length } = value.endToEndId;
     const valid = length >= idSchema.minLength && length <= idSchema.maxLength;
-    if (!strict && !valid && idsComTamanhoDivergente.has(value.endToEndId)) {
-      lengthTest.todo('O exemplo oficial usa 34 caracteres para um identificador de 32.');
-    }
     assert.ok(valid, 'endToEndId com comprimento inválido: ' + length);
   });
 }
@@ -122,17 +119,11 @@ for (const { name, value } of responseExamples(contract, '/pix', 200, 'applicati
   test(`GET /pix — ${name} aponta para dados Pix e declara a paginação`, async (t) => {
     assert.ok(Array.isArray(value.pix));
     for (const item of value.pix) {
-      const ref = item.allOf?.[0]?.$ref;
-      const target = ref && /^#\/components\/examples\/([^/]+)\/value$/.exec(ref);
-      if (ref) assert.ok(target, 'Referência de exemplo inesperada: ' + ref);
-      await checkPix(t, target ? examples[target[1]].value : item);
+      await checkPix(t, item);
     }
 
-    await t.test('paginação coerente', (pagination) => {
+    await t.test('paginação coerente', () => {
       const { itensPorPagina, quantidadeTotalDeItens, quantidadeDePaginas } = value.parametros.paginacao;
-      if (!strict && value === examples.getPix1.value && quantidadeTotalDeItens === 2 && value.pix.length === 3) {
-        pagination.todo('O exemplo oficial declara 2 itens e lista 3.');
-      }
       assert.ok(Number.isInteger(itensPorPagina) && itensPorPagina > 0);
       assert.ok(Number.isInteger(quantidadeTotalDeItens) && quantidadeTotalDeItens >= value.pix.length);
       assert.ok(value.pix.length <= itensPorPagina);

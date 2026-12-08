@@ -10,7 +10,5 @@ content:
             allOf:
               - $ref: "../../../pix-recebidos/schemas/PixConsultado.yaml"
           example:
-            - allOf:
-                - $ref: "#/components/examples/pixWebhook1/value"
-            - allOf:
-                - $ref: "#/components/examples/pixWebhook2/value"
+            - x-pix-exemplo: pixWebhook1
+            - x-pix-exemplo: pixWebhook2

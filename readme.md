@@ -113,11 +113,11 @@ Para visualizar pelo Docker, execute na raiz:
 
 Abra [http://localhost:8000](http://localhost:8000). O container acompanha as alterações de `spec/`, incluindo o mapa de navegação. Para escolher outro perfil ao iniciar, use, por exemplo, `PIX_DOCS_PERFIL=jornadas ./scripts/docker-tools.sh preview:docs`. O contrato em uso pela prévia fica disponível em [http://localhost:8000/openapi.yaml](http://localhost:8000/openapi.yaml).
 
-### Editar os exemplos de GET /pix no VS Code
+### Editar exemplos de listas no VS Code
 
-Os arquivos `pixResponse1.yaml`, `pixResponse2.yaml` e `pixResponse3.yaml` em `spec/pix-recebidos/examples/` descrevem exemplos individuais. No exemplo de lista `getPix1.yaml`, o Bacen usa objetos com `allOf` e `$ref` dentro de `value.pix`. Essas chaves são publicadas como dados do exemplo. Em uma revisão futura que adote uma lista de objetos Pix completos, atualize também os campos de paginação.
+Os arquivos `pixResponse1.yaml`, `pixResponse2.yaml` e `pixResponse3.yaml` em `spec/pix-recebidos/examples/` descrevem exemplos individuais. A lista `getPix1.yaml` usa entradas como `- x-pix-exemplo: pixResponse1`. O bundle copia o `value` do exemplo registrado em `components.examples` para o item da lista. Após acrescentar ou remover itens de um exemplo de página única, atualize `quantidadeTotalDeItens`.
 
-Alguns editores tentam resolver `$ref` em dados de exemplo como se fossem referências da especificação. Para verificar a resolução no contrato publicado, execute `npm run lint:structure` após gerar o bundle.
+Rode `npm run bundle` para publicar os dados completos no YAML e `npm run test:unit` para verificar os exemplos das consultas.
 
 ### Validação do contrato e pendências existentes
 

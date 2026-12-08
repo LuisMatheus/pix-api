@@ -7,9 +7,11 @@ value:
   revisao: 0
   loc:
     id: 1004
-    location: "pix.example.com/qr/7faa6893c4e64893a503baf0d40af213"
+    location: "https://pix.example.com/qr/7faa6893c4e64893a503baf0d40af213"
     tipoCob: "cob"
-  location: "pix.example.com/qr/7faa6893c4e64893a503baf0d40af213"
+    txid: "33beb661beda44a8928fef47dbeb2dc5"
+    criacao: "2020-09-09T20:15:00.358Z"
+  location: "https://pix.example.com/qr/7faa6893c4e64893a503baf0d40af213"
   status: "ATIVA"
   devedor:
     cnpj: "12345678000195"

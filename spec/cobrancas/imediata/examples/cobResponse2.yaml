@@ -7,8 +7,11 @@ value:
   revisao: 1
   loc:
     id: 567
-    location: "pix.example.com/qr/1dd7f893a58e417287028dc33e21a403"
-  location: "pix.example.com/qr/1dd7f893a58e417287028dc33e21a403"
+    location: "https://pix.example.com/qr/1dd7f893a58e417287028dc33e21a403"
+    tipoCob: "cob"
+    txid: "655dfdb1a4514b8fbb58254b958913fb"
+    criacao: "2020-09-09T20:15:00.358Z"
+  location: "https://pix.example.com/qr/1dd7f893a58e417287028dc33e21a403"
   status: "CONCLUIDA"
   devedor:
     cnpj: "12345678000195"

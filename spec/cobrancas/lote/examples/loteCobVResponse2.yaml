@@ -1,5 +1,6 @@
 summary: "Exemplo de lote de cobranças com vencimento 2"
 value:
+  id: 2
   descricao: "Cobranças dos assinantes anuais"
   criacao: "2020-11-17T20:00:00.358Z"
   cobsv:
