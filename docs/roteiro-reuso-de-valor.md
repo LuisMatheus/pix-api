@@ -87,14 +87,15 @@ Ao comparar os contratos, resolva as 18 novas referências e retire os três com
 
 Na comparação com a revisão `c81afdb`, substituir a referência de volta pela definição de `ValorDecimal` reproduziu exatamente o esquema anterior de cada um dos 39 campos, inclusive as descrições. As 39 propriedades também aceitaram e rejeitaram os mesmos dados em 429 comparações. O `oasdiff` pode mostrar a remoção do `pattern` local e a inclusão de `allOf` ao comparar essas revisões. A regra que ele mostra como removida do campo está no componente referenciado.
 
-Para validar o contrato em arquivo único, também foram corrigidos problemas da revisão inicial:
+Também foram corrigidos problemas da revisão inicial.
 
 | Ajuste | Efeito para quem usa a API |
 | --- | --- |
-| Duas rotas de gestão passaram a incluir `/api` na chave de `paths`. Seus servidores de produção e homologação passaram a conter apenas a origem. | Por exemplo, `https://pix.example.com/api/cobv/{txid}` continua com o mesmo endereço. Um leitor de YAML ou gerador de SDK deve usar as novas chaves `/api/cobv/{txid}` e `/api/rec/{idRec}` e respeitar os servidores definidos nelas. Os dois pares de rotas ficaram distintos das rotas públicas de QR. |
 | Os três servidores públicos de QR passaram a declarar a variável `endpointOpcional`. | O prefixo padrão é vazio. Quem usa um prefixo como `qr/v2` pode continuar enviando o mesmo valor. |
 | O escopo de `PUT /webhookcobv` passou a usar a grafia registrada no OAuth2. | Use `webhookcobv.write` com o `v` minúsculo ao solicitar o escopo. |
 | A lista de campos obrigatórios de `RecNotification` passou a usar `atualizacao`. O exemplo e o valor padrão de `expiracao` passaram a ser inteiros. | O nome obrigatório coincide com o campo do JSON e a expiração segue expressa em segundos. |
 | O modelo `CobVGerada` passou a declarar `location`, que já era obrigatório. | A declaração documenta o campo e preserva os tipos aceitos anteriormente. O objeto `loc` continua disponível. |
 
-O contrato gerado passou pelo Redocly com o perfil `spec` e pelo `openapi-spec-validator`. A comparação das rotas cobriu 57 operações e 5 callbacks. Nos três perfis do Redoc, a verificação conferiu as operações, os esquemas e as tags do HTML, além da igualdade byte a byte do YAML oferecido para download.
+As chaves de gestão `/cobv/{txid}` e `/rec/{idRec}` seguem o contrato do Bacen. O prefixo `/api` vem dos servidores globais, por isso as URLs completas de gestão permanecem iguais. O Redocly com o perfil estrito `spec` rejeita os pares de chaves parametrizadas de `/cobv` e `/rec`. A configuração do projeto mantém esse diagnóstico como aviso para preservar as chaves oficiais.
+
+A comparação das rotas cobriu 57 operações e 5 callbacks. Nos três perfis do Redoc, a verificação conferiu as operações, os esquemas e as tags do HTML, além da igualdade byte a byte do YAML oferecido para download.

@@ -4,6 +4,8 @@ extends:
 rules:
   security-scopes-defined: error
   no-invalid-parameter-examples: error
+  # Mantenha visíveis as colisões dos caminhos publicados pelo Bacen.
+  no-identical-paths: warn
   # Desativadas temporariamente para ignorar as inconsistências conhecidas.
   no-required-schema-properties-undefined: off
   no-invalid-schema-examples: off

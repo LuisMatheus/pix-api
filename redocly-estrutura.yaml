@@ -1,5 +1,6 @@
 rules:
   struct: error
   no-unresolved-refs: error
-  no-identical-paths: error
+  # O contrato do Bacen usa pares de caminhos equivalentes em servidores distintos.
+  no-identical-paths: warn
   no-undefined-server-variable: error

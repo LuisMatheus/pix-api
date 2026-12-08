@@ -100,7 +100,7 @@ paths:
     $ref: "cobrancas/imediata/paths/cob-txid.yaml"
   "/cob":
     $ref: "cobrancas/imediata/paths/cob.yaml"
-  "/api/cobv/{txid}":
+  "/cobv/{txid}":
     $ref: "cobrancas/vencimento/paths/cobv-txid.yaml"
   "/cobv":
     $ref: "cobrancas/vencimento/paths/cobv.yaml"
@@ -144,7 +144,7 @@ paths:
     $ref: "webhooks/cobranca-imediata/paths/webhookcob.yaml"
   "/webhookcobv":
     $ref: "webhooks/cobranca-vencimento/paths/webhookcobv.yaml"
-  "/api/rec/{idRec}":
+  "/rec/{idRec}":
     $ref: "recorrencias/paths/rec-idRec.yaml"
   "/rec":
     $ref: "recorrencias/paths/rec.yaml"

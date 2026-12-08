@@ -1080,12 +1080,7 @@ paths:
           $ref: "#/components/responses/AcessoNegado"
         "503":
           $ref: "#/components/responses/ServicoIndisponivel"
-  "/api/cobv/{txid}":
-    servers:
-      - url: https://pix.example.com
-        description: Servidor de Produção
-      - url: https://pix-h.example.com
-        description: Servidor de Homologação
+  "/cobv/{txid}":
     parameters:
       - name: "txid"
         in: "path"
@@ -2565,12 +2560,7 @@ paths:
           $ref: "#/components/responses/NaoEncontrado"
         "503":
           $ref: "#/components/responses/ServicoIndisponivel"
-  "/api/rec/{idRec}":
-    servers:
-      - url: https://pix.example.com
-        description: Servidor de Produção
-      - url: https://pix-h.example.com
-        description: Servidor de Homologação
+  "/rec/{idRec}":
     parameters:
       - name: "idRec"
         in: "path"

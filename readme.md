@@ -50,7 +50,7 @@ spec/
   documentacao/
 ```
 
-Abra `spec/openapi.yaml` no VS Code e siga os `$ref` relativos para navegar até cada arquivo. A rota `/api/cobv/{txid}` fica em `spec/cobrancas/vencimento/paths/cobv-txid.yaml`. Modelos de cobrança como `CobSolicitada` e `CobVSolicitada` reutilizam `CobBase` de `cobrancas/comum/` com `allOf`. Os callbacks ficam ao lado das operações que os registram.
+Abra `spec/openapi.yaml` no VS Code e siga os `$ref` relativos para navegar até cada arquivo. A rota `/cobv/{txid}` fica em `spec/cobrancas/vencimento/paths/cobv-txid.yaml`. Modelos de cobrança como `CobSolicitada` e `CobVSolicitada` reutilizam `CobBase` de `cobrancas/comum/` com `allOf`. Os callbacks ficam ao lado das operações que os registram.
 
 Para adicionar um modelo ou uma operação, crie o arquivo YAML no domínio e registre um único `$ref` para ele na chave pública correspondente em `spec/openapi.yaml`. Use caminhos relativos até os componentes registrados. Em `info.x-pix-descricao`, a ordem dos arquivos Markdown define o texto de abertura publicado no Redoc.
 
@@ -122,13 +122,13 @@ Alguns editores tentam resolver `$ref` em dados de exemplo como se fossem refer�
 
 O [guia de testes](tests/README.md) descreve as validações de contrato e quando adicionar testes de requisição.
 
-O quality gate verifica a estrutura, as referências, as variáveis de servidor e a ausência de rotas com a mesma estrutura usando `npm run lint:structure`. Em PRs, o oasdiff também compara a compatibilidade com a base. Para executar as regras adicionais do Redocly localmente:
+O quality gate verifica a estrutura, as referências e as variáveis de servidor usando `npm run lint:structure`. Em PRs, o oasdiff também compara a compatibilidade com a base. Para executar as regras adicionais do Redocly localmente:
 
 ```bash
 npm run lint
 ```
 
-O lint também verifica rotas com a mesma estrutura, variáveis de servidor e escopos OAuth2. A configuração em `redocly.yaml` ainda desativa três regras relativas a propriedades obrigatórias sem definição e a exemplos nos modelos e nos corpos das mensagens.
+Os dois perfis de lint emitem avisos `no-identical-paths` para os pares de rotas de gestão e de QR Code em `/cobv` e `/rec`. As chaves seguem o YAML do Bacen. A validação estrita do padrão OpenAPI rejeita os dois pares, mesmo que as URLs completas usem bases distintas. O lint adicional também verifica escopos OAuth2. A configuração em `redocly.yaml` desativa três regras relativas a propriedades obrigatórias sem definição e a exemplos nos modelos e nos corpos das mensagens.
 
 Para executar essas regras, `npm run lint` executa diretamente o Redocly com as regras habilitadas em `redocly.yaml`, salva o relatório em `reports/lint.json` e retorna erro se elas identificarem erros no contrato. Para exibir os resultados no terminal, execute `npm run lint:full`.
 
