@@ -1,0 +1,4 @@
+type: "string"
+format: "date"
+title: "Data de Criação"
+description: "Data de criação do registro, no formato `YYYY-MM-DD`."

@@ -8,8 +8,7 @@ properties:
     format: uri
     example: https://pix.example.com/api/webhookrec/
   criacao:
-    type: "string"
-    format: "date-time"
-    title: "Data de Criação"
+    allOf:
+      - $ref: "../../../comum/datas/schemas/DataHoraCriacao.yaml"
     description: "Data e hora em que o webhook foi cadastrado. Respeita RFC 3339."
     readOnly: true

@@ -733,6 +733,10 @@ components:
       $ref: "comum/erros/schemas/Violacao.yaml"
     Problema:
       $ref: "comum/erros/schemas/Problema.yaml"
+    DataCriacao:
+      $ref: "comum/datas/schemas/DataCriacao.yaml"
+    DataHoraCriacao:
+      $ref: "comum/datas/schemas/DataHoraCriacao.yaml"
     Inicio:
       $ref: "comum/consulta/schemas/Inicio.yaml"
     Fim:

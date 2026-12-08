@@ -10,8 +10,8 @@ properties:
     type: "string"
     title: "Descrição do lote"
   criacao:
-    type: "string"
-    format: "date-time"
+    allOf:
+      - $ref: "../../../comum/datas/schemas/DataHoraCriacao.yaml"
     title: "Data de criação do lote"
     description: "Timestamp que indica o momento em que foi criado o lote. Respeita o formato definido na RFC 3339."
   cobsv:

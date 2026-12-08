@@ -10,8 +10,8 @@ properties:
     type: "string"
     title: "Descrição do lote"
   criacao:
-    type: "string"
-    format: "date-time"
+    allOf:
+      - $ref: "../../../comum/datas/schemas/DataHoraCriacao.yaml"
     title: "Data de criação do lote"
     description: "Timestamp que indica o momento em que foi criado o lote. Respeita o formato definido na RFC 3339."
   cobsv:
@@ -32,8 +32,7 @@ properties:
         problema:
           $ref: "../../../comum/erros/schemas/Problema.yaml"
         criacao:
-          type: "string"
-          format: "date-time"
-          title: "Data de Criação"
+          allOf:
+            - $ref: "../../../comum/datas/schemas/DataHoraCriacao.yaml"
           description: "Data e hora em que a cobrança foi criada. Respeita RFC 3339."
           readOnly: true

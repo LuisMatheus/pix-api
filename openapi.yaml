@@ -5732,9 +5732,8 @@ components:
           pattern: "^[0-9A-Z]{14}$"
           description: "Filtro pelo CNPJ do devedor. Não pode ser utilizado ao mesmo tempo que o CPF."
         criacao:
-          type: "string"
-          format: "date-time"
-          title: "Data de Criação"
+          allOf:
+            - $ref: "#/components/schemas/DataHoraCriacao"
           description: "Data e hora em que o webhook foi cadastrado. Respeita RFC 3339."
           readOnly: true
     WebhookRecBase:
@@ -5758,9 +5757,8 @@ components:
           format: uri
           example: https://pix.example.com/api/webhookrec/
         criacao:
-          type: "string"
-          format: "date-time"
-          title: "Data de Criação"
+          allOf:
+            - $ref: "#/components/schemas/DataHoraCriacao"
           description: "Data e hora em que o webhook foi cadastrado. Respeita RFC 3339."
           readOnly: true
     WebhookCobRCompleto:
@@ -5774,9 +5772,8 @@ components:
           format: uri
           example: https://pix.example.com/api/webhookrec/
         criacao:
-          type: "string"
-          format: "date-time"
-          title: "Data de Criação"
+          allOf:
+            - $ref: "#/components/schemas/DataHoraCriacao"
           description: "Data e hora em que o webhook foi cadastrado. Respeita RFC 3339."
           readOnly: true
     WebhookCobCompleto:
@@ -5790,9 +5787,8 @@ components:
           format: uri
           example: https://pix.example.com/api/webhookcob/
         criacao:
-          type: "string"
-          format: "date-time"
-          title: "Data de Criação"
+          allOf:
+            - $ref: "#/components/schemas/DataHoraCriacao"
           description: "Data e hora em que o webhook foi cadastrado. Respeita RFC 3339."
           readOnly: true
     WebhookCobVSolicitado:
@@ -5806,9 +5802,8 @@ components:
           format: uri
           example: https://pix.example.com/api/webhookcobv/
         criacao:
-          type: "string"
-          format: "date-time"
-          title: "Data de Criação"
+          allOf:
+            - $ref: "#/components/schemas/DataHoraCriacao"
           description: "Data e hora em que o webhook foi cadastrado. Respeita RFC 3339."
           readOnly: true
     WebhookCobVCompleto:
@@ -5822,9 +5817,8 @@ components:
           format: uri
           example: https://pix.example.com/api/webhookcobv/
         criacao:
-          type: "string"
-          format: "date-time"
-          title: "Data de Criação"
+          allOf:
+            - $ref: "#/components/schemas/DataHoraCriacao"
           description: "Data e hora em que o webhook foi cadastrado. Respeita RFC 3339."
           readOnly: true
     InfoBaseAgenciaConta:
@@ -6056,9 +6050,8 @@ components:
       required: ["criacao"]
       properties:
         criacao:
-          type: "string"
-          format: "date-time"
-          title: "Data de Criação"
+          allOf:
+            - $ref: "#/components/schemas/DataHoraCriacao"
           description: "Timestamp que indica o momento em que foi criada a cobrança. Respeita o formato definido na RFC 3339."
     CobVValor:
       type: "object"
@@ -7703,8 +7696,8 @@ components:
               required: ["criacao"]
               properties:
                 criacao:
-                  type: "string"
-                  format: "date"
+                  allOf:
+                    - $ref: "#/components/schemas/DataCriacao"
                   title: "Data de criação da cobrança"
                   description: "Trata-se de uma data, no formato `YYYY-MM-DD`, segundo ISO 8601. É a data de criação da cobrança."
                   example: "2023-04-01"
@@ -7743,8 +7736,8 @@ components:
               required: ["criacao"]
               properties:
                 criacao:
-                  type: "string"
-                  format: "date"
+                  allOf:
+                    - $ref: "#/components/schemas/DataCriacao"
                   title: "Data de criação da cobrança"
                   description: "Trata-se de uma data, no formato `YYYY-MM-DD`, segundo ISO 8601. É a data de criação da cobrança."
                   example: "2023-04-01"
@@ -8498,8 +8491,8 @@ components:
           type: "string"
           title: "Descrição do lote"
         criacao:
-          type: "string"
-          format: "date-time"
+          allOf:
+            - $ref: "#/components/schemas/DataHoraCriacao"
           title: "Data de criação do lote"
           description: "Timestamp que indica o momento em que foi criado o lote. Respeita o formato definido na RFC 3339."
         cobsv:
@@ -8577,8 +8570,8 @@ components:
           type: "string"
           title: "Descrição do lote"
         criacao:
-          type: "string"
-          format: "date-time"
+          allOf:
+            - $ref: "#/components/schemas/DataHoraCriacao"
           title: "Data de criação do lote"
           description: "Timestamp que indica o momento em que foi criado o lote. Respeita o formato definido na RFC 3339."
         cobsv:
@@ -8599,9 +8592,8 @@ components:
               problema:
                 $ref: "#/components/schemas/Problema"
               criacao:
-                type: "string"
-                format: "date-time"
-                title: "Data de Criação"
+                allOf:
+                  - $ref: "#/components/schemas/DataHoraCriacao"
                 description: "Data e hora em que a cobrança foi criada. Respeita RFC 3339."
                 readOnly: true
     LotesCobVConsultados:
@@ -8735,9 +8727,8 @@ components:
             - "cob"
             - "cobv"
         criacao:
-          type: "string"
-          format: "date-time"
-          title: "Data de Criação"
+          allOf:
+            - $ref: "#/components/schemas/DataHoraCriacao"
           description: "Data e hora em que a location foi criada. Respeita RFC 3339."
           readOnly: true
     PayloadLocationSolicitada:
@@ -8780,9 +8771,8 @@ components:
           example: "pix.example.com/qr/v2/rec/2353c790eefb11eaadc10242ac120002"
           readOnly: true
         criacao:
-          type: "string"
-          format: "date-time"
-          title: "Data de Criação"
+          allOf:
+            - $ref: "#/components/schemas/DataHoraCriacao"
           description: "Data e hora em que a location foi criada. Respeita RFC 3339."
           readOnly: true
     PayloadLocationRecCompleta:
@@ -8820,9 +8810,8 @@ components:
             - "cob"
             - "cobv"
         criacao:
-          type: "string"
-          format: "date-time"
-          title: "Data de Criação"
+          allOf:
+            - $ref: "#/components/schemas/DataHoraCriacao"
           description: "Data e hora em que a location foi criada. Respeita RFC 3339."
           readOnly: true
     PayloadLocationCob:
@@ -9946,6 +9935,16 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/Violacao"
+    DataCriacao:
+      type: "string"
+      format: "date"
+      title: "Data de Criação"
+      description: "Data de criação do registro, no formato `YYYY-MM-DD`."
+    DataHoraCriacao:
+      type: "string"
+      format: "date-time"
+      title: "Data de Criação"
+      description: "Data e hora de criação do registro, no formato RFC 3339."
     Inicio:
       type: "string"
       format: "date-time"
