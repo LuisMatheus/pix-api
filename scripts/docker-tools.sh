@@ -10,6 +10,9 @@ Executa ferramentas do contrato em um container Docker temporário.
 Comandos:
   bundle        Gera o openapi.yaml da raiz a partir dos arquivos em spec/.
   check:bundle  Confere se o openapi.yaml corresponde às fontes em spec/.
+  changelog [--watch]
+                Compara spec/ com o openapi.yaml do último commit e imprime o relatório.
+                Com --watch, repete a comparação quando spec/ muda.
   preview:docs  Serve o Redoc em http://localhost:8000 e acompanha spec/.
   lint          Valida as regras ativas e gera um relatório JSON no container.
   lint:full     Exibe no terminal os resultados das regras ativas.
@@ -21,6 +24,8 @@ Comandos:
 
 Exemplos:
   $0 bundle
+  $0 changelog
+  $0 changelog --watch
   $0 preview:docs
   PIX_DOCS_PERFIL=jornadas $0 preview:docs
   $0 lint:full
@@ -31,23 +36,25 @@ Requisitos: Docker e acesso à imagem Node.js e ao registro npm.
 O comando bundle grava o arquivo openapi.yaml na raiz do projeto.
 A prévia gera a página dentro do container. Encerre com Ctrl+C.
 O relatório JSON de lint é removido junto com o container.
+O changelog requer Git no host e acesso ao GitHub para baixar o oasdiff.
 PIX_EXEMPLOS_ESTRITOS=1 faz divergências de schema reprovarem os testes.
 EOF
     exit 0
 fi
 
-if [ "$#" -ne 1 ]; then
-    echo "Uso: $0 {bundle|check:bundle|preview:docs|lint|lint:full|lint:structure|test|test:unit|test:request}" >&2
+command=${1-}
+mode=${2-}
+if [ "$#" -ne 1 ] && ! { [ "$#" -eq 2 ] && [ "$command" = changelog ] && [ "$mode" = --watch ]; }; then
+    echo "Uso: $0 <comando>. Consulte $0 --help." >&2
     exit 2
 fi
 
-case "$1" in
-    bundle|check:bundle|preview:docs|lint|lint:full|lint:structure|test|test:unit|test:request) ;;
-    *) echo "Comando de contrato desconhecido: $1" >&2; exit 2 ;;
+case "$command" in
+    bundle|check:bundle|changelog|preview:docs|lint|lint:full|lint:structure|test|test:unit|test:request) ;;
+    *) echo "Comando de contrato desconhecido: $command" >&2; exit 2 ;;
 esac
 
 project_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
-command=$1
 if [ "$command" = preview:docs ]; then
     set -- --init --publish 127.0.0.1:8000:8000 --env PIX_DOCS_HOST=0.0.0.0 --env PIX_DOCS_PERFIL
 elif [ "$command" = bundle ]; then
@@ -55,6 +62,12 @@ elif [ "$command" = bundle ]; then
     output_dir=$(mktemp -d "$project_dir/reports/bundle-docker.XXXXXX")
     trap 'rm -rf -- "$output_dir"' EXIT
     set -- --mount "type=bind,source=$output_dir,target=/output"
+elif [ "$command" = changelog ]; then
+    mkdir -p "$project_dir/reports"
+    base_dir=$(mktemp -d "$project_dir/reports/changelog-docker.XXXXXX")
+    trap 'rm -rf -- "$base_dir"' EXIT
+    git -C "$project_dir" show HEAD:openapi.yaml > "$base_dir/base.yaml"
+    set -- --init --mount "type=bind,source=$base_dir/base.yaml,target=/base-openapi.yaml,readonly"
 else
     set --
 fi
@@ -72,16 +85,19 @@ docker run --rm "$@" \
         cp /input/package.json /input/package-lock.json /input/redocly*.yaml .
         cp -R /input/scripts /input/tests .
         ln -s /input/spec spec
-        npm ci --ignore-scripts --no-audit --no-fund
+        npm ci --ignore-scripts --no-audit --no-fund >&2
         if [ "$1" = preview:docs ]; then
             exec node scripts/preview-docs.mjs
         fi
         if [ "$1" = bundle ]; then
             exec npm run bundle -- /output/openapi.yaml
         fi
+        if [ "$1" = changelog ]; then
+            exec node scripts/changelog.mjs /base-openapi.yaml "$2"
+        fi
         ln -s /input/openapi.yaml openapi.yaml
-        exec npm run "$@"
-    ' sh "$command"
+        exec npm run "$1"
+    ' sh "$command" "$mode"
 
 if [ "$command" = bundle ]; then
     mv -- "$output_dir/openapi.yaml" "$project_dir/openapi.yaml"
