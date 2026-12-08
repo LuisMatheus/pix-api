@@ -6,13 +6,7 @@ properties:
   id:
     $ref: "PayloadLocationId.yaml"
   location:
-    type: "string"
-    title: "Localização do payload"
-    description: "Localização do Payload a ser informada na criação da cobrança."
-    maxLength: 77
-    format: uri
-    example: "pix.example.com/qr/v2/2353c790eefb11eaadc10242ac120002"
-    readOnly: true
+    $ref: "LocalizacaoPayloadCobranca.yaml"
   tipoCob:
     type: "string"
     title: "Tipo da cobrança"

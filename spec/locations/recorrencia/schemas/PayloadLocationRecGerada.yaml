@@ -6,13 +6,10 @@ properties:
   id:
     $ref: "PayloadLocationRecId.yaml"
   location:
-    type: "string"
-    title: "Localização do payload"
+    allOf:
+      - $ref: "../../comum/schemas/LocalizacaoPayload.yaml"
     description: "Localização do Payload a ser informada na criação da recorrência."
-    maxLength: 77
-    format: uri
     example: "pix.example.com/qr/v2/rec/2353c790eefb11eaadc10242ac120002"
-    readOnly: true
   criacao:
     allOf:
       - $ref: "../../../comum/datas/schemas/DataHoraCriacao.yaml"

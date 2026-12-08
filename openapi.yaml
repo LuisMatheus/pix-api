@@ -1034,16 +1034,16 @@ paths:
         - name: "cpf"
           in: "query"
           schema:
-            type: "string"
+            allOf:
+              - $ref: "#/components/schemas/IdentificadorCPF"
             title: "CPF"
-            pattern: "/^\\d{11}$/"
             description: "Filtro pelo CPF do devedor. Não pode ser utilizado ao mesmo tempo que o CNPJ."
         - name: "cnpj"
           in: "query"
           schema:
-            type: "string"
+            allOf:
+              - $ref: "#/components/schemas/IdentificadorCNPJ"
             title: "CNPJ"
-            pattern: "^[0-9A-Z]{14}$"
             description: "Filtro pelo CNPJ do devedor. Não pode ser utilizado ao mesmo tempo que o CPF."
         - name: "locationPresente"
           in: "query"
@@ -1201,16 +1201,16 @@ paths:
         - name: "cpf"
           in: "query"
           schema:
-            type: "string"
+            allOf:
+              - $ref: "#/components/schemas/IdentificadorCPF"
             title: "CPF"
-            pattern: "/^\\d{11}$/"
             description: "Filtro pelo CPF do devedor. Não pode ser utilizado ao mesmo tempo que o CNPJ."
         - name: "cnpj"
           in: "query"
           schema:
-            type: "string"
+            allOf:
+              - $ref: "#/components/schemas/IdentificadorCNPJ"
             title: "CNPJ"
-            pattern: "^[0-9A-Z]{14}$"
             description: "Filtro pelo CNPJ do devedor. Não pode ser utilizado ao mesmo tempo que o CPF."
         - name: "locationPresente"
           in: "query"
@@ -1783,16 +1783,16 @@ paths:
         - name: "cpf"
           in: "query"
           schema:
-            type: "string"
+            allOf:
+              - $ref: "#/components/schemas/IdentificadorCPF"
             title: "CPF"
-            pattern: "/^\\d{11}$/"
             description: "Filtro pelo CPF do pagador. Não pode ser utilizado ao mesmo tempo que o CNPJ."
         - name: "cnpj"
           in: "query"
           schema:
-            type: "string"
+            allOf:
+              - $ref: "#/components/schemas/IdentificadorCNPJ"
             title: "CNPJ"
-            pattern: "^[0-9A-Z]{14}$"
             description: "Filtro pelo CNPJ do pagador. Não pode ser utilizado ao mesmo tempo que o CPF."
         - $ref: "#/components/parameters/paginaAtual"
         - $ref: "#/components/parameters/itensPorPagina"
@@ -1966,9 +1966,7 @@ paths:
         description: |
           Código baseado na Tabela de Códigos de Municípios do __[IBGE](https://www.ibge.gov.br/explica/codigos-dos-municipios.php)__ que apresenta a lista dos municípios brasileiros associados a um código composto de 7 dígitos, sendo os dois primeiros referentes ao código da Unidade da Federação.
         schema:
-          type: "string"
-          pattern: "/^\\d{7}$/"
-          title: "Código do município"
+          $ref: "#/components/schemas/CodigoMunicipio"
       - name: "DPP"
         in: "query"
         description: "Data de pagamento pretendida. Trata-se de uma data, no formato `YYYY-MM-DD`, segundo ISO 8601."
@@ -2105,9 +2103,7 @@ paths:
         in: "path"
         required: true
         schema:
-          type: "string"
-          title: "Chave DICT do recebedor"
-          maxLength: 77
+          $ref: "#/components/schemas/ChavePix"
     put:
       tags:
         - Webhook
@@ -2576,9 +2572,9 @@ paths:
           in: "query"
           required: false
           schema:
-            type: "string"
+            allOf:
+              - $ref: "#/components/schemas/TxId"
             title: "TxId da cobrança associada a recorrência."
-            pattern: "[a-zA-Z0-9]{26,35}"
       summary: "Consultar recorrência."
       security:
         - OAuth2: [rec.read]
@@ -2659,16 +2655,16 @@ paths:
         - name: "cpf"
           in: "query"
           schema:
-            type: "string"
+            allOf:
+              - $ref: "#/components/schemas/IdentificadorCPF"
             title: "CPF"
-            pattern: "/^\\d{11}$/"
             description: "Filtro pelo CPF do devedor. Não pode ser utilizado ao mesmo tempo que o CNPJ."
         - name: "cnpj"
           in: "query"
           schema:
-            type: "string"
+            allOf:
+              - $ref: "#/components/schemas/IdentificadorCNPJ"
             title: "CNPJ"
-            pattern: "^[0-9A-Z]{14}$"
             description: "Filtro pelo CNPJ do devedor. Não pode ser utilizado ao mesmo tempo que o CPF."
         - name: "locationPresente"
           in: "query"
@@ -3007,16 +3003,16 @@ paths:
         - name: "cpf"
           in: "query"
           schema:
-            type: "string"
+            allOf:
+              - $ref: "#/components/schemas/IdentificadorCPF"
             title: "CPF"
-            pattern: "/^\\d{11}$/"
             description: "Filtro pelo CPF do devedor. Não pode ser utilizado ao mesmo tempo que o CNPJ."
         - name: "cnpj"
           in: "query"
           schema:
-            type: "string"
+            allOf:
+              - $ref: "#/components/schemas/IdentificadorCNPJ"
             title: "CNPJ"
-            pattern: "^[0-9A-Z]{14}$"
             description: "Filtro pelo CNPJ do devedor. Não pode ser utilizado ao mesmo tempo que o CPF."
         - name: "status"
           in: "query"
@@ -5491,85 +5487,113 @@ components:
         Não é necessário armazenar histórico das alterações do campo `loc` para uma determinada cobrança.
         Para os outros campos da cobrança, registra-se histórico.
       readOnly: true
+    ChavePix:
+      type: "string"
+      title: "Chave DICT do recebedor"
+      maxLength: 77
+    ChavePixCobranca:
+      allOf:
+        - $ref: "#/components/schemas/ChavePix"
+      description: |
+        # Formato do campo chave
+
+        * O campo chave determina a chave Pix registrada no DICT que será utilizada para a cobrança. Essa chave será lida pelo aplicativo do PSP do pagador para consulta ao DICT, que retornará a informação que identificará o recebedor da cobrança.
+        * Os tipos de chave podem ser: telefone, e-mail, cpf/cnpj ou EVP.
+        * O formato das chaves pode ser encontrado na seção "Formatação das chaves do DICT no BR Code" do [Manual de Padrões para iniciação do Pix](https://www.bcb.gov.br/estabilidadefinanceira/pix).
+    CodigoMunicipio:
+      title: "Código do município"
+      type: "string"
+      pattern: "/^\\d{7}$/"
+    EmailUsuario:
+      type: "string"
+      title: "Email"
+      description: "Email do usuário."
+    IspbParticipante:
+      type: "string"
+      pattern: "^[0-9A-Z]{8}$"
+    NomeUsuario:
+      type: "string"
+      title: "Nome"
+      description: "Nome do usuário."
+      maxLength: 200
     PessoaFisica:
       type: "object"
       required: ["cpf", "nome"]
       title: "Pessoa Física"
       properties:
         cpf:
-          type: "string"
+          allOf:
+            - $ref: "#/components/schemas/IdentificadorCPF"
           title: "CPF"
-          pattern: "/^\\d{11}$/"
           description: "CPF do usuário."
         nome:
-          type: "string"
-          title: "Nome"
-          description: "Nome do usuário."
-          maxLength: 200
+          $ref: "#/components/schemas/NomeUsuario"
     PessoaJuridica:
       type: "object"
       required: ["cnpj", "nome"]
       title: "Pessoa Jurídica"
       properties:
         cnpj:
-          type: "string"
+          allOf:
+            - $ref: "#/components/schemas/IdentificadorCNPJ"
           title: "CNPJ"
-          pattern: "^[0-9A-Z]{14}$"
           description: "CNPJ do usuário."
         nome:
-          type: "string"
-          title: "Nome"
-          description: "Nome do usuário."
-          maxLength: 200
+          $ref: "#/components/schemas/NomeUsuario"
+    NomeUsuarioRecorrencia:
+      type: "string"
+      title: "Nome"
+      description: "Nome do usuário."
+      maxLength: 140
     PessoaFisicaRecorrencia:
       type: "object"
       required: ["cpf", "nome"]
       title: "Pessoa Física"
       properties:
         cpf:
-          type: "string"
+          allOf:
+            - $ref: "#/components/schemas/IdentificadorCPF"
           title: "CPF"
-          pattern: "/^\\d{11}$/"
           description: "CPF do usuário."
         nome:
-          type: "string"
-          title: "Nome"
-          description: "Nome do usuário."
-          maxLength: 140
+          $ref: "#/components/schemas/NomeUsuarioRecorrencia"
     PessoaJuridicaRecorrencia:
       type: "object"
       required: ["cnpj", "nome"]
       title: "Pessoa Jurídica"
       properties:
         cnpj:
-          type: "string"
+          allOf:
+            - $ref: "#/components/schemas/IdentificadorCNPJ"
           title: "CNPJ"
-          pattern: "^[0-9A-Z]{14}$"
           description: "CNPJ do usuário."
         nome:
-          type: "string"
-          title: "Nome"
-          description: "Nome do usuário."
-          maxLength: 140
+          $ref: "#/components/schemas/NomeUsuarioRecorrencia"
+    IdentificadorCPF:
+      type: "string"
+      pattern: "/^\\d{11}$/"
     CPF:
       type: "object"
       required: ["cpf"]
       title: "Pessoa Física"
       properties:
         cpf:
-          type: "string"
+          allOf:
+            - $ref: "#/components/schemas/IdentificadorCPF"
           title: "CPF"
-          pattern: "/^\\d{11}$/"
           description: "CPF do usuário."
+    IdentificadorCNPJ:
+      type: "string"
+      pattern: "^[0-9A-Z]{14}$"
     CNPJ:
       type: "object"
       required: ["cnpj"]
       title: "Pessoa Jurídica"
       properties:
         cnpj:
-          type: "string"
+          allOf:
+            - $ref: "#/components/schemas/IdentificadorCNPJ"
           title: "CNPJ"
-          pattern: "^[0-9A-Z]{14}$"
           description: "CNPJ do usuário."
     DadosComplementaresPessoa:
       type: "object"
@@ -5606,9 +5630,7 @@ components:
             - type: "object"
               properties:
                 email:
-                  type: "string"
-                  title: "Email"
-                  description: "Email do usuário."
+                  $ref: "#/components/schemas/EmailUsuario"
             - $ref: "#/components/schemas/DadosComplementaresPessoa"
     DadosDevedorRecorrencia:
       type: "object"
@@ -5619,9 +5641,7 @@ components:
             - type: "object"
               properties:
                 email:
-                  type: "string"
-                  title: "Email"
-                  description: "Email do usuário."
+                  $ref: "#/components/schemas/EmailUsuario"
             - $ref: "#/components/schemas/DadosComplementaresPessoa"
     DadosRecebedor:
       type: "object"
@@ -5654,10 +5674,10 @@ components:
           description: "Número da conta do usuário pagador."
           maxLength: 20
         ispbParticipante:
-          type: "string"
+          allOf:
+            - $ref: "#/components/schemas/IspbParticipante"
           title: "ISPB do usuário pagador."
           description: "ISPB do usuário pagador."
-          pattern: "^[0-9A-Z]{8}$"
         agencia:
           type: "string"
           title: "Agência do Usuário Pagador"
@@ -5693,18 +5713,17 @@ components:
             - type: "object"
               properties:
                 ispbParticipante:
-                  type: "string"
+                  allOf:
+                    - $ref: "#/components/schemas/IspbParticipante"
                   title: "ISPB do PSP pagador."
                   description: "ISPB do PSP pagador."
-                  pattern: "^[0-9A-Z]{8}$"
             - type: "object"
               properties:
                 codMun:
-                  title: "Código do município"
+                  allOf:
+                    - $ref: "#/components/schemas/CodigoMunicipio"
                   description: |
                     Código baseado na Tabela de Códigos de Municípios do __[IBGE](https://www.ibge.gov.br/explica/codigos-dos-municipios.php)__ que apresenta a lista dos municípios brasileiros associados a um código composto de 7 dígitos, sendo os dois primeiros referentes ao código da Unidade da Federação.
-                  type: "string"
-                  pattern: "/^\\d{7}$/"
           oneOf:
             - $ref: "#/components/schemas/CPF"
             - $ref: "#/components/schemas/CNPJ"
@@ -5727,9 +5746,9 @@ components:
           format: uri
           example: https://pix.example.com/api/webhook/
         cnpj:
-          type: "string"
+          allOf:
+            - $ref: "#/components/schemas/IdentificadorCNPJ"
           title: "CNPJ"
-          pattern: "^[0-9A-Z]{14}$"
           description: "Filtro pelo CNPJ do devedor. Não pode ser utilizado ao mesmo tempo que o CPF."
         criacao:
           allOf:
@@ -5847,15 +5866,7 @@ components:
           enum:
             - "pix"
         chave:
-          type: "string"
-          title: "Chave DICT do recebedor"
-          description: |
-            # Formato do campo chave
-
-            * O campo chave determina a chave Pix registrada no DICT que será utilizada para a cobrança. Essa chave será lida pelo aplicativo do PSP do pagador para consulta ao DICT, que retornará a informação que identificará o recebedor da cobrança.
-            * Os tipos de chave podem ser: telefone, e-mail, cpf/cnpj ou EVP.
-            * O formato das chaves pode ser encontrado na seção "Formatação das chaves do DICT no BR Code" do [Manual de Padrões para iniciação do Pix](https://www.bcb.gov.br/estabilidadefinanceira/pix).
-          maxLength: 77
+          $ref: "#/components/schemas/ChavePixCobranca"
     WebhookRecSolicitado:
       type: "object"
       title: "Webhook Solicitado"
@@ -6970,10 +6981,10 @@ components:
                   required: ["ispbParticipante"]
                   properties:
                     ispbParticipante:
-                      type: "string"
+                      allOf:
+                        - $ref: "#/components/schemas/IspbParticipante"
                       title: "ISPB do usuário recebedor."
                       description: "ISPB do usuário recebedor."
-                      pattern: "^[0-9A-Z]{8}$"
         - $ref: "#/components/schemas/RecConfiguracao"
         - $ref: "#/components/schemas/RecAtualizacao"
     RecRevisada:
@@ -7002,19 +7013,13 @@ components:
                        title: "Pessoa Física"
                        properties:
                         nome:
-                          type: "string"
-                          title: "Nome"
-                          description: "Nome do usuário."
-                          maxLength: 140
+                          $ref: "#/components/schemas/NomeUsuarioRecorrencia"
                     -  type: "object"
                        required: ["nome"]
                        title: "Pessoa Jurídica"
                        properties:
                         nome:
-                          type: "string"
-                          title: "Nome"
-                          description: "Nome do usuário."
-                          maxLength: 140
+                          $ref: "#/components/schemas/NomeUsuarioRecorrencia"
         - type: "object"
           properties:
             loc:
@@ -8135,15 +8140,7 @@ components:
       description: "Atributos comuns a todas entidades de Cobrança"
       properties:
         chave:
-          type: "string"
-          title: "Chave DICT do recebedor"
-          description: |
-            # Formato do campo chave
-
-            * O campo chave determina a chave Pix registrada no DICT que será utilizada para a cobrança. Essa chave será lida pelo aplicativo do PSP do pagador para consulta ao DICT, que retornará a informação que identificará o recebedor da cobrança.
-            * Os tipos de chave podem ser: telefone, e-mail, cpf/cnpj ou EVP.
-            * O formato das chaves pode ser encontrado na seção "Formatação das chaves do DICT no BR Code" do [Manual de Padrões para iniciação do Pix](https://www.bcb.gov.br/estabilidadefinanceira/pix).
-          maxLength: 77
+          $ref: "#/components/schemas/ChavePixCobranca"
         solicitacaoPagador:
           type: "string"
           title: "Solicitação ao pagador"
@@ -8360,13 +8357,7 @@ components:
         - type: "object"
           properties:
             location:
-              type: "string"
-              title: "Localização do payload"
-              description: "Localização do Payload a ser informada na criação da cobrança."
-              maxLength: 77
-              format: uri
-              example: "pix.example.com/qr/v2/2353c790eefb11eaadc10242ac120002"
-              readOnly: true
+              $ref: "#/components/schemas/LocalizacaoPayloadCobranca"
         - type: "object"
           properties:
             status:
@@ -8523,9 +8514,7 @@ components:
                   - type: "object"
                     properties:
                       txid:
-                        allOf:
-                          - $ref: "#/components/schemas/TxId"
-                          - pattern: "[a-zA-Z0-9]{26,35}"
+                        $ref: "#/components/schemas/TxId"
     CobCompleta:
       title: "Cobrança imediata completa"
       required: ["status"]
@@ -8552,9 +8541,7 @@ components:
                   - type: "object"
                     properties:
                       txid:
-                        allOf:
-                          - $ref: "#/components/schemas/TxId"
-                          - pattern: "[a-zA-Z0-9]{26,35}"
+                        $ref: "#/components/schemas/TxId"
     LoteCobVConsultado:
       title: "Lote de solicitações de alteração ou criação de cobranças com vencimento"
       type: "object"
@@ -8702,6 +8689,17 @@ components:
             tributo:
               allOf:
                 - $ref: "#/components/schemas/TributoPayload"
+    LocalizacaoPayloadCobranca:
+      allOf:
+        - $ref: "#/components/schemas/LocalizacaoPayload"
+      description: "Localização do Payload a ser informada na criação da cobrança."
+      example: "pix.example.com/qr/v2/2353c790eefb11eaadc10242ac120002"
+    LocalizacaoPayload:
+      type: "string"
+      title: "Localização do payload"
+      maxLength: 77
+      format: uri
+      readOnly: true
     PayloadLocation:
       type: "object"
       title: "Location do Payload"
@@ -8711,13 +8709,7 @@ components:
         id:
           $ref: "#/components/schemas/PayloadLocationId"
         location:
-          type: "string"
-          title: "Localização do payload"
-          description: "Localização do Payload a ser informada na criação da cobrança."
-          maxLength: 77
-          format: uri
-          example: "pix.example.com/qr/v2/2353c790eefb11eaadc10242ac120002"
-          readOnly: true
+          $ref: "#/components/schemas/LocalizacaoPayloadCobranca"
         tipoCob:
           type: "string"
           title: "Tipo da cobrança"
@@ -8761,13 +8753,10 @@ components:
         id:
           $ref: "#/components/schemas/PayloadLocationRecId"
         location:
-          type: "string"
-          title: "Localização do payload"
+          allOf:
+            - $ref: "#/components/schemas/LocalizacaoPayload"
           description: "Localização do Payload a ser informada na criação da recorrência."
-          maxLength: 77
-          format: uri
           example: "pix.example.com/qr/v2/rec/2353c790eefb11eaadc10242ac120002"
-          readOnly: true
         criacao:
           allOf:
             - $ref: "#/components/schemas/DataHoraCriacao"
@@ -8794,13 +8783,7 @@ components:
         txid:
           $ref: "#/components/schemas/TxId"
         location:
-          type: "string"
-          title: "Localização do payload"
-          description: "Localização do Payload a ser informada na criação da cobrança."
-          maxLength: 77
-          format: uri
-          example: "pix.example.com/qr/v2/2353c790eefb11eaadc10242ac120002"
-          readOnly: true
+          $ref: "#/components/schemas/LocalizacaoPayloadCobranca"
         tipoCob:
           type: "string"
           title: "Tipo da cobrança"
@@ -8835,14 +8818,14 @@ components:
             - $ref: "#/components/schemas/Fim"
           example: "2020-04-01T17:00:00Z"
         cpf:
-          type: "string"
+          allOf:
+            - $ref: "#/components/schemas/IdentificadorCPF"
           title: "CPF"
-          pattern: "/^\\d{11}$/"
           description: "Filtro pelo CPF do devedor. Não pode ser utilizado ao mesmo tempo que o CNPJ."
         cnpj:
-          type: "string"
+          allOf:
+            - $ref: "#/components/schemas/IdentificadorCNPJ"
           title: "CNPJ"
-          pattern: "^[0-9A-Z]{14}$"
           description: "Filtro pelo CNPJ do devedor. Não pode ser utilizado ao mesmo tempo que o CPF."
         locationPresente:
           type: "boolean"
@@ -8874,14 +8857,14 @@ components:
             - $ref: "#/components/schemas/Fim"
           example: "2020-04-01T17:00:00Z"
         cpf:
-          type: "string"
+          allOf:
+            - $ref: "#/components/schemas/IdentificadorCPF"
           title: "CPF"
-          pattern: "/^\\d{11}$/"
           description: "Filtro pelo CPF do devedor. Não pode ser utilizado ao mesmo tempo que o CNPJ."
         cnpj:
-          type: "string"
+          allOf:
+            - $ref: "#/components/schemas/IdentificadorCNPJ"
           title: "CNPJ"
-          pattern: "^[0-9A-Z]{14}$"
           description: "Filtro pelo CNPJ do devedor. Não pode ser utilizado ao mesmo tempo que o CPF."
         locationPresente:
           type: "boolean"
@@ -8909,14 +8892,14 @@ components:
         idRec:
           $ref: "#/components/schemas/RecId"
         cpf:
-          type: "string"
+          allOf:
+            - $ref: "#/components/schemas/IdentificadorCPF"
           title: "CPF"
-          pattern: "/^\\d{11}$/"
           description: "Filtro pelo CPF do devedor. Não pode ser utilizado ao mesmo tempo que o CNPJ."
         cnpj:
-          type: "string"
+          allOf:
+            - $ref: "#/components/schemas/IdentificadorCNPJ"
           title: "CNPJ"
-          pattern: "^[0-9A-Z]{14}$"
           description: "Filtro pelo CNPJ do devedor. Não pode ser utilizado ao mesmo tempo que o CPF."
         status:
           type: "string"
@@ -9184,15 +9167,14 @@ components:
             - $ref: "#/components/schemas/PixValorAbatimento"
             - $ref: "#/components/schemas/PixValorDesconto"
         chave:
-          type: "string"
-          title: "Chave DICT do recebedor"
+          allOf:
+            - $ref: "#/components/schemas/ChavePix"
           description: |
             # Formato do campo chave
 
             * Campo chave do recebedor conforme atribuído na respectiva PACS008.
             * Os tipos de chave podem ser: telefone, e-mail, cpf/cnpj ou EVP.
             * O formato das chaves pode ser encontrado na seção "Formatação das chaves do DICT no BR Code" do [Manual de Padrões para iniciação do Pix](https://www.bcb.gov.br/estabilidadefinanceira/pix).
-          maxLength: 77
         horario:
           type: "string"
           format: "date-time"
@@ -9539,6 +9521,14 @@ components:
                 - $ref: "#/components/schemas/ValorDecimal"
               title: "Valor relativo a abatimento."
               description: "Valor do abatimento."
+    RtrId:
+      type: "string"
+      title: "RtrId"
+      description: "ReturnIdentification que transita na PACS004."
+      example: "D12345678202009091000abcde123456"
+      pattern: "[a-zA-Z0-9]{32}"
+      minLength: 32
+      maxLength: 32
     Devolucao:
       type: "object"
       title: "Devolução"
@@ -9547,13 +9537,7 @@ components:
         id:
           $ref: "#/components/schemas/DevolucaoId"
         rtrId:
-          type: "string"
-          title: "RtrId"
-          description: "ReturnIdentification que transita na PACS004."
-          example: "D12345678202009091000abcde123456"
-          pattern: "[a-zA-Z0-9]{32}"
-          minLength: 32
-          maxLength: 32
+          $ref: "#/components/schemas/RtrId"
         valor:
           allOf:
             - $ref: "#/components/schemas/ValorDecimal"
@@ -9602,13 +9586,7 @@ components:
         id:
           $ref: "#/components/schemas/DevolucaoId"
         rtrId:
-          type: "string"
-          title: "RtrId"
-          description: "ReturnIdentification que transita na PACS004."
-          example: "D12345678202009091000abcde123456"
-          pattern: "[a-zA-Z0-9]{32}"
-          minLength: 32
-          maxLength: 32
+          $ref: "#/components/schemas/RtrId"
         valor:
           allOf:
             - $ref: "#/components/schemas/ValorDecimal"
@@ -9768,12 +9746,12 @@ components:
           type: "boolean"
           description: "Filtro pela finalidade MED. Quando preenchido com `true` apenas os Pix (PACS008) cuja finalidade seja uma devolução no âmbito do MED serão retornados. Quando preenchido com `false` todos os Pix que não forem MED serão retornados. Na ausência deste filtro, qualquer Pix que atenda aos demais parâmetros de pesquisa será retornado na resposta."
         cpf:
-          type: "string"
-          pattern: "/^\\d{11}$/"
+          allOf:
+            - $ref: "#/components/schemas/IdentificadorCPF"
           description: "CPF"
         cnpj:
-          type: "string"
-          pattern: "^[0-9A-Z]{14}$"
+          allOf:
+            - $ref: "#/components/schemas/IdentificadorCNPJ"
           description: "CNPJ"
         paginacao:
           $ref: "#/components/schemas/Paginacao"
@@ -9814,9 +9792,7 @@ components:
         - type: "object"
           properties:
             txid:
-              allOf:
-                - $ref: "#/components/schemas/TxId"
-                - pattern: "[a-zA-Z0-9]{26,35}"
+              $ref: "#/components/schemas/TxId"
     PixConsultados:
       type: "object"
       title: "Pix Consultados"

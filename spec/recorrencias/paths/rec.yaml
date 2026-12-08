@@ -13,16 +13,16 @@ get:
     - name: "cpf"
       in: "query"
       schema:
-        type: "string"
+        allOf:
+          - $ref: "../../comum/identificacao/schemas/IdentificadorCPF.yaml"
         title: "CPF"
-        pattern: "/^\\d{11}$/"
         description: "Filtro pelo CPF do devedor. Não pode ser utilizado ao mesmo tempo que o CNPJ."
     - name: "cnpj"
       in: "query"
       schema:
-        type: "string"
+        allOf:
+          - $ref: "../../comum/identificacao/schemas/IdentificadorCNPJ.yaml"
         title: "CNPJ"
-        pattern: "^[0-9A-Z]{14}$"
         description: "Filtro pelo CNPJ do devedor. Não pode ser utilizado ao mesmo tempo que o CPF."
     - name: "locationPresente"
       in: "query"

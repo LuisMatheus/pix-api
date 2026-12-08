@@ -100,9 +100,12 @@ async function checkPix(t, value) {
 
 test('o padrão de CPF aceita os dígitos do exemplo de cobrança', (t) => {
   const { cpf } = examples.cobBody1.value.devedor;
-  const pattern = new RegExp(schemas.CPF.properties.cpf.pattern);
+  const [referencia] = schemas.CPF.properties.cpf.allOf;
+  assert.equal(referencia.$ref, '#/components/schemas/IdentificadorCPF');
+  const { pattern: expressao } = resolveComponent(contract, referencia);
+  const pattern = new RegExp(expressao);
   assert.match(cpf, /^\d{11}$/);
-  if (!strict && schemas.CPF.properties.cpf.pattern === '/^\\d{11}$/') {
+  if (!strict && expressao === '/^\\d{11}$/') {
     t.todo('O padrão oficial de CPF contém barras delimitadoras.');
   }
   assert.match(cpf, pattern);

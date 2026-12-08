@@ -18,9 +18,9 @@ allOf:
             required: ["ispbParticipante"]
             properties:
               ispbParticipante:
-                type: "string"
+                allOf:
+                  - $ref: "../../../comum/identificacao/schemas/IspbParticipante.yaml"
                 title: "ISPB do usuário recebedor."
                 description: "ISPB do usuário recebedor."
-                pattern: "^[0-9A-Z]{8}$"
   - $ref: "../../schemas/RecConfiguracao.yaml"
   - $ref: "../../schemas/RecAtualizacao.yaml"

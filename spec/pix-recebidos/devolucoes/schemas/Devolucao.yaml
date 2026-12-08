@@ -5,13 +5,7 @@ properties:
   id:
     $ref: "DevolucaoId.yaml"
   rtrId:
-    type: "string"
-    title: "RtrId"
-    description: "ReturnIdentification que transita na PACS004."
-    example: "D12345678202009091000abcde123456"
-    pattern: "[a-zA-Z0-9]{32}"
-    minLength: 32
-    maxLength: 32
+    $ref: "RtrId.yaml"
   valor:
     allOf:
       - $ref: "../../../comum/valores/schemas/ValorDecimal.yaml"

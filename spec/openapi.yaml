@@ -445,16 +445,34 @@ components:
       $ref: "locations/recorrencia/schemas/PayloadLocationRecId.yaml"
     Revisao:
       $ref: "cobrancas/comum/schemas/Revisao.yaml"
+    ChavePix:
+      $ref: "comum/identificacao/schemas/ChavePix.yaml"
+    ChavePixCobranca:
+      $ref: "comum/identificacao/schemas/ChavePixCobranca.yaml"
+    CodigoMunicipio:
+      $ref: "comum/identificacao/schemas/CodigoMunicipio.yaml"
+    EmailUsuario:
+      $ref: "comum/identificacao/schemas/EmailUsuario.yaml"
+    IspbParticipante:
+      $ref: "comum/identificacao/schemas/IspbParticipante.yaml"
+    NomeUsuario:
+      $ref: "comum/identificacao/schemas/NomeUsuario.yaml"
     PessoaFisica:
       $ref: "comum/identificacao/schemas/PessoaFisica.yaml"
     PessoaJuridica:
       $ref: "comum/identificacao/schemas/PessoaJuridica.yaml"
+    NomeUsuarioRecorrencia:
+      $ref: "recorrencias/schemas/NomeUsuarioRecorrencia.yaml"
     PessoaFisicaRecorrencia:
       $ref: "recorrencias/schemas/PessoaFisicaRecorrencia.yaml"
     PessoaJuridicaRecorrencia:
       $ref: "recorrencias/schemas/PessoaJuridicaRecorrencia.yaml"
+    IdentificadorCPF:
+      $ref: "comum/identificacao/schemas/IdentificadorCPF.yaml"
     CPF:
       $ref: "comum/identificacao/schemas/CPF.yaml"
+    IdentificadorCNPJ:
+      $ref: "comum/identificacao/schemas/IdentificadorCNPJ.yaml"
     CNPJ:
       $ref: "comum/identificacao/schemas/CNPJ.yaml"
     DadosComplementaresPessoa:
@@ -651,6 +669,10 @@ components:
       $ref: "cobrancas/vencimento/payload/schemas/CobVPayload.yaml"
     CobPayload:
       $ref: "cobrancas/imediata/payload/schemas/CobPayload.yaml"
+    LocalizacaoPayloadCobranca:
+      $ref: "locations/cobranca/schemas/LocalizacaoPayloadCobranca.yaml"
+    LocalizacaoPayload:
+      $ref: "locations/comum/schemas/LocalizacaoPayload.yaml"
     PayloadLocation:
       $ref: "locations/cobranca/schemas/PayloadLocation.yaml"
     PayloadLocationSolicitada:
@@ -701,6 +723,8 @@ components:
       $ref: "pix-recebidos/schemas/PixValorDesconto.yaml"
     PixValorAbatimento:
       $ref: "pix-recebidos/schemas/PixValorAbatimento.yaml"
+    RtrId:
+      $ref: "pix-recebidos/devolucoes/schemas/RtrId.yaml"
     Devolucao:
       $ref: "pix-recebidos/devolucoes/schemas/Devolucao.yaml"
     DevolucaoPixAutomatico:

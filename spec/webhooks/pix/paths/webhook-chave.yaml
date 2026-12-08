@@ -3,9 +3,7 @@ parameters:
     in: "path"
     required: true
     schema:
-      type: "string"
-      title: "Chave DICT do recebedor"
-      maxLength: 77
+      $ref: "../../../comum/identificacao/schemas/ChavePix.yaml"
 put:
   tags:
     - Webhook

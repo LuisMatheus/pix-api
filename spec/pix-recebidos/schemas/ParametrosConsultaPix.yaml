@@ -25,12 +25,12 @@ properties:
     type: "boolean"
     description: "Filtro pela finalidade MED. Quando preenchido com `true` apenas os Pix (PACS008) cuja finalidade seja uma devolução no âmbito do MED serão retornados. Quando preenchido com `false` todos os Pix que não forem MED serão retornados. Na ausência deste filtro, qualquer Pix que atenda aos demais parâmetros de pesquisa será retornado na resposta."
   cpf:
-    type: "string"
-    pattern: "/^\\d{11}$/"
+    allOf:
+      - $ref: "../../comum/identificacao/schemas/IdentificadorCPF.yaml"
     description: "CPF"
   cnpj:
-    type: "string"
-    pattern: "^[0-9A-Z]{14}$"
+    allOf:
+      - $ref: "../../comum/identificacao/schemas/IdentificadorCNPJ.yaml"
     description: "CNPJ"
   paginacao:
     $ref: "../../comum/paginacao/schemas/Paginacao.yaml"

@@ -1,0 +1,3 @@
+title: "Código do município"
+type: "string"
+pattern: "/^\\d{7}$/"

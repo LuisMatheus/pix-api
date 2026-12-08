@@ -23,19 +23,13 @@ allOf:
                  title: "Pessoa Física"
                  properties:
                   nome:
-                    type: "string"
-                    title: "Nome"
-                    description: "Nome do usuário."
-                    maxLength: 140
+                    $ref: "NomeUsuarioRecorrencia.yaml"
               -  type: "object"
                  required: ["nome"]
                  title: "Pessoa Jurídica"
                  properties:
                   nome:
-                    type: "string"
-                    title: "Nome"
-                    description: "Nome do usuário."
-                    maxLength: 140
+                    $ref: "NomeUsuarioRecorrencia.yaml"
   - type: "object"
     properties:
       loc:

@@ -7,10 +7,10 @@ properties:
     description: "Número da conta do usuário pagador."
     maxLength: 20
   ispbParticipante:
-    type: "string"
+    allOf:
+      - $ref: "IspbParticipante.yaml"
     title: "ISPB do usuário pagador."
     description: "ISPB do usuário pagador."
-    pattern: "^[0-9A-Z]{8}$"
   agencia:
     type: "string"
     title: "Agência do Usuário Pagador"

@@ -7,9 +7,9 @@ properties:
     format: uri
     example: https://pix.example.com/api/webhook/
   cnpj:
-    type: "string"
+    allOf:
+      - $ref: "../../../comum/identificacao/schemas/IdentificadorCNPJ.yaml"
     title: "CNPJ"
-    pattern: "^[0-9A-Z]{14}$"
     description: "Filtro pelo CNPJ do devedor. Não pode ser utilizado ao mesmo tempo que o CPF."
   criacao:
     allOf:

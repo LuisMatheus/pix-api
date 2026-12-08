@@ -3,12 +3,9 @@ required: ["cpf", "nome"]
 title: "Pessoa Física"
 properties:
   cpf:
-    type: "string"
+    allOf:
+      - $ref: "../../comum/identificacao/schemas/IdentificadorCPF.yaml"
     title: "CPF"
-    pattern: "/^\\d{11}$/"
     description: "CPF do usuário."
   nome:
-    type: "string"
-    title: "Nome"
-    description: "Nome do usuário."
-    maxLength: 140
+    $ref: "NomeUsuarioRecorrencia.yaml"

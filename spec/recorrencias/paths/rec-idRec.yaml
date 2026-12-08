@@ -13,9 +13,9 @@ get:
       in: "query"
       required: false
       schema:
-        type: "string"
+        allOf:
+          - $ref: "../../comum/identificacao/schemas/TxId.yaml"
         title: "TxId da cobrança associada a recorrência."
-        pattern: "[a-zA-Z0-9]{26,35}"
   summary: "Consultar recorrência."
   security:
     - OAuth2: [rec.read]

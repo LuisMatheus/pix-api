@@ -12,14 +12,14 @@ properties:
       - $ref: "../../comum/consulta/schemas/Fim.yaml"
     example: "2020-04-01T17:00:00Z"
   cpf:
-    type: "string"
+    allOf:
+      - $ref: "../../comum/identificacao/schemas/IdentificadorCPF.yaml"
     title: "CPF"
-    pattern: "/^\\d{11}$/"
     description: "Filtro pelo CPF do devedor. Não pode ser utilizado ao mesmo tempo que o CNPJ."
   cnpj:
-    type: "string"
+    allOf:
+      - $ref: "../../comum/identificacao/schemas/IdentificadorCNPJ.yaml"
     title: "CNPJ"
-    pattern: "^[0-9A-Z]{14}$"
     description: "Filtro pelo CNPJ do devedor. Não pode ser utilizado ao mesmo tempo que o CPF."
   locationPresente:
     type: "boolean"
