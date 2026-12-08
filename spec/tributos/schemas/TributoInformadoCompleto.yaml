@@ -4,15 +4,7 @@ description: "Informações tributárias detalhadas de todas as categorias de tr
 required: ["cbs", "ibs"]
 properties:
   documentoFiscal:
-    type: "object"
-    title: "Documento Fiscal"
-    description: "Informações detalhadas acerca da documentação fiscal."
-    required: ["chaveDeAcesso"]
-    properties:
-      chaveDeAcesso:
-        type: "string"
-        title: "Chave de Acesso para o Documento Fiscal"
-        pattern: "^[a-zA-Z0-9]{1,50}$"
+    $ref: "DocumentoFiscal.yaml"
   cbs:
     title: "CBS"
     description: "CBS (Contribuição sobre Bens e Serviços): Tributo federal incidente sobre operações de bens e serviços, cujo valor absoluto será informado para fins de split tributário."

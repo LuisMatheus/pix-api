@@ -6442,10 +6442,7 @@ components:
                         - "AGPSS"
                         - "AGFSS"
                     prestadorDoServicoDeSaque:
-                      type: "string"
-                      title: "Facilitador de Serviço de Saque"
-                      pattern: "^[0-9A-Z]{8}$"
-                      description: "ISPB do Facilitador de Serviço de Saque"
+                      $ref: "#/components/schemas/PrestadorDoServicoDeSaque"
             - type: "object"
               properties:
                 troco:
@@ -6478,10 +6475,7 @@ components:
                         - "AGTEC"
                         - "AGTOT"
                     prestadorDoServicoDeSaque:
-                      type: "string"
-                      title: "Facilitador de Serviço de Saque"
-                      pattern: "^[0-9A-Z]{8}$"
-                      description: "ISPB do Facilitador de Serviço de Saque"
+                      $ref: "#/components/schemas/PrestadorDoServicoDeSaque"
     CobPayloadValor:
       type: "object"
       title: "Valor da cobrança imediata retornada pelo payload"
@@ -6735,10 +6729,7 @@ components:
                         - "AGPSS"
                         - "AGFSS"
                     prestadorDoServicoDeSaque:
-                      type: "string"
-                      title: "Facilitador de Serviço de Saque"
-                      pattern: "^[0-9A-Z]{8}$"
-                      description: "ISPB do Facilitador de Serviço de Saque"
+                      $ref: "#/components/schemas/PrestadorDoServicoDeSaque"
             - type: "object"
               properties:
                 troco:
@@ -6771,10 +6762,7 @@ components:
                         - "AGTEC"
                         - "AGTOT"
                     prestadorDoServicoDeSaque:
-                      type: "string"
-                      title: "Facilitador de Serviço de Saque"
-                      pattern: "^[0-9A-Z]{8}$"
-                      description: "ISPB do Facilitador de Serviço de Saque"
+                      $ref: "#/components/schemas/PrestadorDoServicoDeSaque"
     CobVPayloadValor:
       type: "object"
       title: "Valor da cobrança com vencimento calculada retornada pelo payload"
@@ -6831,10 +6819,7 @@ components:
                 - type: "object"
                   properties:
                     convenio:
-                      type: "string"
-                      title: "Convênio"
-                      description: "Convênio entre usuário e participante recebedor."
-                      maxLength: 60
+                      $ref: "#/components/schemas/Convenio"
         - $ref: "#/components/schemas/DadosPagadorRec"
         - $ref: "#/components/schemas/RecStatus"
         - $ref: "#/components/schemas/RecConfiguracao"
@@ -6910,10 +6895,7 @@ components:
                 - type: "object"
                   properties:
                     convenio:
-                      type: "string"
-                      title: "Convênio"
-                      description: "Convênio entre usuário e participante recebedor."
-                      maxLength: 60
+                      $ref: "#/components/schemas/Convenio"
         - $ref: "#/components/schemas/DadosPagadorRec"
         - $ref: "#/components/schemas/RecStatus"
         - $ref: "#/components/schemas/RecConfiguracao"
@@ -6954,10 +6936,7 @@ components:
                 - type: "object"
                   properties:
                     convenio:
-                      type: "string"
-                      title: "Convênio"
-                      description: "Convênio entre usuário e participante recebedor."
-                      maxLength: 60
+                      $ref: "#/components/schemas/Convenio"
         - $ref: "#/components/schemas/RecStatus"
         - type: "object"
           properties:
@@ -6979,10 +6958,7 @@ components:
               type: "object"
               properties:
                 convenio:
-                  type: "string"
-                  title: "Convênio"
-                  description: "Convênio entre usuário e participante recebedor."
-                  maxLength: 60
+                  $ref: "#/components/schemas/Convenio"
         - $ref: "#/components/schemas/RecConfiguracao"
         - type: "object"
           properties:
@@ -7285,6 +7261,11 @@ components:
       minLength: 29
       maxLength: 29
       example: RR1234567820240115abcdefghijk
+    Convenio:
+      type: "string"
+      title: "Convênio"
+      description: "Convênio entre usuário e participante recebedor."
+      maxLength: 60
     RecBase:
       title: "Recorrência Base"
       type: "object"
@@ -7498,6 +7479,16 @@ components:
           properties:
             recPayload:
               $ref: "#/components/schemas/RecPayload"
+    DocumentoFiscal:
+      type: "object"
+      title: "Documento Fiscal"
+      description: "Informações detalhadas acerca da documentação fiscal."
+      required: ["chaveDeAcesso"]
+      properties:
+        chaveDeAcesso:
+          type: "string"
+          title: "Chave de Acesso para o Documento Fiscal"
+          pattern: "^[a-zA-Z0-9]{1,50}$"
     TributoCompleto:
       type: "object"
       title: "Tributos Detalhados"
@@ -7505,15 +7496,7 @@ components:
       required: ["cbs", "ibs"]
       properties:
         documentoFiscal:
-          type: "object"
-          title: "Documento Fiscal"
-          description: "Informações detalhadas acerca da documentação fiscal."
-          required: ["chaveDeAcesso"]
-          properties:
-            chaveDeAcesso:
-              type: "string"
-              title: "Chave de Acesso para o Documento Fiscal"
-              pattern: "^[a-zA-Z0-9]{1,50}$"
+          $ref: "#/components/schemas/DocumentoFiscal"
         cbs:
           title: "CBS"
           description: "CBS (Contribuição sobre Bens e Serviços): Tributo federal incidente sobre operações de bens e serviços, cujo valor absoluto será informado para fins de split tributário."
@@ -7531,15 +7514,7 @@ components:
       required: ["cbs", "ibs"]
       properties:
         documentoFiscal:
-          type: "object"
-          title: "Documento Fiscal"
-          description: "Informações detalhadas acerca da documentação fiscal."
-          required: ["chaveDeAcesso"]
-          properties:
-            chaveDeAcesso:
-              type: "string"
-              title: "Chave de Acesso para o Documento Fiscal"
-              pattern: "^[a-zA-Z0-9]{1,50}$"
+          $ref: "#/components/schemas/DocumentoFiscal"
         cbs:
           title: "CBS"
           description: "CBS (Contribuição sobre Bens e Serviços): Tributo federal incidente sobre operações de bens e serviços, cujo valor absoluto será informado para fins de split tributário."
@@ -7557,15 +7532,7 @@ components:
       required: ["cbs", "ibs"]
       properties:
         documentoFiscal:
-          type: "object"
-          title: "Documento Fiscal"
-          description: "Informações detalhadas acerca da documentação fiscal."
-          required: ["chaveDeAcesso"]
-          properties:
-            chaveDeAcesso:
-              type: "string"
-              title: "Chave de Acesso para o Documento Fiscal"
-              pattern: "^[a-zA-Z0-9]{1,50}$"
+          $ref: "#/components/schemas/DocumentoFiscal"
         cbs:
           title: "CBS"
           description: "CBS (Contribuição sobre Bens e Serviços): Tributo federal incidente sobre operações de bens e serviços, cujo valor absoluto será informado para fins de split tributário."
@@ -7583,15 +7550,7 @@ components:
       required: ["cbs", "ibs"]
       properties:
         documentoFiscal:
-          type: "object"
-          title: "Documento Fiscal"
-          description: "Informações detalhadas acerca da documentação fiscal."
-          required: ["chaveDeAcesso"]
-          properties:
-            chaveDeAcesso:
-              type: "string"
-              title: "Chave de Acesso para o Documento Fiscal"
-              pattern: "^[a-zA-Z0-9]{1,50}$"
+          $ref: "#/components/schemas/DocumentoFiscal"
         cbs:
           title: "CBS"
           description: "CBS (Contribuição sobre Bens e Serviços): Tributo federal incidente sobre operações de bens e serviços, cujo valor absoluto será informado para fins de split tributário."
@@ -7609,15 +7568,7 @@ components:
       required: ["cbs", "ibs"]
       properties:
         documentoFiscal:
-          type: "object"
-          title: "Documento Fiscal"
-          description: "Informações detalhadas acerca da documentação fiscal."
-          required: ["chaveDeAcesso"]
-          properties:
-            chaveDeAcesso:
-              type: "string"
-              title: "Chave de Acesso para o Documento Fiscal"
-              pattern: "^[a-zA-Z0-9]{1,50}$"
+          $ref: "#/components/schemas/DocumentoFiscal"
         cbs:
           title: "CBS"
           description: "CBS (Contribuição sobre Bens e Serviços): Tributo federal incidente sobre operações de bens e serviços, cujo valor absoluto será informado para fins de split tributário."
@@ -8932,10 +8883,7 @@ components:
           title: "Recebedor"
           properties:
             convenio:
-              type: "string"
-              title: "Convênio"
-              description: "Convênio entre usuário e participante recebedor."
-              maxLength: 60
+              $ref: "#/components/schemas/Convenio"
         paginacao:
           $ref: "#/components/schemas/Paginacao"
     ParametrosConsultaCob:
@@ -9014,10 +8962,7 @@ components:
           title: "Recebedor"
           properties:
             convenio:
-              type: "string"
-              title: "Convênio"
-              description: "Convênio entre usuário e participante recebedor."
-              maxLength: 60
+              $ref: "#/components/schemas/Convenio"
         paginacao:
           $ref: "#/components/schemas/Paginacao"
     ParametrosConsultaLote:
@@ -9532,6 +9477,11 @@ components:
                 - $ref: "#/components/schemas/ValorDecimal"
               title: "Valor original"
               description: "Valor original do Pix."
+    PrestadorDoServicoDeSaque:
+      type: "string"
+      title: "Facilitador de Serviço de Saque"
+      pattern: "^[0-9A-Z]{8}$"
+      description: "ISPB do Facilitador de Serviço de Saque"
     PixValorSaque:
       type: "object"
       properties:
@@ -9556,10 +9506,7 @@ components:
                 - "AGPSS"
                 - "AGFSS"
             prestadorDoServicoDeSaque:
-              type: "string"
-              title: "Facilitador de Serviço de Saque"
-              pattern: "^[0-9A-Z]{8}$"
-              description: "ISPB do Facilitador de Serviço de Saque"
+              $ref: "#/components/schemas/PrestadorDoServicoDeSaque"
     PixValorTroco:
       type: "object"
       properties:
@@ -9582,10 +9529,7 @@ components:
                 - "AGTEC"
                 - "AGTOT"
             prestadorDoServicoDeSaque:
-              type: "string"
-              title: "Facilitador de Serviço de Saque"
-              pattern: "^[0-9A-Z]{8}$"
-              description: "ISPB do Facilitador de Serviço de Saque"
+              $ref: "#/components/schemas/PrestadorDoServicoDeSaque"
     PixValorJuros:
       type: "object"
       properties:
@@ -9814,10 +9758,7 @@ components:
           title: "Recebedor"
           properties:
             convenio:
-              type: "string"
-              title: "Convênio"
-              description: "Convênio entre usuário e participante recebedor."
-              maxLength: 60
+              $ref: "#/components/schemas/Convenio"
         paginacao:
           $ref: "#/components/schemas/Paginacao"
     PayloadLocationConsultadas:

@@ -1,0 +1,4 @@
+type: "string"
+title: "Convênio"
+description: "Convênio entre usuário e participante recebedor."
+maxLength: 60

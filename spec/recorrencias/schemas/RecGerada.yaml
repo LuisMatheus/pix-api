@@ -17,10 +17,7 @@ allOf:
           - type: "object"
             properties:
               convenio:
-                type: "string"
-                title: "Convênio"
-                description: "Convênio entre usuário e participante recebedor."
-                maxLength: 60
+                $ref: "Convenio.yaml"
   - $ref: "RecStatus.yaml"
   - type: "object"
     properties:

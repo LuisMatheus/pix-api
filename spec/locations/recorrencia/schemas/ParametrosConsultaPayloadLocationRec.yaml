@@ -23,9 +23,6 @@ properties:
     title: "Recebedor"
     properties:
       convenio:
-        type: "string"
-        title: "Convênio"
-        description: "Convênio entre usuário e participante recebedor."
-        maxLength: 60
+        $ref: "../../../recorrencias/schemas/Convenio.yaml"
   paginacao:
     $ref: "../../../comum/paginacao/schemas/Paginacao.yaml"

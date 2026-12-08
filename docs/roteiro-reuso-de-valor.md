@@ -62,15 +62,24 @@ São **39 declarações em 22 arquivos de modelos**. A contagem considera cada d
 
 Ao procurar apenas pelo nome `valor`, aparecem 31 propriedades. Além dos 18 decimais, há 11 objetos, como o que organiza os dados da recorrência, e dois campos de texto livre. Estes últimos guardam a informação adicional da cobrança e o conteúdo que causou uma violação. Aplicar o padrão decimal a esses textos rejeitaria conteúdo previsto pela API. [Recorrência](../spec/recorrencias/schemas/RecBase.yaml) · [Informação adicional](../spec/cobrancas/comum/schemas/CobBase.yaml) · [Violação](../spec/comum/erros/schemas/Violacao.yaml)
 
-## Outros campos que podem seguir o mesmo processo
+## Outros campos já compartilhados
 
 As contagens abaixo consideram propriedades declaradas nos modelos, inclusive dentro de objetos e listas. Exemplos, parâmetros de operação e referências que reutilizam um modelo já contado ficam fora.
 
+| Campo | Usos nos modelos | Definição compartilhada |
+| --- | ---: | --- |
+| `convenio` | 7 | Texto de até 60 caracteres. [Convenio](../spec/recorrencias/schemas/Convenio.yaml) |
+| `prestadorDoServicoDeSaque` | 6 | ISPB do facilitador, com oito letras maiúsculas ou dígitos. [PrestadorDoServicoDeSaque](../spec/comum/identificacao/schemas/PrestadorDoServicoDeSaque.yaml) |
+| `documentoFiscal` | 5 | Objeto de tributo com a propriedade obrigatória `chaveDeAcesso`. [DocumentoFiscal](../spec/tributos/schemas/DocumentoFiscal.yaml) |
+
+Para reproduzir essa extração, parta de `e6a2b52`. Compare o bloco inteiro de cada campo com as demais ocorrências. Copie uma das definições idênticas para o arquivo compartilhado e registre-o em `components.schemas`. Substitua cada bloco por um `$ref` direto, como em [TributoCompleto](../spec/tributos/schemas/TributoCompleto.yaml). Use `allOf` quando precisar manter anotações ou regras locais. Os parâmetros de consulta `convenio` continuam com a descrição específica de filtro.
+
+Ao comparar os contratos, resolva as 18 novas referências e retire os três componentes recém-registrados da cópia usada na comparação. O documento expandido deve ter o mesmo conteúdo de `e6a2b52:openapi.yaml`.
+
+## Candidatos para uma próxima extração
+
 | Candidato | Declarações | O que compartilhar |
 | --- | ---: | --- |
-| `convenio` | 7 | As sete definições são iguais, incluindo a descrição e o limite de 60 caracteres. É o caso mais simples para começar. [RecCompleta](../spec/recorrencias/schemas/RecCompleta.yaml) |
-| `prestadorDoServicoDeSaque` | 6 | O ISPB do facilitador tem a mesma descrição e o mesmo padrão de oito letras maiúsculas ou dígitos nas seis definições. [PixValorSaque](../spec/pix-recebidos/schemas/PixValorSaque.yaml) |
-| `documentoFiscal` | 5 | O objeto inteiro é igual nos cinco modelos de tributo, inclusive a propriedade obrigatória `chaveDeAcesso`. [TributoCompleto](../spec/tributos/schemas/TributoCompleto.yaml) |
 | `webhookUrl` | 10 | Compartilhar `type: string` e `format: uri`. Há quatro versões da declaração completa, com diferenças nos textos e exemplos. [WebhookSolicitado](../spec/webhooks/pix/schemas/WebhookSolicitado.yaml) |
 | `inicio` e `fim` | 8 de cada | Todos usam `string` com `format: date-time`. O projeto já possui modelos de início e fim que descrevem filtros pela data de criação. Confira se esse significado se aplica a cada consulta antes de reutilizar a descrição. [Inicio](../spec/comum/consulta/schemas/Inicio.yaml) · [Fim](../spec/comum/consulta/schemas/Fim.yaml) · [Consulta de Pix](../spec/pix-recebidos/schemas/ParametrosConsultaPix.yaml) |
 

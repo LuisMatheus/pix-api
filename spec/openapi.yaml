@@ -541,6 +541,8 @@ components:
       $ref: "recorrencias/schemas/RecEncerramento.yaml"
     RecId:
       $ref: "recorrencias/identidade/schemas/RecId.yaml"
+    Convenio:
+      $ref: "recorrencias/schemas/Convenio.yaml"
     RecBase:
       $ref: "recorrencias/schemas/RecBase.yaml"
     SolicRecId:
@@ -559,6 +561,8 @@ components:
       $ref: "recorrencias/solicitacoes/schemas/SolicRecRevisada.yaml"
     SolicRecCompleta:
       $ref: "recorrencias/solicitacoes/schemas/SolicRecCompleta.yaml"
+    DocumentoFiscal:
+      $ref: "tributos/schemas/DocumentoFiscal.yaml"
     TributoCompleto:
       $ref: "tributos/schemas/TributoCompleto.yaml"
     TributoCompletoPix:
@@ -681,6 +685,8 @@ components:
       $ref: "cobrancas/recorrente/schemas/PixAutomatico.yaml"
     PixValorOriginal:
       $ref: "pix-recebidos/schemas/PixValorOriginal.yaml"
+    PrestadorDoServicoDeSaque:
+      $ref: "comum/identificacao/schemas/PrestadorDoServicoDeSaque.yaml"
     PixValorSaque:
       $ref: "pix-recebidos/schemas/PixValorSaque.yaml"
     PixValorTroco:

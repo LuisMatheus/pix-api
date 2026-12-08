@@ -19,7 +19,4 @@ properties:
           - "AGTEC"
           - "AGTOT"
       prestadorDoServicoDeSaque:
-        type: "string"
-        title: "Facilitador de Serviço de Saque"
-        pattern: "^[0-9A-Z]{8}$"
-        description: "ISPB do Facilitador de Serviço de Saque"
+        $ref: "../../comum/identificacao/schemas/PrestadorDoServicoDeSaque.yaml"

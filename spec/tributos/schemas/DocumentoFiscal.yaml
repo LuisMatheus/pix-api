@@ -1,0 +1,9 @@
+type: "object"
+title: "Documento Fiscal"
+description: "Informações detalhadas acerca da documentação fiscal."
+required: ["chaveDeAcesso"]
+properties:
+  chaveDeAcesso:
+    type: "string"
+    title: "Chave de Acesso para o Documento Fiscal"
+    pattern: "^[a-zA-Z0-9]{1,50}$"
