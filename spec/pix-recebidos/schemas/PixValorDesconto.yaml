@@ -5,7 +5,4 @@ properties:
     required: ["valor"]
     properties:
       valor:
-        allOf:
-          - $ref: "../../comum/valores/schemas/ValorDecimal.yaml"
-        title: "Valor relativo a desconto."
-        description: "Valor do desconto."
+        $ref: "../../tipos/pix-recebidos/PixValorDesconto/desconto.valor.yaml"

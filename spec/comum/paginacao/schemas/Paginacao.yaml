@@ -9,22 +9,10 @@ required:
   ]
 properties:
   paginaAtual:
-    type: "integer"
-    title: "Página atual"
-    description: "Número da página recuperada."
-    minimum: 0
+    $ref: "../../../tipos/comum/paginacao/Paginacao/paginaAtual.yaml"
   itensPorPagina:
-    type: "integer"
-    title: "Itens por página"
-    description: "Quantidade de registros retornado na página."
-    minimum: 1
+    $ref: "../../../tipos/comum/paginacao/Paginacao/itensPorPagina.yaml"
   quantidadeDePaginas:
-    type: "integer"
-    title: "Quantidade de páginas"
-    description: "Quantidade de páginas disponíveis para consulta."
-    minimum: 1
+    $ref: "../../../tipos/comum/paginacao/Paginacao/quantidadeDePaginas.yaml"
   quantidadeTotalDeItens:
-    type: "integer"
-    title: "Quantidade total de itens"
-    description: "Quantidade total de itens disponíveis de acordo com os parâmetros informados."
-    minimum: 0
+    $ref: "../../../tipos/comum/paginacao/Paginacao/quantidadeTotalDeItens.yaml"

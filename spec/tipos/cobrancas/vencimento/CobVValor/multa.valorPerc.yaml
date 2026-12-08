@@ -1,0 +1,4 @@
+allOf:
+  - $ref: "../../../comum/valores/ValorDecimal.yaml"
+title: "Valor da multa absoluta"
+description: 'Multa do documento em valor absoluto ou percentual, conforme "valor.multa.modalidade".'

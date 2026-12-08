@@ -3,16 +3,13 @@ title: "Pix"
 required: ["endToEndId", "valor", "horario"]
 properties:
   endToEndId:
-    $ref: "EndToEndId.yaml"
+    $ref: "../../tipos/pix-recebidos/EndToEndId.yaml"
   txid:
     allOf:
-      - $ref: "../../comum/identificacao/schemas/TxId.yaml"
+      - $ref: "../../tipos/comum/identificacao/TxId.yaml"
       - pattern: "[a-zA-Z0-9]{1,35}"
   valor:
-    allOf:
-      - $ref: "../../comum/valores/schemas/ValorDecimal.yaml"
-    title: "Valor do Pix."
-    description: "Valor do Pix."
+    $ref: "../../tipos/pix-recebidos/Pix/valor.yaml"
   componentesValor:
     type: "object"
     title: "Informações sobre o valor do Pix"
@@ -181,20 +178,11 @@ properties:
       - $ref: "PixValorAbatimento.yaml"
       - $ref: "PixValorDesconto.yaml"
   chave:
-    allOf:
-      - $ref: "../../comum/identificacao/schemas/ChavePix.yaml"
-    description: |
-      # Formato do campo chave
-
-      * Campo chave do recebedor conforme atribuído na respectiva PACS008.
-      * Os tipos de chave podem ser: telefone, e-mail, cpf/cnpj ou EVP.
-      * O formato das chaves pode ser encontrado na seção "Formatação das chaves do DICT no BR Code" do [Manual de Padrões para iniciação do Pix](https://www.bcb.gov.br/estabilidadefinanceira/pix).
+    $ref: "../../tipos/pix-recebidos/Pix/chave.yaml"
   horario:
-    $ref: "HorarioProcessamentoPix.yaml"
+    $ref: "../../tipos/pix-recebidos/HorarioProcessamentoPix.yaml"
   infoPagador:
-    type: "string"
-    title: "Informação livre do pagador"
-    maxLength: 140
+    $ref: "../../tipos/pix-recebidos/Pix/infoPagador.yaml"
   devolucoes:
     type: "array"
     title: "Devoluções"
@@ -204,11 +192,4 @@ properties:
     allOf:
       - $ref: "../../tributos/schemas/TributoCompletoPix.yaml"
   valorLiquido:
-    allOf:
-      - $ref: "../../comum/valores/schemas/ValorDecimal.yaml"
-    title: "Valor Líquido do Pix."
-    description: |-
-      Valor líquido do Pix após recolhimento de CBS e IBS.
-
-      - Quando houver tributo segregado é dado pela fórmula: `valorLiquido = valor – (tributo.cbs.segregado.valor + tributo.ibs.segregado.valor)`
-      - Quando não houver tributo segregado: `valorLiquido = valor`
+    $ref: "../../tipos/pix-recebidos/Pix/valorLiquido.yaml"

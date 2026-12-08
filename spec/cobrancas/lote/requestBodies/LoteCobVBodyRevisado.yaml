@@ -5,8 +5,7 @@ content:
     schema:
       properties:
         descricao:
-          type: "string"
-          title: "Descrição do lote"
+          $ref: "../../../tipos/cobrancas/lote/LoteCobVBodyRevisado/content.application-json.descricao.yaml"
         cobsv:
           type: "array"
           items:
@@ -15,7 +14,7 @@ content:
                 required: ["txid"]
                 properties:
                   txid:
-                    $ref: "../../../comum/identificacao/schemas/TxId.yaml"
+                    $ref: "../../../tipos/comum/identificacao/TxId.yaml"
               - $ref: "../../vencimento/schemas/CobVRevisada.yaml"
     examples:
       exemplo1:

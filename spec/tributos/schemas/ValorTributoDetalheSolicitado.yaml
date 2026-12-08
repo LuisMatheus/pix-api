@@ -3,7 +3,5 @@ title: "Informação solicitada do valor do tributo"
 required: ["valor"]
 properties:
   valor:
-    allOf:
-      - $ref: "../../comum/valores/schemas/ValorDecimal.yaml"
-    title: "Valor do tributo"
+    $ref: "../../tipos/tributos/ValorTributoDetalheSolicitado/valor.yaml"
     #description: "Valor do tributo relacionado ao pagamento."

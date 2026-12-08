@@ -1,0 +1,4 @@
+type: "string"
+title: "UF"
+description: "UF do usuário."
+maxLength: 2

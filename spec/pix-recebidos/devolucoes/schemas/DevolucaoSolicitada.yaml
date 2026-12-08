@@ -2,14 +2,8 @@ type: "object"
 required: ["valor"]
 properties:
   valor:
-    allOf:
-      - $ref: "../../../comum/valores/schemas/ValorDecimal.yaml"
-    title: "Valor"
-    description: "Valor solicitado para devolução. A soma dos valores de todas as devolucões não podem ultrapassar o valor total do Pix."
+    $ref: "../../../tipos/pix-recebidos/devolucoes/DevolucaoSolicitada/valor.yaml"
   natureza:
-    $ref: "DevolucaoSolicitadaNatureza.yaml"
+    $ref: "../../../tipos/enums/pix-recebidos/devolucoes/DevolucaoSolicitadaNatureza.yaml"
   descricao:
-    type: "string"
-    title: "Mensagem ao pagador relativa à devolução."
-    description: "O campo `descricao`, opcional, determina um texto a ser apresentado ao pagador contendo informações sobre a devolução. Esse texto será preenchido, na pacs.004, pelo PSP do recebedor, no campo RemittanceInformation. O tamanho do campo na pacs.004 está limitado a 140 caracteres."
-    maxLength: 140
+    $ref: "../../../tipos/pix-recebidos/devolucoes/DevolucaoSolicitada/descricao.yaml"

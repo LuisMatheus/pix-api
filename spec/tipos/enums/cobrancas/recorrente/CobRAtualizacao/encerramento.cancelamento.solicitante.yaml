@@ -1,0 +1,7 @@
+type: "string"
+title: "Solicitante do cancelamento"
+enum:
+  - PSP_PAGADOR
+  - USUARIO_PAGADOR
+  - PSP_RECEBEDOR
+  - USUARIO_RECEBEDOR

@@ -1,0 +1,4 @@
+allOf:
+  - $ref: "../../../comum/identificacao/IdentificadorCPF.yaml"
+title: "CPF"
+description: "Filtro pelo CPF do devedor. Não pode ser utilizado ao mesmo tempo que o CNPJ."

@@ -4,10 +4,7 @@ required: ["ajusteDiaUtil"]
 description: "Atributos de cobrança recorrente"
 properties:
   infoAdicional:
-    type: "string"
-    title: "Informações adicionais da fatura."
-    description: "Informações adicionais da fatura."
-    maxLength: 140
+    $ref: "../../../tipos/cobrancas/recorrente/CobRBase/infoAdicional.yaml"
   calendario:
     type: "object"
     title: "Informações sobre calendário da cobrança"
@@ -15,11 +12,7 @@ properties:
     description: ""
     properties:
       dataDeVencimento:
-        allOf:
-          - $ref: "../../../comum/datas/schemas/Data.yaml"
-        title: "Data de vencimento da cobrança"
-        description: "Trata-se de uma data, no formato `YYYY-MM-DD`, segundo ISO 8601. É a data de vencimento da cobrança."
-        example: "2023-04-01"
+        $ref: "../../../tipos/cobrancas/recorrente/CobRBase/calendario.dataDeVencimento.yaml"
   valor:
     type: "object"
     title: "Valor da cobrança recorrente"
@@ -27,10 +20,7 @@ properties:
     description: "Valor da cobrança recorrente"
     properties:
       original:
-        allOf:
-          - $ref: "../../../comum/valores/schemas/ValorDecimal.yaml"
-        title: "Valor"
-        description: "Valor original da cobrança."
+        $ref: "../../../tipos/cobrancas/recorrente/CobRBase/valor.original.yaml"
   ajusteDiaUtil:
     type: "boolean"
     title: "Ajuste data prevista para liquidação para próximo dia útil"

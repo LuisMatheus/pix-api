@@ -4,17 +4,17 @@ get:
       name: "inicio"
       required: true
       schema:
-        $ref: "../../comum/consulta/schemas/Inicio.yaml"
+        $ref: "../../tipos/comum/consulta/Inicio.yaml"
     - in: "query"
       name: "fim"
       required: true
       schema:
-        $ref: "../../comum/consulta/schemas/Fim.yaml"
+        $ref: "../../tipos/comum/consulta/Fim.yaml"
     - name: "txid"
       in: "query"
       schema:
         allOf:
-          - $ref: "../../comum/identificacao/schemas/TxId.yaml"
+          - $ref: "../../tipos/comum/identificacao/TxId.yaml"
           - pattern: "[a-zA-Z0-9]{1,35}"
     - name: "txIdPresente"
       in: "query"
@@ -32,14 +32,14 @@ get:
       in: "query"
       schema:
         allOf:
-          - $ref: "../../comum/identificacao/schemas/IdentificadorCPF.yaml"
+          - $ref: "../../tipos/comum/identificacao/IdentificadorCPF.yaml"
         title: "CPF"
         description: "Filtro pelo CPF do pagador. Não pode ser utilizado ao mesmo tempo que o CNPJ."
     - name: "cnpj"
       in: "query"
       schema:
         allOf:
-          - $ref: "../../comum/identificacao/schemas/IdentificadorCNPJ.yaml"
+          - $ref: "../../tipos/comum/identificacao/IdentificadorCNPJ.yaml"
         title: "CNPJ"
         description: "Filtro pelo CNPJ do pagador. Não pode ser utilizado ao mesmo tempo que o CPF."
     - $ref: "../../comum/paginacao/parameters/paginaAtual.yaml"

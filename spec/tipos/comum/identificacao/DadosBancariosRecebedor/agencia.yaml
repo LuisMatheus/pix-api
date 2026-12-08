@@ -1,0 +1,3 @@
+type: "string"
+description: "Número da agência do usuário recebedor."
+maxLength: 4

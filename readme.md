@@ -47,15 +47,17 @@ spec/
   webhooks/
   tributos/
   comum/
+  tipos/
+    enums/
   documentacao/
   redoc/
 ```
 
 Abra `spec/openapi.yaml` no VS Code e siga os `$ref` relativos para navegar até cada arquivo. A rota `/cobv/{txid}` fica em `spec/cobrancas/vencimento/paths/cobv-txid.yaml`. Modelos de cobrança como `CobSolicitada` e `CobVSolicitada` reutilizam `CobBase` de `cobrancas/comum/` com `allOf`. Os callbacks ficam ao lado das operações que os registram.
 
-Para adicionar um modelo ou uma operação, crie o arquivo YAML no domínio e registre um único `$ref` para ele na chave pública correspondente em `spec/openapi.yaml`. Use caminhos relativos até os componentes registrados. Em `info.x-pix-descricao`, a ordem dos arquivos Markdown define o texto de abertura publicado no Redoc.
+Para adicionar um modelo ou uma operação, crie o arquivo YAML no domínio e registre um único `$ref` para ele na chave pública correspondente em `spec/openapi.yaml`. Em `info.x-pix-descricao`, a ordem dos arquivos Markdown define o texto de abertura publicado no Redoc.
 
-Campos como `Pix.valor` e `CobValor.original` reutilizam [ValorDecimal](spec/comum/valores/schemas/ValorDecimal.yaml).
+Guarde tipos simples em `spec/tipos/<domínio>/` e enums em `spec/tipos/enums/<domínio>/`. Para um campo específico de um modelo, use a subpasta do modelo. Referencie o arquivo por um `$ref` relativo, como em [DevolucaoSolicitada.descricao](spec/tipos/pix-recebidos/devolucoes/DevolucaoSolicitada/descricao.yaml). O bundle insere ali a definição de cada tipo sem registro no índice. Se o tipo precisar de uma entrada própria em `components.schemas`, registre-o em `spec/openapi.yaml`, como [ValorDecimal](spec/tipos/comum/valores/ValorDecimal.yaml).
 
 ### Execução local (padrão)
 

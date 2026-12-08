@@ -9,4 +9,4 @@ allOf:
   - type: "object"
     properties:
       txid:
-        $ref: "../../../comum/identificacao/schemas/TxId.yaml"
+        $ref: "../../../tipos/comum/identificacao/TxId.yaml"

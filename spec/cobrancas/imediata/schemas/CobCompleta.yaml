@@ -5,7 +5,7 @@ allOf:
   - type: "object"
     properties:
       status:
-        $ref: "CobStatus.yaml"
+        $ref: "../../../tipos/enums/cobrancas/imediata/CobStatus.yaml"
   - type: "object"
     properties:
       tributo:
@@ -23,4 +23,4 @@ allOf:
             - type: "object"
               properties:
                 txid:
-                  $ref: "../../../comum/identificacao/schemas/TxId.yaml"
+                  $ref: "../../../tipos/comum/identificacao/TxId.yaml"

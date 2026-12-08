@@ -3,17 +3,11 @@ type: "object"
 required: ["id", "descricao", "criacao", "cobsv"]
 properties:
   id:
-    type: "integer"
-    format: "int64"
-    title: "Identificador do lote em formato numérico."
+    $ref: "../../../tipos/cobrancas/lote/LoteCobVConsultado/id.yaml"
   descricao:
-    type: "string"
-    title: "Descrição do lote"
+    $ref: "../../../tipos/cobrancas/lote/LoteCobVConsultado/descricao.yaml"
   criacao:
-    allOf:
-      - $ref: "../../../comum/datas/schemas/DataHoraCriacao.yaml"
-    title: "Data de criação do lote"
-    description: "Timestamp que indica o momento em que foi criado o lote. Respeita o formato definido na RFC 3339."
+    $ref: "../../../tipos/cobrancas/lote/LoteCobVConsultado/criacao.yaml"
   cobsv:
     type: "array"
     items:
@@ -21,18 +15,10 @@ properties:
       required: ["txid", "status"]
       properties:
         txid:
-          $ref: "../../../comum/identificacao/schemas/TxId.yaml"
+          $ref: "../../../tipos/comum/identificacao/TxId.yaml"
         status:
-          type: "string"
-          title: "Status da solicitação de criação/alteração da cobrança no contexto de criação via lote"
-          enum:
-            - "EM_PROCESSAMENTO"
-            - "CRIADA"
-            - "NEGADA"
+          $ref: "../../../tipos/enums/cobrancas/lote/LoteCobVConsultado/cobsv.items.status.yaml"
         problema:
           $ref: "../../../comum/erros/schemas/Problema.yaml"
         criacao:
-          allOf:
-            - $ref: "../../../comum/datas/schemas/DataHoraCriacao.yaml"
-          description: "Data e hora em que a cobrança foi criada. Respeita RFC 3339."
-          readOnly: true
+          $ref: "../../../tipos/cobrancas/lote/LoteCobVConsultado/cobsv.items.criacao.yaml"

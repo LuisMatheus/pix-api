@@ -1,0 +1,10 @@
+type: "string"
+title: "Status da cobrança"
+description: "Status da cobrança."
+enum:
+  - "CRIADA"
+  - "ATIVA"
+  - "CONCLUIDA"
+  - "EXPIRADA"
+  - "REJEITADA"
+  - "CANCELADA"

@@ -3,12 +3,9 @@ title: "Cobrança Base"
 description: "Atributos comuns a todas entidades de Cobrança"
 properties:
   chave:
-    $ref: "../../../comum/identificacao/schemas/ChavePixCobranca.yaml"
+    $ref: "../../../tipos/comum/identificacao/ChavePixCobranca.yaml"
   solicitacaoPagador:
-    type: "string"
-    title: "Solicitação ao pagador"
-    description: "O campo solicitacaoPagador, opcional, determina um texto a ser apresentado ao pagador para que ele possa digitar uma informação correlata, em formato livre, a ser enviada ao recebedor. Esse texto será preenchido, na pacs.008, pelo PSP do pagador, no campo RemittanceInformation <RmtInf>. O tamanho do campo <RmtInf> na pacs.008 está limitado a 140 caracteres."
-    maxLength: 140
+    $ref: "../../../tipos/cobrancas/comum/CobBase/solicitacaoPagador.yaml"
   infoAdicionais:
     type: "array"
     title: "Informações adicionais"
@@ -19,12 +16,6 @@ properties:
       required: ["nome", "valor"]
       properties:
         nome:
-          type: "string"
-          title: "Nome"
-          description: "Nome do campo."
-          maxLength: 50
+          $ref: "../../../tipos/cobrancas/comum/CobBase/infoAdicionais.items.nome.yaml"
         valor:
-          type: "string"
-          title: "Valor"
-          description: "Dados do campo."
-          maxLength: 200
+          $ref: "../../../tipos/cobrancas/comum/CobBase/infoAdicionais.items.valor.yaml"

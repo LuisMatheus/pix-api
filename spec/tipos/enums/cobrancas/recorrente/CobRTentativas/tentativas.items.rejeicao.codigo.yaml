@@ -1,0 +1,33 @@
+type: "string"
+title: "Código da rejeição da tentativa"
+description: |
+  Código da rejeição da tentativa. Corresponde ao código de rejeição presente no catálogo de mensagens. 
+  
+  Os códigos de rejeição da tentativa `AC05`,`AM09`,`CRNC`, `DENC`,`DTED`, `FCD2`, `GRER`, `MIDI`, `MSUC`, `NITX` e `UDEI` causam a rejeição da cobrança recorrente correspondente.
+
+  Os códigos de rejeição da tentativa `DS27`, `FBRD` e `RC09` estão em desuso.
+maxLength: 4
+enum:
+  - AB10
+  - AC05
+  - AC06
+  - AM02
+  - AM09
+  - CRNC
+  - DENC
+  - DS27
+  - DTED
+  - DTNT
+  - FBRD
+  - FCD1
+  - FCD2
+  - GRER
+  - IRNT
+  - MIDI
+  - MSUC
+  - NIEC
+  - NIPA
+  - NITX
+  - QUNT
+  - RC09
+  - UDEI

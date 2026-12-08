@@ -6,10 +6,7 @@ allOf:
     title: "Status da Recorrência"
     properties:
       status:
-        type: "string"
-        title: "Status do registro da recorrência"
-        enum:
-          - "CANCELADA"
+        $ref: "../../tipos/enums/recorrencias/RecRevisada/status.yaml"
   - type: "object"
     properties:
       vinculo:
@@ -23,18 +20,17 @@ allOf:
                  title: "Pessoa Física"
                  properties:
                   nome:
-                    $ref: "NomeUsuarioRecorrencia.yaml"
+                    $ref: "../../tipos/recorrencias/NomeUsuarioRecorrencia.yaml"
               -  type: "object"
                  required: ["nome"]
                  title: "Pessoa Jurídica"
                  properties:
                   nome:
-                    $ref: "NomeUsuarioRecorrencia.yaml"
+                    $ref: "../../tipos/recorrencias/NomeUsuarioRecorrencia.yaml"
   - type: "object"
     properties:
       loc:
-        allOf:
-          - $ref: "../../locations/recorrencia/schemas/PayloadLocationRecId.yaml"
+        $ref: "../../tipos/recorrencias/RecRevisada/loc.yaml"
   - type: "object"
     properties:
       calendario:
@@ -43,5 +39,5 @@ allOf:
         description: "Informações sobre calendário da recorrência"
         properties:
           dataInicial:
-            $ref: "DataInicialRecorrencia.yaml"
+            $ref: "../../tipos/recorrencias/DataInicialRecorrencia.yaml"
   - $ref: "RecAtivacaoSolicitada.yaml"

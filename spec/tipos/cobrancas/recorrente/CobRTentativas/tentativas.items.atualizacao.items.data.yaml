@@ -1,0 +1,3 @@
+allOf:
+  - $ref: "../../../comum/datas/DataHora.yaml"
+description: "Data e hora do registro de status atualizado. Respeita RFC 3339."

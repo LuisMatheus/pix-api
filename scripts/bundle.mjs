@@ -79,11 +79,8 @@ export function referenceEdits(document, pointer, transform, editExample) {
         if (!isScalar(value) || typeof value.value !== 'string') {
           throw new Error(`${pointer}: $ref precisa ser um escalar de texto.`);
         }
-        const replacement = transform?.(value);
-        if (replacement !== undefined) {
-          const [start, end] = value.range;
-          edits.push({ start, end, replacement });
-        }
+        const edit = transform?.(value, pair, ancestors.at(-1));
+        if (edit) edits.push(edit);
       }
     },
   });
@@ -171,25 +168,56 @@ export function bundle(root = specRoot) {
     if (pointers.has(file)) throw new Error(`Módulo registrado mais de uma vez: ${file}`);
     pointers.set(file, pointer);
   }
-  const edits = modules.map(({ pointer, file, key, ref }) => {
+
+  const typesDirectory = resolve(root, 'tipos') + sep;
+  function renderModule(file, pointer, trail = []) {
+    if (trail.includes(file)) {
+      throw new Error(`Referência circular em tipos: ${[...trail, file].map(path => relative(root, path)).join(' → ')}`);
+    }
     const { text: fragment, document: node } = readYaml(file);
     if (!isMap(node.contents)) throw new Error(`${file}: esperado um objeto OpenAPI.`);
-    const refs = referenceEdits(node, pointer, scalar => {
+    const refs = referenceEdits(node, pointer, (scalar, pair, map) => {
       if (scalar.value.startsWith('#/')) return;
-      const target = pointers.get(specFile(root, file, scalar.value));
-      if (!target) throw new Error(`${file}: $ref sem registro no índice: ${scalar.value}`);
-      return quote(target, scalar);
+      const target = specFile(root, file, scalar.value);
+      const registered = pointers.get(target);
+      if (registered) {
+        const [start, end] = scalar.range;
+        return { start, end, replacement: quote(registered, scalar) };
+      }
+      if (!target.startsWith(typesDirectory) || !target.endsWith('.yaml')) {
+        throw new Error(`${file}: $ref sem registro no índice: ${scalar.value}`);
+      }
+      if (map.items.length !== 1) {
+        throw new Error(`${file}: use um $ref sem outras chaves para incluir o tipo ${scalar.value}.`);
+      }
+
+      const content = renderModule(target, pointer, [...trail, file]);
+      if (map.flow) {
+        const [start, end] = map.range;
+        return { start, end, replacement: JSON.stringify(parseDocument(content).toJSON()) };
+      }
+      const [start] = pair.key.range;
+      const width = start - lineStart(fragment, start);
+      return {
+        start,
+        end: afterLine(fragment, scalar.range[1]),
+        replacement: indent(content, width).slice(width),
+      };
     });
+    const rendered = replaceRanges(fragment, refs);
+    return rendered.endsWith('\n') ? rendered : rendered + '\n';
+  }
+
+  const edits = modules.map(({ pointer, file, key, ref }) => {
     const start = lineStart(text, ref.range[0]);
     if (start === lineStart(text, key.range[0])) {
       throw new Error(`${pointer}: escreva o $ref na linha abaixo da chave do módulo.`);
     }
     const width = key.range[0] - lineStart(text, key.range[0]) + 2;
-    const rendered = replaceRanges(fragment, refs);
     return {
       start,
       end: afterLine(text, ref.range[1]),
-      replacement: indent(rendered.endsWith('\n') ? rendered : rendered + '\n', width),
+      replacement: indent(renderModule(file, pointer), width),
     };
   });
   const description = document.getIn(['info', 'x-pix-descricao'], true);

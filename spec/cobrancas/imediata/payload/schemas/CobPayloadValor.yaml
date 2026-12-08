@@ -4,12 +4,9 @@ required: ["original"]
 description: "Todos os campos que indicam valores monetários obedecem ao pattern \\d{1,10}\\.\\d{2}. O separador decimal é o caractere ponto. Não é aplicável utilizar separador de milhar. Exemplos de valores aderentes ao padrão: “1.00”, “123.99”, “123456789.23"
 properties:
   original:
-    allOf:
-      - $ref: "../../../../comum/valores/schemas/ValorDecimal.yaml"
-    title: "Valor"
-    description: "Valor original da cobrança."
+    $ref: "../../../../tipos/cobrancas/imediata/payload/CobPayloadValor/original.yaml"
   modalidadeAlteracao:
-    $ref: "../../schemas/ModalidadeAlteracao.yaml"
+    $ref: "../../../../tipos/cobrancas/imediata/ModalidadeAlteracao.yaml"
   retirada:
     description: |
       É uma estrutura opcional relacionada ao conceito de recebimento de numerário. Apenas um agrupamento por vez é permitido, quando há `saque` não há `troco` e vice-versa. 
@@ -221,16 +218,13 @@ properties:
             description: "Informações relacionadas ao saque"
             properties:
               valor:
-                allOf:
-                  - $ref: "../../../../comum/valores/schemas/ValorDecimal.yaml"
-                title: "Valor do saque"
-                description: "Valor do saque efetuado"
+                $ref: "../../../../tipos/cobrancas/imediata/payload/CobPayloadValor/retirada.saque.valor.yaml"
               modalidadeAlteracao:
-                $ref: "../../schemas/ModalidadeAlteracaoSaque.yaml"
+                $ref: "../../../../tipos/cobrancas/imediata/ModalidadeAlteracaoSaque.yaml"
               modalidadeAgente:
-                $ref: "../../../../comum/identificacao/schemas/ModalidadeAgenteSaque.yaml"
+                $ref: "../../../../tipos/enums/comum/identificacao/ModalidadeAgenteSaque.yaml"
               prestadorDoServicoDeSaque:
-                $ref: "../../../../comum/identificacao/schemas/PrestadorDoServicoDeSaque.yaml"
+                $ref: "../../../../tipos/comum/identificacao/PrestadorDoServicoDeSaque.yaml"
       - type: "object"
         properties:
           troco:
@@ -241,13 +235,10 @@ properties:
             description: "Informações relacionadas ao troco"
             properties:
               valor:
-                allOf:
-                  - $ref: "../../../../comum/valores/schemas/ValorDecimal.yaml"
-                title: "Valor do troco"
-                description: "Valor do troco efetuado"
+                $ref: "../../../../tipos/cobrancas/imediata/payload/CobPayloadValor/retirada.troco.valor.yaml"
               modalidadeAlteracao:
-                $ref: "../../schemas/ModalidadeAlteracaoTroco.yaml"
+                $ref: "../../../../tipos/cobrancas/imediata/ModalidadeAlteracaoTroco.yaml"
               modalidadeAgente:
-                $ref: "../../../../comum/identificacao/schemas/ModalidadeAgenteTroco.yaml"
+                $ref: "../../../../tipos/enums/comum/identificacao/ModalidadeAgenteTroco.yaml"
               prestadorDoServicoDeSaque:
-                $ref: "../../../../comum/identificacao/schemas/PrestadorDoServicoDeSaque.yaml"
+                $ref: "../../../../tipos/comum/identificacao/PrestadorDoServicoDeSaque.yaml"

@@ -3,7 +3,7 @@ parameters:
     in: "path"
     required: true
     schema:
-      $ref: "../../../comum/identificacao/schemas/TxId.yaml"
+      $ref: "../../../tipos/comum/identificacao/TxId.yaml"
 put:
   tags:
     - "CobV"
@@ -78,7 +78,7 @@ get:
       in: "query"
       required: false
       schema:
-        $ref: "../../comum/schemas/Revisao.yaml"
+        $ref: "../../../tipos/cobrancas/comum/Revisao.yaml"
   tags:
     - "CobV"
   summary: "Consultar cobrança com vencimento."

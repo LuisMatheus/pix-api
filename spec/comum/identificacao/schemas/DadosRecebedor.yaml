@@ -10,10 +10,7 @@ properties:
           - type: "object"
             properties:
               nomeFantasia:
-                type: "string"
-                title: "Nome fantasia"
-                description: "Nome fantasia."
-                maxLength: 200
+                $ref: "../../../tipos/comum/identificacao/DadosRecebedor/recebedor.nomeFantasia.yaml"
     allOf:
       - required: ["logradouro", "cidade", "uf", "cep"]
       - $ref: "DadosComplementaresPessoa.yaml"

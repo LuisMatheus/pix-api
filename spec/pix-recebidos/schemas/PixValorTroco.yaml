@@ -5,11 +5,8 @@ properties:
     required: ["valor", "modalidadeAgente", "prestadorDoServicoDeSaque"]
     properties:
       valor:
-        allOf:
-          - $ref: "../../comum/valores/schemas/ValorDecimal.yaml"
-        title: "Valor do Troco Pix"
-        description: "Valor do Troco Pix."
+        $ref: "../../tipos/pix-recebidos/PixValorTroco/troco.valor.yaml"
       modalidadeAgente:
-        $ref: "../../comum/identificacao/schemas/ModalidadeAgenteTroco.yaml"
+        $ref: "../../tipos/enums/comum/identificacao/ModalidadeAgenteTroco.yaml"
       prestadorDoServicoDeSaque:
-        $ref: "../../comum/identificacao/schemas/PrestadorDoServicoDeSaque.yaml"
+        $ref: "../../tipos/comum/identificacao/PrestadorDoServicoDeSaque.yaml"

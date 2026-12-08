@@ -9,13 +9,13 @@ parameters:
     description: |
       Código baseado na Tabela de Códigos de Municípios do __[IBGE](https://www.ibge.gov.br/explica/codigos-dos-municipios.php)__ que apresenta a lista dos municípios brasileiros associados a um código composto de 7 dígitos, sendo os dois primeiros referentes ao código da Unidade da Federação.
     schema:
-      $ref: "../../../../comum/identificacao/schemas/CodigoMunicipio.yaml"
+      $ref: "../../../../tipos/comum/identificacao/CodigoMunicipio.yaml"
   - name: "DPP"
     in: "query"
     description: "Data de pagamento pretendida. Trata-se de uma data, no formato `YYYY-MM-DD`, segundo ISO 8601."
     schema:
       allOf:
-        - $ref: "../../../../comum/datas/schemas/Data.yaml"
+        - $ref: "../../../../tipos/comum/datas/Data.yaml"
       example: "2021-04-01"
 get:
   tags:

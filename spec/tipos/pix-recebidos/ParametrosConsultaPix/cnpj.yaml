@@ -1,0 +1,3 @@
+allOf:
+  - $ref: "../../comum/identificacao/IdentificadorCNPJ.yaml"
+description: "CNPJ"

@@ -24,10 +24,7 @@ allOf:
   - type: "object"
     properties:
       status:
-        type: "string"
-        title: "Status do registro da cobrança"
-        enum:
-          - "REMOVIDA_PELO_USUARIO_RECEBEDOR"
+        $ref: "../../../tipos/enums/cobrancas/imediata/CobRevisada/status.yaml"
   - type: "object"
     properties:
       valor:

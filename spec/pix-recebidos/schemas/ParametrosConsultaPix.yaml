@@ -4,16 +4,12 @@ description: "Parâmetros utilizados para a realização de uma consulta de Pix.
 required: ["inicio", "fim", "paginacao"]
 properties:
   inicio:
-    allOf:
-      - $ref: "../../comum/consulta/schemas/Inicio.yaml"
-    example: "2020-01-01T00:00:00Z"
+    $ref: "../../tipos/pix-recebidos/ParametrosConsultaPix/inicio.yaml"
   fim:
-    allOf:
-      - $ref: "../../comum/consulta/schemas/Fim.yaml"
-    example: "2020-12-01T17:00:00Z"
+    $ref: "../../tipos/pix-recebidos/ParametrosConsultaPix/fim.yaml"
   txid:
     allOf:
-      - $ref: "../../comum/identificacao/schemas/TxId.yaml"
+      - $ref: "../../tipos/comum/identificacao/TxId.yaml"
       - pattern: "[a-zA-Z0-9]{1,35}"
   txIdPresente:
     type: "boolean"
@@ -25,12 +21,8 @@ properties:
     type: "boolean"
     description: "Filtro pela finalidade MED. Quando preenchido com `true` apenas os Pix (PACS008) cuja finalidade seja uma devolução no âmbito do MED serão retornados. Quando preenchido com `false` todos os Pix que não forem MED serão retornados. Na ausência deste filtro, qualquer Pix que atenda aos demais parâmetros de pesquisa será retornado na resposta."
   cpf:
-    allOf:
-      - $ref: "../../comum/identificacao/schemas/IdentificadorCPF.yaml"
-    description: "CPF"
+    $ref: "../../tipos/pix-recebidos/ParametrosConsultaPix/cpf.yaml"
   cnpj:
-    allOf:
-      - $ref: "../../comum/identificacao/schemas/IdentificadorCNPJ.yaml"
-    description: "CNPJ"
+    $ref: "../../tipos/pix-recebidos/ParametrosConsultaPix/cnpj.yaml"
   paginacao:
     $ref: "../../comum/paginacao/schemas/Paginacao.yaml"

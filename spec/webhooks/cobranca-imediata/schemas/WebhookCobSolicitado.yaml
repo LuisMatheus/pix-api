@@ -3,7 +3,4 @@ required: ["webhookUrl"]
 title: "Webhook Base"
 properties:
   webhookUrl:
-    type: "string"
-    title: "URL Webhook"
-    format: uri
-    example: https://pix.example.com/api/webhookcob/
+    $ref: "../../../tipos/webhooks/cobranca-imediata/WebhookCobSolicitado/webhookUrl.yaml"

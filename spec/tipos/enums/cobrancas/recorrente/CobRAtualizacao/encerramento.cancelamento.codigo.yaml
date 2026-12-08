@@ -1,0 +1,12 @@
+type: "string"
+title: "Código do cancelamento"
+description: "Código do cancelamento. Corresponde ao código de cancelamento presente no catálogo de mensagens."
+maxLength: 4
+enum:
+  - ACCT
+  - BLCK
+  - CCLD
+  - FAIL
+  - OTHR
+  - SLBD
+  - SLCR

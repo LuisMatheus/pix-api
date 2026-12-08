@@ -3,35 +3,18 @@ title: "Devolução"
 required: ["id", "rtrId", "valor", "horario", "status"]
 properties:
   id:
-    $ref: "DevolucaoId.yaml"
+    $ref: "../../../tipos/pix-recebidos/devolucoes/DevolucaoId.yaml"
   rtrId:
-    $ref: "RtrId.yaml"
+    $ref: "../../../tipos/pix-recebidos/devolucoes/RtrId.yaml"
   valor:
-    allOf:
-      - $ref: "../../../comum/valores/schemas/ValorDecimal.yaml"
-    title: "Valor a devolver."
-    description: "Valor a devolver."
+    $ref: "../../../tipos/pix-recebidos/devolucoes/Devolucao/valor.yaml"
   natureza:
-    $ref: "DevolucaoNatureza.yaml"
+    $ref: "../../../tipos/enums/pix-recebidos/devolucoes/DevolucaoNatureza.yaml"
   descricao:
-    type: "string"
-    title: "Mensagem ao pagador relativa à devolução."
-    maxLength: 140
-    description: "O campo `descricao`, opcional, determina um texto a ser apresentado ao pagador contendo informações sobre a devolução. Esse texto será preenchido, na pacs.004, pelo PSP do recebedor, no campo RemittanceInformation. O tamanho do campo na pacs.004 está limitado a 140 caracteres."
+    $ref: "../../../tipos/pix-recebidos/devolucoes/Devolucao/descricao.yaml"
   horario:
     $ref: "HorarioDevolucao.yaml"
   status:
-    type: "string"
-    title: "Status"
-    description: "Status da devolução."
-    enum: ["EM_PROCESSAMENTO", "DEVOLVIDO", "NAO_REALIZADO"]
+    $ref: "../../../tipos/enums/pix-recebidos/devolucoes/DevolucaoStatus.yaml"
   motivo:
-    type: "string"
-    title: "Descrição do status."
-    description: |
-      # Status da Devolução
-
-      Campo opcional que pode ser utilizado pelo PSP recebedor para detalhar os motivos
-      de a devolução ter atingido o status em questão.
-      Pode ser utilizado, por exemplo, para detalhar o motivo de a devolução não ter sido realizada.
-    maxLength: 140
+    $ref: "../../../tipos/pix-recebidos/devolucoes/Devolucao/motivo.yaml"

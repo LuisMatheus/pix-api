@@ -14,7 +14,7 @@ get:
       required: false
       schema:
         allOf:
-          - $ref: "../../comum/identificacao/schemas/TxId.yaml"
+          - $ref: "../../tipos/comum/identificacao/TxId.yaml"
         title: "TxId da cobrança associada a recorrência."
   summary: "Consultar recorrência."
   security:

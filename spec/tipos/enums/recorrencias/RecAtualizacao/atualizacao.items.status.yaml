@@ -1,0 +1,9 @@
+type: "string"
+title: "Status da recorrência"
+description: "Status da recorrência."
+enum:
+  - "CRIADA"
+  - "APROVADA"
+  - "REJEITADA"
+  - "EXPIRADA"
+  - "CANCELADA"

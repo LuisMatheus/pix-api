@@ -1,22 +1,10 @@
 type: "object"
 properties:
   logradouro:
-    type: "string"
-    title: "Logradouro"
-    description: "Logradouro do usuário."
-    maxLength: 200
+    $ref: "../../../tipos/comum/identificacao/DadosComplementaresPessoa/logradouro.yaml"
   cidade:
-    type: "string"
-    title: "Cidade"
-    description: "Cidade do usuário."
-    maxLength: 200
+    $ref: "../../../tipos/comum/identificacao/DadosComplementaresPessoa/cidade.yaml"
   uf:
-    type: "string"
-    title: "UF"
-    description: "UF do usuário."
-    maxLength: 2
+    $ref: "../../../tipos/comum/identificacao/DadosComplementaresPessoa/uf.yaml"
   cep:
-    type: "string"
-    title: "CEP"
-    description: "CEP do usuário."
-    maxLength: 8
+    $ref: "../../../tipos/comum/identificacao/DadosComplementaresPessoa/cep.yaml"

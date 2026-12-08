@@ -1,0 +1,4 @@
+type: "string"
+title: "Objeto da autorização"
+description: "Número, identificador, ou código que representa o objeto da autorização (contrato, pedido etc.)."
+maxLength: 35

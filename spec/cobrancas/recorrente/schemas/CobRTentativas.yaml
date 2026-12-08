@@ -10,31 +10,13 @@ properties:
       required: ["dataLiquidacao", "tipo", "endToEndId", "status","atualizacao"]
       properties:
         dataLiquidacao:
-          allOf:
-            - $ref: "../../../comum/datas/schemas/Data.yaml"
-          description: "Data prevista para liquidação da cobrança. Trata-se de uma data, no formato `YYYY-MM-DD`, segundo ISO 8601."
-          example: "2023-04-01"
+          $ref: "../../../tipos/cobrancas/recorrente/CobRTentativas/tentativas.items.dataLiquidacao.yaml"
         tipo:
-          type: "string"
-          title: "Tipo da Tentativa"
-          description: "Tipo da tentativa da cobrança."
-          enum:
-            - "AGND"
-            - "NTAG"
-            - "RIFL"
+          $ref: "../../../tipos/enums/cobrancas/recorrente/CobRTentativas/tentativas.items.tipo.yaml"
         status:
-          type: "string"
-          title: "Status da Tentativa"
-          description: "Status da tentativa da cobrança."
-          enum:
-            - "SOLICITADA"
-            - "AGENDADA"
-            - "PAGA"
-            - "CANCELADA"
-            - "REJEITADA"
-            - "EXPIRADA"
+          $ref: "../../../tipos/enums/cobrancas/recorrente/CobRTentativas/tentativas.items.status.yaml"
         endToEndId:
-          $ref: "../../../pix-recebidos/schemas/EndToEndId.yaml"
+          $ref: "../../../tipos/pix-recebidos/EndToEndId.yaml"
         atualizacao:
           type: "array"
           title: "Histórico de Status da Tentativa"
@@ -44,20 +26,9 @@ properties:
             required: ["status", "data"]
             properties:
               status:
-                type: "string"
-                title: "Status da Tentativa"
-                description: "Status da tentativa da cobrança."
-                enum:
-                  - "SOLICITADA"
-                  - "AGENDADA"
-                  - "PAGA"
-                  - "CANCELADA"
-                  - "REJEITADA"
-                  - "EXPIRADA"
+                $ref: "../../../tipos/enums/cobrancas/recorrente/CobRTentativas/tentativas.items.atualizacao.items.status.yaml"
               data:
-                allOf:
-                  - $ref: "../../../comum/datas/schemas/DataHora.yaml"
-                description: "Data e hora do registro de status atualizado. Respeita RFC 3339."
+                $ref: "../../../tipos/cobrancas/recorrente/CobRTentativas/tentativas.items.atualizacao.items.data.yaml"
         rejeicao:
           type: "object"
           title: "Informações sobre a rejeição da tentativa da cobrança"
@@ -65,41 +36,6 @@ properties:
           description: "Informações sobre a rejeição da tentativa da cobrança"
           properties:
             codigo:
-              type: "string"
-              title: "Código da rejeição da tentativa"
-              description: |
-                Código da rejeição da tentativa. Corresponde ao código de rejeição presente no catálogo de mensagens. 
-                
-                Os códigos de rejeição da tentativa `AC05`,`AM09`,`CRNC`, `DENC`,`DTED`, `FCD2`, `GRER`, `MIDI`, `MSUC`, `NITX` e `UDEI` causam a rejeição da cobrança recorrente correspondente.
-
-                Os códigos de rejeição da tentativa `DS27`, `FBRD` e `RC09` estão em desuso.
-              maxLength: 4
-              enum:
-                - AB10
-                - AC05
-                - AC06
-                - AM02
-                - AM09
-                - CRNC
-                - DENC
-                - DS27
-                - DTED
-                - DTNT
-                - FBRD
-                - FCD1
-                - FCD2
-                - GRER
-                - IRNT
-                - MIDI
-                - MSUC
-                - NIEC
-                - NIPA
-                - NITX
-                - QUNT
-                - RC09
-                - UDEI
+              $ref: "../../../tipos/enums/cobrancas/recorrente/CobRTentativas/tentativas.items.rejeicao.codigo.yaml"
             descricao:
-              type: "string"
-              title: "Descricao da rejeição"
-              description: "Descricao da causa da rejeição"
-              maxLength: 400          
+              $ref: "../../../tipos/cobrancas/recorrente/CobRTentativas/tentativas.items.rejeicao.descricao.yaml"

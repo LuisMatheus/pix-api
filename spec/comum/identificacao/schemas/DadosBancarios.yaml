@@ -2,17 +2,8 @@ type: "object"
 required: ["conta", "ispbParticipante"]
 properties:
   conta:
-    type: "string"
-    title: "Conta do Usuário Pagador"
-    description: "Número da conta do usuário pagador."
-    maxLength: 20
+    $ref: "../../../tipos/comum/identificacao/DadosBancarios/conta.yaml"
   ispbParticipante:
-    allOf:
-      - $ref: "IspbParticipante.yaml"
-    title: "ISPB do usuário pagador."
-    description: "ISPB do usuário pagador."
+    $ref: "../../../tipos/comum/identificacao/DadosBancarios/ispbParticipante.yaml"
   agencia:
-    type: "string"
-    title: "Agência do Usuário Pagador"
-    description: "Número da agência do usuário pagador."
-    maxLength: 4
+    $ref: "../../../tipos/comum/identificacao/DadosBancarios/agencia.yaml"

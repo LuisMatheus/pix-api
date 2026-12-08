@@ -3,6 +3,4 @@ title: "Criação"
 required: ["criacao"]
 properties:
   criacao:
-    allOf:
-      - $ref: "../../../comum/datas/schemas/DataHoraCriacao.yaml"
-    description: "Timestamp que indica o momento em que foi criada a cobrança. Respeita o formato definido na RFC 3339."
+    $ref: "../../../tipos/cobrancas/comum/CobCriacao/criacao.yaml"

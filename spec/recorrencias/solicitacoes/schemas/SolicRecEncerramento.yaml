@@ -12,8 +12,4 @@ properties:
         description: "Informações sobre a rejeição da solicitação de recorrência"
         properties:
           motivo:
-            type: "string"
-            title: "Motivo da rejeição"
-            description: "Motivo pelo qual a solicitação de recorrência foi rejeitada."
-            enum:
-              - "DADOS_BANCARIOS_INVALIDOS"
+            $ref: "../../../tipos/enums/recorrencias/solicitacoes/SolicRecEncerramento/encerramento.rejeicao.motivo.yaml"

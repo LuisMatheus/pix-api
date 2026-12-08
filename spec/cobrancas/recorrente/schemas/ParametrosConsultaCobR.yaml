@@ -4,34 +4,22 @@ description: "Parâmetros utilizados para a realização de uma consulta de cobr
 required: ["inicio", "fim", "paginacao"]
 properties:
   inicio:
-    allOf:
-      - $ref: "../../../comum/consulta/schemas/Inicio.yaml"
-    example: "2020-04-01T00:00:00Z"
+    $ref: "../../../tipos/cobrancas/recorrente/ParametrosConsultaCobR/inicio.yaml"
   fim:
-    allOf:
-      - $ref: "../../../comum/consulta/schemas/Fim.yaml"
-    example: "2020-04-01T17:00:00Z"
+    $ref: "../../../tipos/cobrancas/recorrente/ParametrosConsultaCobR/fim.yaml"
   idRec:
-    $ref: "../../../recorrencias/identidade/schemas/RecId.yaml"
+    $ref: "../../../tipos/recorrencias/identidade/RecId.yaml"
   cpf:
-    allOf:
-      - $ref: "../../../comum/identificacao/schemas/IdentificadorCPF.yaml"
-    title: "CPF"
-    description: "Filtro pelo CPF do devedor. Não pode ser utilizado ao mesmo tempo que o CNPJ."
+    $ref: "../../../tipos/cobrancas/recorrente/ParametrosConsultaCobR/cpf.yaml"
   cnpj:
-    allOf:
-      - $ref: "../../../comum/identificacao/schemas/IdentificadorCNPJ.yaml"
-    title: "CNPJ"
-    description: "Filtro pelo CNPJ do devedor. Não pode ser utilizado ao mesmo tempo que o CPF."
+    $ref: "../../../tipos/cobrancas/recorrente/ParametrosConsultaCobR/cnpj.yaml"
   status:
-    type: "string"
-    title: "Status do registro da cobrança"
-    description: "Filtro pelo status das cobranças."
+    $ref: "../../../tipos/cobrancas/recorrente/ParametrosConsultaCobR/status.yaml"
   recebedor:
     type: "object"
     title: "Recebedor"
     properties:
       convenio:
-        $ref: "../../../recorrencias/schemas/Convenio.yaml"
+        $ref: "../../../tipos/recorrencias/Convenio.yaml"
   paginacao:
     $ref: "../../../comum/paginacao/schemas/Paginacao.yaml"

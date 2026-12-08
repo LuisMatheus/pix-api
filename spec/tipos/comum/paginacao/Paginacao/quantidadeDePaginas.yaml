@@ -1,0 +1,4 @@
+type: "integer"
+title: "Quantidade de páginas"
+description: "Quantidade de páginas disponíveis para consulta."
+minimum: 1

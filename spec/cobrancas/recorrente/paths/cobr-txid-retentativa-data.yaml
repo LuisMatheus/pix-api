@@ -3,14 +3,14 @@ parameters:
     in: path
     required: true
     schema:
-      $ref: "../../../comum/identificacao/schemas/TxId.yaml"
+      $ref: "../../../tipos/comum/identificacao/TxId.yaml"
   - name: data
     in: path
     required: true
     description: "Data prevista para liquidação da ordem de pagamento correspondente. Trata-se de uma data, no formato `YYYY-MM-DD`, segundo ISO 8601."
     schema:
       allOf:
-        - $ref: "../../../comum/datas/schemas/Data.yaml"
+        - $ref: "../../../tipos/comum/datas/Data.yaml"
       example: "2023-04-01"
 post:
   tags:

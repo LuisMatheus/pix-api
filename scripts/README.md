@@ -4,7 +4,7 @@ Execute os comandos na raiz do repositório. Para o fluxo local, use Node.js 22 
 
 | Arquivo | Comando ou uso | Função |
 | --- | --- | --- |
-| [bundle.mjs](bundle.mjs) | `npm run bundle` | Monta o `openapi.yaml` a partir de `spec/openapi.yaml` e converte referências a arquivos em referências internas. |
+| [bundle.mjs](bundle.mjs) | `npm run bundle` | Monta o `openapi.yaml`, converte as referências dos módulos registrados e insere no ponto de uso os tipos de `spec/tipos/` sem registro. |
 | [check-bundle.mjs](check-bundle.mjs) | `npm run check:bundle` | Compara a montagem com o `openapi.yaml` versionado, byte a byte. |
 | [build-docs.mjs](build-docs.mjs) | `npm run build:docs` | Gera `site/index.html` e copia o contrato para download em `site/openapi.yaml`. |
 | [preview-docs.mjs](preview-docs.mjs) | `npm run preview:docs` | Serve o Redoc localmente e recompila quando algum arquivo em `spec/` muda. |

@@ -1,12 +1,6 @@
 type: "object"
 properties:
   solicitacao:
-    allOf:
-      - $ref: "../../../comum/datas/schemas/DataHora.yaml"
-    title: "Horário de solicitação"
-    description: "Horário no qual a devolução foi solicitada no PSP."
+    $ref: "../../../tipos/pix-recebidos/devolucoes/HorarioDevolucao/solicitacao.yaml"
   liquidacao:
-    allOf:
-      - $ref: "../../../comum/datas/schemas/DataHora.yaml"
-    title: "Horário de liquidacao"
-    description: "Horário no qual a devolução foi liquidada no PSP."
+    $ref: "../../../tipos/pix-recebidos/devolucoes/HorarioDevolucao/liquidacao.yaml"

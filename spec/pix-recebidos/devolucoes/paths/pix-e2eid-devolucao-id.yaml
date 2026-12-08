@@ -3,12 +3,12 @@ parameters:
     in: "path"
     required: true
     schema:
-      $ref: "../../schemas/EndToEndId.yaml"
+      $ref: "../../../tipos/pix-recebidos/EndToEndId.yaml"
   - name: "id"
     in: "path"
     required: true
     schema:
-      $ref: "../schemas/DevolucaoId.yaml"
+      $ref: "../../../tipos/pix-recebidos/devolucoes/DevolucaoId.yaml"
 put:
   tags:
     - "Pix"

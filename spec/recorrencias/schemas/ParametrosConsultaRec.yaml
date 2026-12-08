@@ -4,35 +4,23 @@ description: "Parâmetros utilizados para a realização de uma consulta de reco
 required: ["inicio", "fim", "paginacao"]
 properties:
   inicio:
-    allOf:
-      - $ref: "../../comum/consulta/schemas/Inicio.yaml"
-    example: "2020-04-01T00:00:00Z"
+    $ref: "../../tipos/recorrencias/ParametrosConsultaRec/inicio.yaml"
   fim:
-    allOf:
-      - $ref: "../../comum/consulta/schemas/Fim.yaml"
-    example: "2020-04-01T17:00:00Z"
+    $ref: "../../tipos/recorrencias/ParametrosConsultaRec/fim.yaml"
   cpf:
-    allOf:
-      - $ref: "../../comum/identificacao/schemas/IdentificadorCPF.yaml"
-    title: "CPF"
-    description: "Filtro pelo CPF do devedor. Não pode ser utilizado ao mesmo tempo que o CNPJ."
+    $ref: "../../tipos/recorrencias/ParametrosConsultaRec/cpf.yaml"
   cnpj:
-    allOf:
-      - $ref: "../../comum/identificacao/schemas/IdentificadorCNPJ.yaml"
-    title: "CNPJ"
-    description: "Filtro pelo CNPJ do devedor. Não pode ser utilizado ao mesmo tempo que o CPF."
+    $ref: "../../tipos/recorrencias/ParametrosConsultaRec/cnpj.yaml"
   locationPresente:
     type: "boolean"
     description: "Filtro pela existência de location vinculada."
   status:
-    type: "string"
-    title: "Status do registro da recorrência"
-    description: "Filtro pelo status das recorrências."
+    $ref: "../../tipos/recorrencias/ParametrosConsultaRec/status.yaml"
   recebedor:
     type: "object"
     title: "Recebedor"
     properties:
       convenio:
-        $ref: "Convenio.yaml"
+        $ref: "../../tipos/recorrencias/Convenio.yaml"
   paginacao:
     $ref: "../../comum/paginacao/schemas/Paginacao.yaml"

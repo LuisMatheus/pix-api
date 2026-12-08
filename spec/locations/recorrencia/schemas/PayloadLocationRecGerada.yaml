@@ -4,14 +4,8 @@ description: "Identificador da localização do payload completo."
 required: ["id", "location", "tipo", "criacao"]
 properties:
   id:
-    $ref: "PayloadLocationRecId.yaml"
+    $ref: "../../../tipos/locations/recorrencia/PayloadLocationRecId.yaml"
   location:
-    allOf:
-      - $ref: "../../comum/schemas/LocalizacaoPayload.yaml"
-    description: "Localização do Payload a ser informada na criação da recorrência."
-    example: "pix.example.com/qr/v2/rec/2353c790eefb11eaadc10242ac120002"
+    $ref: "../../../tipos/locations/recorrencia/PayloadLocationRecGerada/location.yaml"
   criacao:
-    allOf:
-      - $ref: "../../../comum/datas/schemas/DataHoraCriacao.yaml"
-    description: "Data e hora em que a location foi criada. Respeita RFC 3339."
-    readOnly: true
+    $ref: "../../../tipos/locations/recorrencia/PayloadLocationRecGerada/criacao.yaml"

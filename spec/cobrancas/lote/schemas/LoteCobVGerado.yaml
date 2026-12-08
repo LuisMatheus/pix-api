@@ -3,17 +3,11 @@ type: "object"
 required: ["id", "descricao", "criacao", "cobsv"]
 properties:
   id:
-    type: "integer"
-    format: "int64"
-    title: "Id do lote"
+    $ref: "../../../tipos/cobrancas/lote/LoteCobVGerado/id.yaml"
   descricao:
-    type: "string"
-    title: "Descrição do lote"
+    $ref: "../../../tipos/cobrancas/lote/LoteCobVGerado/descricao.yaml"
   criacao:
-    allOf:
-      - $ref: "../../../comum/datas/schemas/DataHoraCriacao.yaml"
-    title: "Data de criação do lote"
-    description: "Timestamp que indica o momento em que foi criado o lote. Respeita o formato definido na RFC 3339."
+    $ref: "../../../tipos/cobrancas/lote/LoteCobVGerado/criacao.yaml"
   cobsv:
     type: "array"
     items:

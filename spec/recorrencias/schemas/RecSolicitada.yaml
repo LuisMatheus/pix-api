@@ -9,11 +9,10 @@ allOf:
         type: "object"
         properties:
           convenio:
-            $ref: "Convenio.yaml"
+            $ref: "../../tipos/recorrencias/Convenio.yaml"
   - $ref: "RecConfiguracao.yaml"
   - type: "object"
     properties:
       loc:
-        allOf:
-          - $ref: "../../locations/recorrencia/schemas/PayloadLocationRecId.yaml"
+        $ref: "../../tipos/recorrencias/RecSolicitada/loc.yaml"
   - $ref: "RecAtivacaoSolicitada.yaml"

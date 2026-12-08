@@ -1,0 +1,4 @@
+allOf:
+  - $ref: "../IspbParticipante.yaml"
+title: "ISPB do usuário pagador."
+description: "ISPB do usuário pagador."

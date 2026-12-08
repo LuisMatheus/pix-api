@@ -2,24 +2,15 @@ type: object
 required: ["type", "title", "status"]
 properties:
   type:
-    type: string
-    format: uri
-    description: "URI de referência que identifica o tipo de problema. De acordo com a RFC 7807."
-    example: "https://pix.bcb.gov.br/api/v2/error/NaoEncontrado"
+    $ref: "../../../tipos/comum/erros/Problema/type.yaml"
   title:
-    type: string
-    description: "Descrição resumida do problema."
-    example: Not found
+    $ref: "../../../tipos/comum/erros/Problema/title.yaml"
   status:
-    type: integer
-    description: "Código HTTP do status retornado."
-    example: 404
+    $ref: "../../../tipos/comum/erros/Problema/status.yaml"
   detail:
-    type: string
-    description: "Descrição completa do problema."
+    $ref: "../../../tipos/comum/erros/Problema/detail.yaml"
   correlationId:
-    type: string
-    description: Identificador de correlação do problema para fins de suporte
+    $ref: "../../../tipos/comum/erros/Problema/correlationId.yaml"
   violacoes:
     type: array
     items:

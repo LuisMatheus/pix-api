@@ -1,0 +1,8 @@
+type: "string"
+title: "Periodicidade das cobranças recorrentes."
+enum:
+  - "SEMANAL"
+  - "MENSAL"
+  - "TRIMESTRAL"
+  - "SEMESTRAL"
+  - "ANUAL"

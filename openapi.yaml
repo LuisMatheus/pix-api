@@ -7087,7 +7087,7 @@ components:
         - type: "object"
           properties:
             idRec:
-              $ref: "#/components/schemas/RecId" 
+              $ref: "#/components/schemas/RecId"
         - $ref: "#/components/schemas/RecBase"
         - type: "object"
           properties:
@@ -8126,7 +8126,7 @@ components:
                       title: "Código da rejeição"
                       description: |
                         Código da rejeição. Corresponde ao código de rejeição presente no catálogo de mensagens. 
-                      
+
                         Os códigos: `AB10`, `AC06`, `AM02`, `DS27`, `DTNT`, `FBRD`, `IRNT`, `NIEC`, `NIPA`, `QUNT` e `RC09` estão em desuso.
                       maxLength: 4
                       enum:

@@ -4,19 +4,12 @@ description: "Identificador da localização do payload completo."
 required: ["id", "location", "tipoCob", "criacao"]
 properties:
   id:
-    $ref: "PayloadLocationId.yaml"
+    $ref: "../../../tipos/locations/cobranca/PayloadLocationId.yaml"
   txid:
-    $ref: "../../../comum/identificacao/schemas/TxId.yaml"
+    $ref: "../../../tipos/comum/identificacao/TxId.yaml"
   location:
-    $ref: "LocalizacaoPayloadCobranca.yaml"
+    $ref: "../../../tipos/locations/cobranca/LocalizacaoPayloadCobranca.yaml"
   tipoCob:
-    type: "string"
-    title: "Tipo da cobrança"
-    enum:
-      - "cob"
-      - "cobv"
+    $ref: "../../../tipos/enums/locations/cobranca/TipoCobrancaLocation.yaml"
   criacao:
-    allOf:
-      - $ref: "../../../comum/datas/schemas/DataHoraCriacao.yaml"
-    description: "Data e hora em que a location foi criada. Respeita RFC 3339."
-    readOnly: true
+    $ref: "../../../tipos/locations/cobranca/PayloadLocationCompleta/criacao.yaml"

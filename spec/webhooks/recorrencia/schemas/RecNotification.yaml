@@ -6,7 +6,7 @@ allOf:
   - type: "object"
     properties:
       idRec:
-        $ref: "../../../recorrencias/identidade/schemas/RecId.yaml"
+        $ref: "../../../tipos/recorrencias/identidade/RecId.yaml"
   - $ref: "../../../recorrencias/schemas/RecStatus.yaml"
   - $ref: "../../../recorrencias/schemas/RecAtualizacao.yaml"
   - $ref: "../../../recorrencias/schemas/RecEncerramento.yaml"

@@ -1,0 +1,4 @@
+allOf:
+  - $ref: "../IdentificadorCPF.yaml"
+title: "CPF"
+description: "CPF do usuário."

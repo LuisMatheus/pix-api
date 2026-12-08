@@ -94,3 +94,55 @@ test('a montagem insere os valores dos exemplos declarados com x-pix-exemplo', (
   write('exemplo.yaml', 'summary: Sem valor\n');
   assert.throws(() => bundle(root), /x-pix-exemplo aponta para um exemplo sem value: Amostra/);
 });
+
+test('a montagem insere tipos locais e conserva referências a tipos registrados', (t) => {
+  mkdirSync('reports', { recursive: true });
+  const root = mkdtempSync(join('reports', 'test-bundle-tipos-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const write = (file, text) => writeFileSync(join(root, file), text);
+  mkdirSync(join(root, 'tipos', 'enums'), { recursive: true });
+  write('openapi.yaml', `openapi: 3.0.0
+paths: {}
+components:
+  schemas:
+    Modelo:
+      $ref: modelo.yaml
+    Texto:
+      $ref: tipos/texto.yaml
+`);
+  write('modelo.yaml', `type: object
+properties:
+  descricao:
+    $ref: "tipos/descricao.yaml"
+  status: { $ref: "tipos/enums/status.yaml" }
+example:
+  $ref: "tipos/descricao.yaml"
+`);
+  write('tipos/descricao.yaml', `allOf:
+  - $ref: "texto.yaml"
+description: Descrição do modelo.
+maxLength: 140
+`);
+  write('tipos/texto.yaml', 'type: string\n');
+  write('tipos/enums/status.yaml', 'type: string\nenum: ["ATIVA", "ENCERRADA"]\n');
+
+  const { schemas } = parse(bundle(root)).components;
+  assert.deepEqual(schemas, {
+    Modelo: {
+      type: 'object',
+      properties: {
+        descricao: {
+          allOf: [{ $ref: '#/components/schemas/Texto' }],
+          description: 'Descrição do modelo.',
+          maxLength: 140,
+        },
+        status: { type: 'string', enum: ['ATIVA', 'ENCERRADA'] },
+      },
+      example: { $ref: 'tipos/descricao.yaml' },
+    },
+    Texto: { type: 'string' },
+  });
+
+  write('tipos/descricao.yaml', '$ref: "descricao.yaml"\n');
+  assert.throws(() => bundle(root), /Referência circular em tipos/);
+});

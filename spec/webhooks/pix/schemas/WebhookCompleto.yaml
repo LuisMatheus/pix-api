@@ -3,16 +3,8 @@ required: ["webhookUrl", "cnpj", "criacao"]
 title: "Webhook"
 properties:
   webhookUrl:
-    type: string
-    format: uri
-    example: https://pix.example.com/api/webhook/
+    $ref: "../../../tipos/webhooks/pix/WebhookCompleto/webhookUrl.yaml"
   cnpj:
-    allOf:
-      - $ref: "../../../comum/identificacao/schemas/IdentificadorCNPJ.yaml"
-    title: "CNPJ"
-    description: "Filtro pelo CNPJ do devedor. Não pode ser utilizado ao mesmo tempo que o CPF."
+    $ref: "../../../tipos/webhooks/pix/WebhookCompleto/cnpj.yaml"
   criacao:
-    allOf:
-      - $ref: "../../../comum/datas/schemas/DataHoraCriacao.yaml"
-    description: "Data e hora em que o webhook foi cadastrado. Respeita RFC 3339."
-    readOnly: true
+    $ref: "../../../tipos/webhooks/pix/WebhookCompleto/criacao.yaml"

@@ -1,0 +1,4 @@
+allOf:
+  - $ref: "../../comum/valores/ValorDecimal.yaml"
+title: "Valor original"
+description: "Valor original do Pix."

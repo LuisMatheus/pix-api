@@ -3,9 +3,6 @@ required: ["cnpj", "nome"]
 title: "Pessoa Jurídica"
 properties:
   cnpj:
-    allOf:
-      - $ref: "../../comum/identificacao/schemas/IdentificadorCNPJ.yaml"
-    title: "CNPJ"
-    description: "CNPJ do usuário."
+    $ref: "../../tipos/recorrencias/PessoaJuridicaRecorrencia/cnpj.yaml"
   nome:
-    $ref: "NomeUsuarioRecorrencia.yaml"
+    $ref: "../../tipos/recorrencias/NomeUsuarioRecorrencia.yaml"

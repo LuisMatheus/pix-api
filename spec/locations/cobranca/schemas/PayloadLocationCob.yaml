@@ -4,4 +4,4 @@ required: ["id", "tipoCob"]
 description: "Identificador da localização do payload."
 properties:
   id:
-    $ref: "PayloadLocationId.yaml"
+    $ref: "../../../tipos/locations/cobranca/PayloadLocationId.yaml"

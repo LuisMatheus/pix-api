@@ -11,17 +11,6 @@ properties:
       required: ["status", "data"]
       properties:
         status:
-          type: "string"
-          title: "Status do registro da solicitação de recorrência"
-          enum:
-            - "CRIADA"
-            - "ENVIADA"
-            - "RECEBIDA"
-            - "REJEITADA"
-            - "ACEITA"
-            - "EXPIRADA"
-            - "CANCELADA"
+          $ref: "../../../tipos/enums/recorrencias/solicitacoes/SolicRecAtualizacao/atualizacao.items.status.yaml"
         data:
-          allOf:
-            - $ref: "../../../comum/datas/schemas/DataHora.yaml"
-          description: "Data e hora do registro de status atualizado. Respeita RFC 3339."
+          $ref: "../../../tipos/recorrencias/solicitacoes/SolicRecAtualizacao/atualizacao.items.data.yaml"

@@ -2,17 +2,8 @@ type: "object"
 title: "Violações"
 properties:
   razao:
-    type: "string"
-    title: "Descrição do erro"
-    description: "Descrição do erro"
-    example: "Valor da cobrança não pode ser 0.00"
+    $ref: "../../../tipos/comum/erros/Violacao/razao.yaml"
   propriedade:
-    type: "string"
-    title: "Nome da propriedade"
-    description: "Nome da propriedade"
-    example: "cob.chave"
+    $ref: "../../../tipos/comum/erros/Violacao/propriedade.yaml"
   valor:
-    type: "string"
-    title: "Valor da propriedade"
-    description: "Valor da propriedade"
-    example: "061996671234"
+    $ref: "../../../tipos/comum/erros/Violacao/valor.yaml"

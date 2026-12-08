@@ -1,0 +1,4 @@
+type: "string"
+title: "Agência"
+description: "Número da agência do usuário."
+maxLength: 4

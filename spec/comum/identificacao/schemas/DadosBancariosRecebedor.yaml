@@ -2,18 +2,8 @@ type: "object"
 required: ["conta", "tipoConta"]
 properties:
   conta:
-    type: "string"
-    description: "Número da conta do usuário recebedor."
-    maxLength: 20
+    $ref: "../../../tipos/comum/identificacao/DadosBancariosRecebedor/conta.yaml"
   tipoConta:
-    type: "string"
-    title: "Tipo da conta do usuário recebedor"
-    description: "Tipo da conta do usuário recebedor."
-    enum:
-      - "CORRENTE"
-      - "POUPANCA"
-      - "PAGAMENTO"
+    $ref: "../../../tipos/enums/comum/identificacao/DadosBancariosRecebedor/tipoConta.yaml"
   agencia:
-    type: "string"
-    description: "Número da agência do usuário recebedor."
-    maxLength: 4
+    $ref: "../../../tipos/comum/identificacao/DadosBancariosRecebedor/agencia.yaml"

@@ -1,0 +1,5 @@
+type: "string"
+title: "Motivo da rejeição"
+description: "Motivo pelo qual a solicitação de recorrência foi rejeitada."
+enum:
+  - "DADOS_BANCARIOS_INVALIDOS"

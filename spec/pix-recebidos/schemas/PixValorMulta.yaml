@@ -5,7 +5,4 @@ properties:
     required: ["valor"]
     properties:
       valor:
-        allOf:
-          - $ref: "../../comum/valores/schemas/ValorDecimal.yaml"
-        title: "Valor relativo a multa."
-        description: "Valor da multa."
+        $ref: "../../tipos/pix-recebidos/PixValorMulta/multa.valor.yaml"

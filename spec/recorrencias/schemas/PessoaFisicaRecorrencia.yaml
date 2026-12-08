@@ -3,9 +3,6 @@ required: ["cpf", "nome"]
 title: "Pessoa Física"
 properties:
   cpf:
-    allOf:
-      - $ref: "../../comum/identificacao/schemas/IdentificadorCPF.yaml"
-    title: "CPF"
-    description: "CPF do usuário."
+    $ref: "../../tipos/recorrencias/PessoaFisicaRecorrencia/cpf.yaml"
   nome:
-    $ref: "NomeUsuarioRecorrencia.yaml"
+    $ref: "../../tipos/recorrencias/NomeUsuarioRecorrencia.yaml"

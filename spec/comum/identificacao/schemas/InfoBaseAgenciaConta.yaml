@@ -3,12 +3,6 @@ required: ["agencia", "conta"]
 title: "Informações de Agência e Conta"
 properties:
   agencia:
-    type: "string"
-    title: "Agência"
-    description: "Número da agência do usuário."
-    maxLength: 4
+    $ref: "../../../tipos/comum/identificacao/InfoBaseAgenciaConta/agencia.yaml"
   conta:
-    type: "string"
-    title: "Conta Corrente"
-    description: "Número da conta do usuário."
-    maxLength: 20
+    $ref: "../../../tipos/comum/identificacao/InfoBaseAgenciaConta/conta.yaml"

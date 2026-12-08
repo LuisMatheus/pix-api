@@ -1,0 +1,4 @@
+type: "string"
+title: "Status"
+description: "Status da devolução."
+enum: ["EM_PROCESSAMENTO", "DEVOLVIDO", "NAO_REALIZADO"]

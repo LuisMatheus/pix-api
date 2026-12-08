@@ -3,11 +3,4 @@ title: "Status da Recorrência"
 required: ["status"]
 properties:
   status:
-    type: "string"
-    title: "Status do registro da recorrência"
-    enum:
-      - "CRIADA"
-      - "APROVADA"
-      - "REJEITADA"
-      - "EXPIRADA"
-      - "CANCELADA"
+    $ref: "../../tipos/enums/recorrencias/RecStatus/status.yaml"

@@ -1,0 +1,13 @@
+type: "string"
+title: "Código do cancelamento"
+description: "Código do cancelamento. Corresponde ao código de cancelamento presente no catálogo de mensagens. **IMPORTANTE:** `PCFD` e `ERSL` estão em desuso (deprecated) sem substitutos."
+enum:
+ - ACCL
+ - CPCL
+ - DCSD
+ - ERSL
+ - FRUD
+ - PCFD
+ - SLCR
+ - SLDB
+maxLength: 4

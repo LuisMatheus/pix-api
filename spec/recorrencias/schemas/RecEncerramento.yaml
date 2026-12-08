@@ -14,19 +14,9 @@ properties:
             description: "Informações sobre a rejeição da recorrência"
             properties:
               codigo:
-                type: "string"
-                title: "Código da rejeição"
-                description: "Código da rejeição. Corresponde ao código de rejeição presente no catálogo de mensagens."
-                enum:
-                  - AP13
-                  - AP14
-                  - AP15
-                maxLength: 4
+                $ref: "../../tipos/enums/recorrencias/RecEncerramento/encerramento.rejeicao.codigo.yaml"
               descricao:
-                type: "string"
-                title: "Descricao da rejeição"
-                description: "Descricao da causa da rejeição"
-                maxLength: 400
+                $ref: "../../tipos/recorrencias/RecEncerramento/encerramento.rejeicao.descricao.yaml"
       - type: "object"
         properties:
           cancelamento:
@@ -36,29 +26,8 @@ properties:
             description: "Informações sobre o cancelamento da recorrência"
             properties:
               solicitante:
-                type: "string"
-                title: "Solicitante do cancelamento"
-                enum:
-                  - PSP_PAGADOR
-                  - USUARIO_PAGADOR
-                  - PSP_RECEBEDOR
-                  - USUARIO_RECEBEDOR
+                $ref: "../../tipos/enums/recorrencias/RecEncerramento/encerramento.cancelamento.solicitante.yaml"
               codigo:
-                type: "string"
-                title: "Código do cancelamento"
-                description: "Código do cancelamento. Corresponde ao código de cancelamento presente no catálogo de mensagens. **IMPORTANTE:** `PCFD` e `ERSL` estão em desuso (deprecated) sem substitutos."
-                enum:
-                 - ACCL
-                 - CPCL
-                 - DCSD
-                 - ERSL
-                 - FRUD
-                 - PCFD
-                 - SLCR
-                 - SLDB
-                maxLength: 4
+                $ref: "../../tipos/enums/recorrencias/RecEncerramento/encerramento.cancelamento.codigo.yaml"
               descricao:
-                type: "string"
-                title: "Descricao do cancelamento"
-                description: "Descricao do cancelamento."
-                maxLength: 400
+                $ref: "../../tipos/recorrencias/RecEncerramento/encerramento.cancelamento.descricao.yaml"

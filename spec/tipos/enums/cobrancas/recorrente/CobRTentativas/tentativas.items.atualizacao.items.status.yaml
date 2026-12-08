@@ -1,0 +1,10 @@
+type: "string"
+title: "Status da Tentativa"
+description: "Status da tentativa da cobrança."
+enum:
+  - "SOLICITADA"
+  - "AGENDADA"
+  - "PAGA"
+  - "CANCELADA"
+  - "REJEITADA"
+  - "EXPIRADA"

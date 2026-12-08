@@ -3,12 +3,9 @@ title: "Valor da cobrança imediata"
 description: "valores monetários referentes à cobrança."
 properties:
   original:
-    allOf:
-      - $ref: "../../../comum/valores/schemas/ValorDecimal.yaml"
-    title: "Valor"
-    description: "Valor original da cobrança."
+    $ref: "../../../tipos/cobrancas/imediata/CobValor/original.yaml"
   modalidadeAlteracao:
-    $ref: "ModalidadeAlteracao.yaml"
+    $ref: "../../../tipos/cobrancas/imediata/ModalidadeAlteracao.yaml"
   retirada:
     description: |
       É uma estrutura opcional relacionada ao conceito de recebimento de numerário. Apenas um agrupamento por vez é permitido, quando há `saque` não há `troco` e vice-versa. 
@@ -223,16 +220,13 @@ properties:
             description: "Informações relacionadas ao saque"
             properties:
               valor:
-                allOf:
-                  - $ref: "../../../comum/valores/schemas/ValorDecimal.yaml"
-                title: "Valor do saque"
-                description: "Valor do saque efetuado"
+                $ref: "../../../tipos/cobrancas/imediata/CobValor/retirada.saque.valor.yaml"
               modalidadeAlteracao:
-                $ref: "ModalidadeAlteracaoSaque.yaml"
+                $ref: "../../../tipos/cobrancas/imediata/ModalidadeAlteracaoSaque.yaml"
               modalidadeAgente:
-                $ref: "../../../comum/identificacao/schemas/ModalidadeAgenteSaque.yaml"
+                $ref: "../../../tipos/enums/comum/identificacao/ModalidadeAgenteSaque.yaml"
               prestadorDoServicoDeSaque:
-                $ref: "../../../comum/identificacao/schemas/PrestadorDoServicoDeSaque.yaml"
+                $ref: "../../../tipos/comum/identificacao/PrestadorDoServicoDeSaque.yaml"
       - type: "object"
         required: ["troco"]
         not:
@@ -246,13 +240,10 @@ properties:
             description: "Informações relacionadas ao troco"
             properties:
               valor:
-                allOf:
-                  - $ref: "../../../comum/valores/schemas/ValorDecimal.yaml"
-                title: "Valor do troco"
-                description: "Valor do troco efetuado"
+                $ref: "../../../tipos/cobrancas/imediata/CobValor/retirada.troco.valor.yaml"
               modalidadeAlteracao:
-                $ref: "ModalidadeAlteracaoTroco.yaml"
+                $ref: "../../../tipos/cobrancas/imediata/ModalidadeAlteracaoTroco.yaml"
               modalidadeAgente:
-                $ref: "../../../comum/identificacao/schemas/ModalidadeAgenteTroco.yaml"
+                $ref: "../../../tipos/enums/comum/identificacao/ModalidadeAgenteTroco.yaml"
               prestadorDoServicoDeSaque:
-                $ref: "../../../comum/identificacao/schemas/PrestadorDoServicoDeSaque.yaml"
+                $ref: "../../../tipos/comum/identificacao/PrestadorDoServicoDeSaque.yaml"

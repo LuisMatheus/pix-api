@@ -1,0 +1,3 @@
+allOf:
+  - $ref: "../../comum/datas/DataHora.yaml"
+title: "Data de referência do tributo"

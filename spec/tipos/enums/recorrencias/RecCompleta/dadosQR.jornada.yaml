@@ -1,0 +1,6 @@
+type: "string"
+title: "Jornada de ativação"
+enum:
+  - "JORNADA_2"
+  - "JORNADA_3"
+  - "JORNADA_4"

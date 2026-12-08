@@ -4,20 +4,13 @@ description: "Parâmetros utilizados para a realização de uma consulta de loca
 required: ["inicio", "fim", "paginacao"]
 properties:
   inicio:
-    allOf:
-      - $ref: "../../../comum/consulta/schemas/Inicio.yaml"
-    example: "2020-01-01T00:00:00Z"
+    $ref: "../../../tipos/locations/cobranca/ParametrosConsultaPayloadLocation/inicio.yaml"
   fim:
-    allOf:
-      - $ref: "../../../comum/consulta/schemas/Fim.yaml"
-    example: "2020-12-01T17:00:00Z"
+    $ref: "../../../tipos/locations/cobranca/ParametrosConsultaPayloadLocation/fim.yaml"
   txIdPresente:
     type: "boolean"
     description: "Filtro pela existência de txid."
   tipoCob:
-    type: "string"
-    enum:
-      - "cob"
-      - "cobv"
+    $ref: "../../../tipos/enums/locations/cobranca/FiltroTipoCobrancaLocation.yaml"
   paginacao:
     $ref: "../../../comum/paginacao/schemas/Paginacao.yaml"

@@ -1,0 +1,4 @@
+type: "integer"
+title: "Página atual"
+description: "Número da página recuperada."
+minimum: 0

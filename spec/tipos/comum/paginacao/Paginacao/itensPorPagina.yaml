@@ -1,0 +1,4 @@
+type: "integer"
+title: "Itens por página"
+description: "Quantidade de registros retornado na página."
+minimum: 1

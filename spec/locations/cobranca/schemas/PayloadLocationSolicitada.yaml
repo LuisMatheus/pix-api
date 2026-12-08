@@ -4,8 +4,4 @@ description: "Identificador da localização do payload solicitada."
 required: ["tipoCob"]
 properties:
   tipoCob:
-    type: "string"
-    title: "Tipo da cobrança"
-    enum:
-      - "cob"
-      - "cobv"
+    $ref: "../../../tipos/enums/locations/cobranca/TipoCobrancaLocation.yaml"

@@ -12,11 +12,7 @@ post:
       headers:
         location:
           schema:
-            type: "string"
-            format: "uri"
-            title: "Identificador da location criada."
-            description: "Identificador da location criada."
-            example: "pix.example.com/api/loc/1234567"
+            $ref: "../../../tipos/locations/recorrencia/locrec/post.responses.201.headers.location.yaml"
       content:
         "application/json":
           schema:
@@ -34,12 +30,12 @@ get:
       name: "inicio"
       required: true
       schema:
-        $ref: "../../../comum/consulta/schemas/Inicio.yaml"
+        $ref: "../../../tipos/comum/consulta/Inicio.yaml"
     - in: "query"
       name: "fim"
       required: true
       schema:
-        $ref: "../../../comum/consulta/schemas/Fim.yaml"
+        $ref: "../../../tipos/comum/consulta/Fim.yaml"
     - name: "idRecPresente"
       in: "query"
       schema:

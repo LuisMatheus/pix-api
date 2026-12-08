@@ -1,0 +1,4 @@
+title: "Multa aplicada"
+description: "Multa aplicada à cobrança"
+allOf:
+  - $ref: "../../../../comum/valores/ValorDecimal.yaml"

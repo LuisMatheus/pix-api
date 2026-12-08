@@ -4,7 +4,4 @@ description: "Identificador da localização do payload solicitada."
 required: ["tipo"]
 properties:
   tipo:
-    type: "string"
-    title: "Tipo da cobrança"
-    enum:
-      - "rec"
+    $ref: "../../../tipos/enums/locations/recorrencia/PayloadLocationRecSolicitada/tipo.yaml"
