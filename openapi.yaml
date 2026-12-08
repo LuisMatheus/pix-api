@@ -8840,16 +8840,12 @@ components:
       required: ["inicio", "fim", "paginacao"]
       properties:
         inicio:
-          type: "string"
-          format: "date-time"
-          title: "Data de Início"
-          description: "Data inicial utilizada na consulta. Respeita RFC 3339."
+          allOf:
+            - $ref: "#/components/schemas/Inicio"
           example: "2020-04-01T00:00:00Z"
         fim:
-          type: "string"
-          format: "date-time"
-          title: "Data de Fim"
-          description: "Data de fim utilizada na consulta. Respeita RFC 3339."
+          allOf:
+            - $ref: "#/components/schemas/Fim"
           example: "2020-04-01T17:00:00Z"
         cpf:
           type: "string"
@@ -8883,16 +8879,12 @@ components:
       required: ["inicio", "fim", "paginacao"]
       properties:
         inicio:
-          type: "string"
-          format: "date-time"
-          title: "Data de Início"
-          description: "Data inicial utilizada na consulta. Respeita RFC 3339."
+          allOf:
+            - $ref: "#/components/schemas/Inicio"
           example: "2020-04-01T00:00:00Z"
         fim:
-          type: "string"
-          format: "date-time"
-          title: "Data de Fim"
-          description: "Data de fim utilizada na consulta. Respeita RFC 3339."
+          allOf:
+            - $ref: "#/components/schemas/Fim"
           example: "2020-04-01T17:00:00Z"
         cpf:
           type: "string"
@@ -8920,16 +8912,12 @@ components:
       required: ["inicio", "fim", "paginacao"]
       properties:
         inicio:
-          type: "string"
-          format: "date-time"
-          title: "Data de Início"
-          description: "Data inicial utilizada na consulta. Respeita RFC 3339."
+          allOf:
+            - $ref: "#/components/schemas/Inicio"
           example: "2020-04-01T00:00:00Z"
         fim:
-          type: "string"
-          format: "date-time"
-          title: "Data de Fim"
-          description: "Data de fim utilizada na consulta. Respeita RFC 3339."
+          allOf:
+            - $ref: "#/components/schemas/Fim"
           example: "2020-04-01T17:00:00Z"
         idRec:
           $ref: "#/components/schemas/RecId"
@@ -8962,16 +8950,12 @@ components:
       required: ["inicio", "fim", "paginacao"]
       properties:
         inicio:
-          type: "string"
-          format: "date-time"
-          title: "Data de Início"
-          description: "Data inicial utilizada na consulta. Respeita RFC 3339."
+          allOf:
+            - $ref: "#/components/schemas/Inicio"
           example: "2020-04-01T00:00:00Z"
         fim:
-          type: "string"
-          format: "date-time"
-          title: "Data de Fim"
-          description: "Data de fim utilizada na consulta. Respeita RFC 3339."
+          allOf:
+            - $ref: "#/components/schemas/Fim"
           example: "2020-04-01T17:00:00Z"
         paginacao:
           $ref: "#/components/schemas/Paginacao"
@@ -9701,16 +9685,12 @@ components:
       required: ["inicio", "fim", "paginacao"]
       properties:
         inicio:
-          type: "string"
-          format: "date-time"
-          title: "Data de Início"
-          description: "Data inicial utilizada na consulta. Respeita RFC 3339."
+          allOf:
+            - $ref: "#/components/schemas/Inicio"
           example: "2020-01-01T00:00:00Z"
         fim:
-          type: "string"
-          format: "date-time"
-          title: "Data de Fim"
-          description: "Data de fim utilizada na consulta. Respeita RFC 3339."
+          allOf:
+            - $ref: "#/components/schemas/Fim"
           example: "2020-12-01T17:00:00Z"
         txIdPresente:
           type: "boolean"
@@ -9729,16 +9709,12 @@ components:
       required: ["inicio", "fim", "paginacao"]
       properties:
         inicio:
-          type: "string"
-          format: "date-time"
-          title: "Data de Início"
-          description: "Data inicial utilizada na consulta. Respeita RFC 3339."
+          allOf:
+            - $ref: "#/components/schemas/Inicio"
           example: "2020-01-01T00:00:00Z"
         fim:
-          type: "string"
-          format: "date-time"
-          title: "Data de Fim"
-          description: "Data de fim utilizada na consulta. Respeita RFC 3339."
+          allOf:
+            - $ref: "#/components/schemas/Fim"
           example: "2020-12-01T17:00:00Z"
         idRecPresente:
           type: "boolean"
@@ -9784,16 +9760,12 @@ components:
       required: ["inicio", "fim", "paginacao"]
       properties:
         inicio:
-          type: "string"
-          format: "date-time"
-          title: "Data de Início"
-          description: "Data inicial utilizada na consulta. Respeita RFC 3339."
+          allOf:
+            - $ref: "#/components/schemas/Inicio"
           example: "2020-01-01T00:00:00Z"
         fim:
-          type: "string"
-          format: "date-time"
-          title: "Data de Fim"
-          description: "Data de fim utilizada na consulta. Respeita RFC 3339."
+          allOf:
+            - $ref: "#/components/schemas/Fim"
           example: "2020-12-01T17:00:00Z"
         txid:
           allOf:
@@ -9824,16 +9796,12 @@ components:
       description: "Parâmetros utilizados para a realização de uma consulta de Webhooks."
       properties:
         inicio:
-          type: "string"
-          format: "date-time"
-          title: "Data de Início"
-          description: "Data inicial utilizada na consulta. Respeita RFC 3339."
+          allOf:
+            - $ref: "#/components/schemas/Inicio"
           example: "2020-01-01T00:00:00Z"
         fim:
-          type: "string"
-          format: "date-time"
-          title: "Data de Fim"
-          description: "Data de fim utilizada na consulta. Respeita RFC 3339."
+          allOf:
+            - $ref: "#/components/schemas/Fim"
           example: "2020-12-01T17:00:00Z"
         paginacao:
           $ref: "#/components/schemas/Paginacao"
@@ -9982,12 +9950,12 @@ components:
       type: "string"
       format: "date-time"
       title: "Data de início"
-      description: "Filtra os registros cuja data de criação seja maior ou igual que a data de início. Respeita RFC 3339."
+      description: "Data e hora inicial do intervalo da consulta, inclusive. O filtro considera registros criados nesse instante ou depois dele. Formato RFC 3339."
     Fim:
       type: "string"
       format: "date-time"
       title: "Data de fim"
-      description: "Filtra os registros cuja data de criação seja menor ou igual que a data de fim. Respeita RFC 3339."
+      description: "Data e hora final do intervalo da consulta, inclusive. O filtro considera registros criados nesse instante ou antes dele. Formato RFC 3339."
   parameters:
     paginaAtual:
       in: "query"
