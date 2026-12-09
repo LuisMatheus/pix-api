@@ -3,13 +3,11 @@ import { generateKeyPairSync, sign, verify } from 'node:crypto';
 import { once } from 'node:events';
 import { createServer } from 'node:http';
 import { test } from 'node:test';
-import { auditRequestBodyExamples, loadContract, resolveComponent } from './contract.mjs';
+import { loadContract, resolveComponent } from './contract.mjs';
 import { requestCases } from './examples.mjs';
 
 const contract = loadContract();
 const fixtures = requestCases(contract);
-const bodyCases = fixtures.filter(example => example.isBodyExample && example.body.schema);
-const strict = process.env.PIX_EXEMPLOS_ESTRITOS === '1';
 const json = type => type === 'application/json' || type.endsWith('+json');
 const jose = 'application/jose';
 const { privateKey, publicKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
@@ -61,27 +59,6 @@ function prepare(example) {
   if (example.body) headers['Content-Type'] = example.body.type;
   return { path: query.size ? path + '?' + query : path, headers };
 }
-
-test('os callbacks enviam o conteúdo dos exemplos referenciados em spec/', () => {
-  for (const name of ['recWebhookNotification1', 'cobRWebhookNotification1']) {
-    const example = bodyCases.find(({ body }) => body.name === name);
-    assert.ok(example, `Exemplo de callback ausente: ${name}`);
-    assert.deepEqual(example.body.value, resolveComponent(contract, contract.components.examples[name]).value);
-  }
-});
-
-test('os corpos de requisição de spec/ respeitam seus schemas', async (t) => {
-  assert.ok(bodyCases.length, 'O contrato precisa ter exemplos de corpos com schema.');
-  const diagnostics = auditRequestBodyExamples(contract, bodyCases);
-  for (const [index, example] of bodyCases.entries()) {
-    await t.test(example.label, (bodyTest) => {
-      if (!diagnostics[index].size) return;
-      if (strict) assert.fail([...diagnostics[index]].join('\n'));
-      bodyTest.todo('Corpo de exemplo divergente do schema');
-      for (const issue of diagnostics[index]) bodyTest.diagnostic(issue);
-    });
-  }
-});
 
 test('transporte HTTP dos exemplos de spec/', async (t) => {
   assert.ok(fixtures.length, 'O contrato precisa ter exemplos de operação.');

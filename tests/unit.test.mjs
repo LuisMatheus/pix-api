@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { auditExamples, resolveComponent, responseExamples, specLocation } from './contract.mjs';
-import { associateProblems, exampleInventory } from './examples.mjs';
+import { auditExamples, auditRequestBodyExamples, resolveComponent, responseExamples, specLocation } from './contract.mjs';
+import { associateProblems, exampleInventory, requestBodyCases } from './examples.mjs';
 
 const { contract, problems } = auditExamples();
 const inventory = exampleInventory(contract);
 associateProblems(inventory, problems);
 const strict = process.env.PIX_EXEMPLOS_ESTRITOS === '1';
+const bodyCases = requestBodyCases(contract);
 
 for (const { pointer, problems } of inventory.values()) {
   test('Exemplo ' + pointer, (t) => {
@@ -19,6 +20,28 @@ for (const { pointer, problems } of inventory.values()) {
 }
 
 const { schemas, examples } = contract.components;
+
+test('os exemplos dos corpos de callbacks correspondem às referências de spec/', () => {
+  for (const name of ['recWebhookNotification1', 'cobRWebhookNotification1']) {
+    const example = bodyCases.find(({ body }) => body.name === name);
+    assert.ok(example, `Exemplo de callback ausente: ${name}`);
+    assert.deepEqual(example.body.value, resolveComponent(contract, examples[name]).value);
+  }
+});
+
+test('os exemplos dos corpos de requisição de spec/ respeitam seus schemas', async (t) => {
+  assert.ok(bodyCases.length, 'O contrato precisa ter exemplos de corpos com schema.');
+  const diagnostics = auditRequestBodyExamples(contract, bodyCases);
+  for (const [index, example] of bodyCases.entries()) {
+    await t.test(example.label, (bodyTest) => {
+      if (!diagnostics[index].size) return;
+      if (strict) assert.fail([...diagnostics[index]].join('\n'));
+      bodyTest.todo('Corpo de exemplo divergente do schema');
+      for (const issue of diagnostics[index]) bodyTest.diagnostic(issue);
+    });
+  }
+});
+
 const pixSchema = schemas.Pix;
 const idSchema = resolveComponent(contract, pixSchema.properties.endToEndId);
 const valorPix = pixSchema.properties.valor.allOf[0];

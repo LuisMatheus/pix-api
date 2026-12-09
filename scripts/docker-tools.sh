@@ -36,7 +36,7 @@ O comando bundle grava o arquivo openapi.yaml na raiz do projeto.
 A prévia gera a página dentro do container. Encerre com Ctrl+C.
 O relatório JSON de lint é removido junto com o container.
 O changelog requer Git no host e acesso ao GitHub para baixar o oasdiff.
-PIX_EXEMPLOS_ESTRITOS=1 faz divergências de schema reprovarem os testes.
+PIX_EXEMPLOS_ESTRITOS=1 faz divergências de schema reprovarem os testes unitários.
 EOF
     exit 0
 fi
