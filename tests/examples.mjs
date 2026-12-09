@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { resolveComponent } from './contract.mjs';
+import { formatExampleProblem, resolveComponent } from './contract.mjs';
 
 const hasExample = item => Object.hasOwn(item, 'example');
 const methods = ['get', 'put', 'post', 'delete', 'options', 'head', 'patch', 'trace'];
@@ -50,7 +50,7 @@ export function associateProblems(inventory, problems) {
     let pointer = location;
     while (pointer && !inventory.has(pointer)) pointer = pointer.slice(0, pointer.lastIndexOf('/'));
     assert.ok(pointer, 'Diagnóstico sem exemplo: ' + location + ' — ' + problem.message);
-    inventory.get(pointer).problems.add(location + ' — ' + problem.message);
+    inventory.get(pointer).problems.add(formatExampleProblem(location, location.slice(pointer.length), problem.message));
   }
 }
 
@@ -61,17 +61,60 @@ function directExamples(contract, entry) {
   return schema && hasExample(schema) ? [{ name: 'schema.example', value: schema.example }] : [];
 }
 
-function mediaExamples(contract, content = {}, usePropertyExamples = false) {
+function mediaExamples(contract, content = {}) {
   return Object.entries(content).flatMap(([type, media]) => {
-    let examples = directExamples(contract, media);
-    if (!examples.length && usePropertyExamples) {
-      const schema = media.schema && resolveComponent(contract, media.schema);
-      // Some callback bodies only show an example for one property of their envelope.
-      examples = Object.entries(schema?.properties ?? {}).flatMap(([name, property]) =>
-        hasExample(property) ? [{ name: name + '.example', value: { [name]: property.example } }] : []);
-    }
-    return examples.map(example => ({ ...example, type }));
+    return directExamples(contract, media).map(example => ({ ...example, type }));
   });
+}
+
+const exemplosDeNotificacao = {
+  '#/components/requestBodies/WebhookCobBody': ['cobs', 'cobResponse2'],
+  '#/components/requestBodies/WebhookCobVBody': ['cobsv', 'cobResponse4'],
+};
+
+function requestBodyExamples(contract, entry, label) {
+  const body = resolveComponent(contract, entry);
+  const fixtures = Object.entries(body.content ?? {}).flatMap(([type, media]) => {
+    const mediaPointer = entry.$ref && child(entry.$ref + '/content', type);
+    const schemaPointer = media.schema?.$ref ?? (mediaPointer && mediaPointer + '/schema');
+    let examples = directExamples(contract, media).map(example => {
+      const value = example.value;
+      const isReference = value && typeof value === 'object' && Object.keys(value).length === 1;
+      const match = isReference && /^(#\/components\/examples\/[^/]+)\/value$/.exec(value.$ref);
+      if (match) {
+        const [sourcePointer, ref] = match;
+        const [resolved] = namedExamples(contract, { [ref.split('/').at(-1)]: { $ref: ref } });
+        return { ...resolved, sourcePointer };
+      }
+      if (media.examples) {
+        const ref = media.examples[example.name].$ref;
+        const pointer = ref ?? (mediaPointer && child(mediaPointer + '/examples', example.name));
+        return { ...example, sourcePointer: pointer && pointer + '/value' };
+      }
+      const pointer = hasExample(media) ? mediaPointer : schemaPointer;
+      return { ...example, sourcePointer: pointer && pointer + '/example' };
+    });
+    if (!examples.length && media.schema) {
+      const schema = resolveComponent(contract, media.schema);
+      const properties = Object.entries(schema.properties ?? {}).flatMap(([name, entry]) => {
+        const property = resolveComponent(contract, entry);
+        return hasExample(property) ? [[name, property.example]] : [];
+      });
+      if (properties.length) {
+        examples = [{ name: 'properties.example', value: Object.fromEntries(properties), sourcePointer: schemaPointer }];
+      }
+    }
+    if (!examples.length && Object.hasOwn(exemplosDeNotificacao, entry.$ref)) {
+      const [field, name] = exemplosDeNotificacao[entry.$ref];
+      const [example] = namedExamples(contract, { [name]: contract.components.examples[name] });
+      const sourcePointer = child('#/components/examples', name) + '/value';
+      examples = [{ name, value: { [field]: [example.value] }, sourcePointer, wrapper: '/' + field + '/0' }];
+    }
+    assert.ok(examples.length, `Corpo sem exemplo em spec/: ${label} (${type})`);
+    return examples.map(example => ({ ...example, type, schema: media.schema }));
+  });
+  assert.ok(fixtures.length, 'Corpo sem tipo de mídia em spec/: ' + label);
+  return fixtures;
 }
 
 export function requestCases(contract) {
@@ -88,8 +131,7 @@ export function requestCases(contract) {
         parameters.set(param.in + ':' + param.name, param);
       }
 
-      const body = operation.requestBody && resolveComponent(contract, operation.requestBody);
-      const fixtures = mediaExamples(contract, body?.content, Boolean(parent));
+      const fixtures = operation.requestBody ? requestBodyExamples(contract, operation.requestBody, label) : [];
       const responses = Object.entries(operation.responses).map(([status, entry]) =>
         [status, resolveComponent(contract, entry)]);
       const firstSuccess = responses.find(([status]) => /^2[0-9]{2}$/.test(status));
@@ -101,7 +143,7 @@ export function requestCases(contract) {
       }
 
       for (const body of fixtures) {
-        add('requisição ' + body.type + ' ' + body.name, { body, status: Number(success) });
+        add('requisição ' + body.type + ' ' + body.name, { body, isBodyExample: true, status: Number(success) });
       }
 
       for (const param of parameters.values()) {

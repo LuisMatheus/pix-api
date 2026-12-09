@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { auditExamples, resolveComponent, responseExamples } from './contract.mjs';
+import { auditExamples, resolveComponent, responseExamples, specLocation } from './contract.mjs';
 import { associateProblems, exampleInventory } from './examples.mjs';
 
 const { contract, problems } = auditExamples();
@@ -105,7 +105,7 @@ test('o padrão de CPF aceita os dígitos do exemplo de cobrança', (t) => {
   if (!strict && expressao === '/^\\d{11}$/') {
     t.todo('O padrão oficial de CPF contém barras delimitadoras.');
   }
-  assert.match(cpf, pattern);
+  assert.match(cpf, pattern, `${specLocation(referencia.$ref + '/pattern')} — o padrão ${expressao} rejeita o CPF de 11 dígitos.`);
   assert.doesNotMatch(cpf.slice(1), pattern);
   assert.doesNotMatch(`${cpf}0`, pattern);
   assert.doesNotMatch(`${cpf.slice(0, -1)}A`, pattern);

@@ -9,9 +9,9 @@
   "scripts": {
     "bundle": "node scripts/bundle.mjs",
     "check:bundle": "node scripts/check-bundle.mjs",
-    "test": "node --test tests/*.test.mjs",
-    "test:unit": "node --test tests/bundle.test.mjs tests/redoc.test.mjs tests/unit.test.mjs",
-    "test:request": "node --test tests/request.test.mjs",
+    "test": "node --test --test-reporter=./tests/reporter.mjs tests/*.test.mjs",
+    "test:unit": "node --test --test-reporter=./tests/reporter.mjs tests/bundle.test.mjs tests/redoc.test.mjs tests/unit.test.mjs",
+    "test:request": "node --test --test-reporter=./tests/reporter.mjs tests/request.test.mjs",
     "lint": "mkdir -p reports && redocly lint openapi.yaml --format json --max-problems 10000 > reports/lint.json",
     "lint:full": "redocly lint openapi.yaml --max-problems 10000",
     "lint:structure": "redocly lint openapi.yaml --config redocly-estrutura.yaml",
