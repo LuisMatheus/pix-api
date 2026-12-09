@@ -1,5 +1,5 @@
-import { mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
-import { dirname, isAbsolute, relative, resolve, sep } from 'node:path';
+import { globSync, mkdtempSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { basename, dirname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { isMap, isScalar, isSeq, parseDocument, stringify, visit } from 'yaml';
 
@@ -31,6 +31,50 @@ function specFile(root, source, ref) {
     throw new Error(`${source}: referência fora de spec/: ${ref}`);
   }
   return target;
+}
+
+function attributeDocumentation(root) {
+  const annotations = new Map();
+  const catalogs = globSync(['base/documentacao.yaml', '**/atributos/documentacao.yaml'], { cwd: root });
+  for (const path of catalogs.sort()) {
+    const file = resolve(root, path);
+    const directory = dirname(file);
+    const { contents } = readYaml(file).document;
+    if (!isMap(contents)) throw new Error(`${file}: esperado um mapa de caminhos de atributos.`);
+
+    for (const { key, value } of contents.items) {
+      const name = key?.value;
+      const entry = `${file} [${name}]`;
+      if (typeof name !== 'string') throw new Error(`${entry}: o caminho do atributo precisa ser texto.`);
+      const target = specFile(directory, file, name);
+      if (relative(directory, target).split(sep).join('/') !== name
+          || !name.endsWith('.yaml') || basename(target) === 'documentacao.yaml') {
+        throw new Error(`${entry}: informe o caminho relativo de uma definição YAML.`);
+      }
+      if (!statSync(target, { throwIfNoEntry: false })?.isFile()) {
+        throw new Error(`${entry}: definição de atributo inexistente.`);
+      }
+      if (annotations.has(target)) throw new Error(`${entry}: atributo documentado em mais de um catálogo.`);
+
+      const definition = readYaml(target).document.contents;
+      if (!isMap(definition) || definition.has('$ref')) {
+        throw new Error(`${entry}: a definição precisa ser um schema, sem $ref na raiz.`);
+      }
+      if (!isMap(value) || !value.items.length) throw new Error(`${entry}: esperado um mapa com title ou description.`);
+      for (const { key: field, value: text } of value.items) {
+        const fieldName = field?.value;
+        if (fieldName !== 'title' && fieldName !== 'description') {
+          throw new Error(`${entry}: campo não permitido no catálogo: ${fieldName}.`);
+        }
+        if (!isScalar(text) || typeof text.value !== 'string') {
+          throw new Error(`${entry}: ${fieldName} precisa ser texto.`);
+        }
+        if (definition.has(fieldName)) throw new Error(`${entry}: ${fieldName} também está definido no atributo.`);
+      }
+      annotations.set(target, value.toJSON());
+    }
+  }
+  return annotations;
 }
 
 function moduleTarget(root, source, ref) {
@@ -180,6 +224,7 @@ function materializarExemplos(text) {
 export function bundle(root = specRoot) {
   const entry = resolve(root, 'openapi.yaml');
   const { text, document } = readYaml(entry);
+  const annotations = attributeDocumentation(root);
   const modules = publicEntries(document).map(({ pointer, key, value }) => {
     const ref = isMap(value) && value.items.length === 1 && value.get('$ref', true);
     if (value?.flow || !isScalar(ref) || typeof ref.value !== 'string') {
@@ -234,7 +279,13 @@ export function bundle(root = specRoot) {
       };
     });
     const rendered = replaceRanges(fragment, refs);
-    return rendered.endsWith('\n') ? rendered : rendered + '\n';
+    const content = rendered.endsWith('\n') ? rendered : rendered + '\n';
+    const docs = !module.fragment && annotations.get(file);
+    if (!docs) return content;
+    if (node.contents.flow || node.directives?.docEnd) {
+      return stringify({ ...parseDocument(content).toJSON(), ...docs }, { lineWidth: 0 });
+    }
+    return content + stringify(docs, { lineWidth: 0 });
   }
 
   const edits = modules.map(({ pointer, target, key, ref }) => {

@@ -1,4 +1,3 @@
 allOf:
   - $ref: "../../../../base/datas/DataHoraCriacao.yaml"
-description: "Data e hora em que a location foi criada. Respeita RFC 3339."
 readOnly: true

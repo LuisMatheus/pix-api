@@ -1,4 +1,2 @@
 allOf:
   - $ref: "../../../../base/valores/ValorDecimal.yaml"
-title: "Valor do desconto absoluto"
-description: "Desconto em valor absoluto ou percentual por dia, útil ou corrido, conforme valor.desconto.modalidade"

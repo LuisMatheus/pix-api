@@ -1,0 +1,74 @@
+enums/CobRAtualizacao.atualizacao.status.yaml:
+  title: Status da cobrança
+  description: Status da cobrança.
+enums/CobRAtualizacao.encerramento.cancelamento.codigo.yaml:
+  title: Código do cancelamento
+  description: Código do cancelamento. Corresponde ao código de cancelamento presente no catálogo de mensagens.
+enums/CobRAtualizacao.encerramento.cancelamento.solicitante.yaml:
+  title: Solicitante do cancelamento
+enums/CobRAtualizacao.encerramento.rejeicao.codigo.yaml:
+  title: Código da rejeição
+  description: |
+    Código da rejeição. Corresponde ao código de rejeição presente no catálogo de mensagens. 
+
+    Os códigos: `AB10`, `AC06`, `AM02`, `DS27`, `DTNT`, `FBRD`, `IRNT`, `NIEC`, `NIPA`, `QUNT` e `RC09` estão em desuso.
+enums/CobRConfiguracao.politicaRetentativa.yaml:
+  title: Política de retentativa da cobrança recorrente
+enums/CobRStatus.status.yaml:
+  title: Status do registro da cobrança
+enums/CobRStatusRevisada.status.yaml:
+  title: Status do registro da cobrança
+enums/CobRTentativas.tentativas.rejeicao.codigo.yaml:
+  title: Código da rejeição da tentativa
+  description: |
+    Código da rejeição da tentativa. Corresponde ao código de rejeição presente no catálogo de mensagens. 
+
+    Os códigos de rejeição da tentativa `AC05`,`AM09`,`CRNC`, `DENC`,`DTED`, `FCD2`, `GRER`, `MIDI`, `MSUC`, `NITX` e `UDEI` causam a rejeição da cobrança recorrente correspondente.
+
+    Os códigos de rejeição da tentativa `DS27`, `FBRD` e `RC09` estão em desuso.
+enums/CobRTentativas.tentativas.tipo.yaml:
+  title: Tipo da Tentativa
+  description: Tipo da tentativa da cobrança.
+enums/DevolucaoNaturezaPixAutomatico.yaml:
+  title: Natureza da Devolução
+  description: |
+    Indica qual é a natureza da devolução. Uma devolução pode ser relacionada a um Pix comum (com códigos possíveis: `MD06` e `FR01` da pacs.004 e `REFU` da pacs.008). Na ausência deste campo a natureza deve ser interpretada como 
+    sendo de um Pix comum (`ORIGINAL`).
+
+    As naturezas são assim definidas:
+      - `ORIGINAL`: quando a devolução é solicitada pelo usuário recebedor e se refere a um Pix comum (`MD06`);
+      - `MED_FRAUDE`: quando a devolução ocorre no âmbito do MED (Mecanismo Especial de Devolução) por fundada suspeita de fraude e se refere a um Pix comum (`FR01`).
+      - `MED_PIX_AUTOMATICO` (em desuso - será removido na próxima major release): reembolso total ou parcial ao participante do usuário pagador no âmbito do MED (Mecanismo Especial de Devolução) para o Pix Automático pela utilização de recursos próprios para ressarcimento do usuário pagador.(`REFU`);
+
+    Os valores de devoluções são sempre limitados aos valores máximos a seguir:
+    - Pix comum: o valor da devolução é limitado ao `valor` do próprio Pix (a natureza nesse caso pode ser: ORIGINAL, MED_PIX_AUTOMATICO ou MED_FRAUDE);
+enums/StatusTentativaCobranca.yaml:
+  title: Status da Tentativa
+  description: Status da tentativa da cobrança.
+herdados/CobRAtualizacao.atualizacao.data.yaml:
+  description: Data e hora do registro de status atualizado. Respeita RFC 3339.
+herdados/CobRBase.calendario.dataDeVencimento.yaml:
+  title: Data de vencimento da cobrança
+  description: Trata-se de uma data, no formato `YYYY-MM-DD`, segundo ISO 8601. É a data de vencimento da cobrança.
+herdados/CobRTentativas.tentativas.atualizacao.data.yaml:
+  description: Data e hora do registro de status atualizado. Respeita RFC 3339.
+herdados/CobRTentativas.tentativas.dataLiquidacao.yaml:
+  description: Data prevista para liquidação da cobrança. Trata-se de uma data, no formato `YYYY-MM-DD`, segundo ISO 8601.
+herdados/CriacaoCobR.yaml:
+  title: Data de criação da cobrança
+  description: Trata-se de uma data, no formato `YYYY-MM-DD`, segundo ISO 8601. É a data de criação da cobrança.
+locais/CobRAtualizacao.encerramento.cancelamento.descricao.yaml:
+  title: Descricao do cancelamento
+  description: Descricao da causa do cancelamento
+locais/CobRAtualizacao.encerramento.rejeicao.descricao.yaml:
+  title: Descricao da rejeição
+  description: Descricao da causa da rejeição
+locais/CobRBase.infoAdicional.yaml:
+  title: Informações adicionais da fatura.
+  description: Informações adicionais da fatura.
+locais/CobRTentativas.tentativas.rejeicao.descricao.yaml:
+  title: Descricao da rejeição
+  description: Descricao da causa da rejeição
+locais/StatusConsultaCobrancaRecorrente.yaml:
+  title: Status do registro da cobrança
+  description: Filtro pelo status das cobranças.

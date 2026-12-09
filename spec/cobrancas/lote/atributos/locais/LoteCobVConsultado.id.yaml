@@ -1,3 +1,2 @@
 type: "integer"
 format: "int64"
-title: "Identificador do lote em formato numérico."

@@ -1,4 +1,2 @@
 allOf:
   - $ref: "../../../../base/bancario/Conta.yaml"
-title: "Conta Corrente"
-description: "Número da conta do usuário."

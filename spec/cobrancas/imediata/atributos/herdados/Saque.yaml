@@ -1,7 +1,5 @@
 type: "object"
-title: "Saque"
 required: ["valor", "modalidadeAgente", "prestadorDoServicoDeSaque"]
-description: "Informações relacionadas ao saque"
 properties:
   valor:
     $ref: "./ValorSaque.yaml"

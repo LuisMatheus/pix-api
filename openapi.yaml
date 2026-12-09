@@ -1424,9 +1424,9 @@ paths:
               schema:
                 type: "string"
                 format: "uri"
-                title: "Identificador da location criada."
-                description: "Identificador da location criada."
                 example: "pix.example.com/api/loc/1234567"
+                title: Identificador da location criada.
+                description: Identificador da location criada.
           content:
             "application/json":
               schema:
@@ -1571,9 +1571,9 @@ paths:
               schema:
                 type: "string"
                 format: "uri"
-                title: "Identificador da location criada."
-                description: "Identificador da location criada."
                 example: "pix.example.com/api/loc/1234567"
+                title: Identificador da location criada.
+                description: Identificador da location criada.
           content:
             "application/json":
               schema:
@@ -5414,7 +5414,7 @@ components:
             properties:
               descricao:
                 type: "string"
-                title: "Descrição do lote"
+                title: Descrição do lote
               cobsv:
                 type: "array"
                 items:
@@ -5437,7 +5437,7 @@ components:
             properties:
               descricao:
                 type: "string"
-                title: "Descrição do lote"
+                title: Descrição do lote
               cobsv:
                 type: "array"
                 items:
@@ -5679,7 +5679,8 @@ components:
       pattern: '\d{1,10}\.\d{2}'
     TxId:
       type: "string"
-      title: "Id da Transação"
+      pattern: "[a-zA-Z0-9]{26,35}"
+      title: Id da Transação
       description: |
         # Identificador da transação
 
@@ -5698,22 +5699,25 @@ components:
         O txid é criado exclusivamente pelo usuário recebedor e está sob sua responsabilidade.
         O txid, no contexto de representação de uma cobrança, é único por CPF/CNPJ do usuário recebedor. Cabe ao 
         PSP recebedor validar essa regra na API Pix.
-      pattern: "[a-zA-Z0-9]{26,35}"
     EndToEndId:
       type: "string"
-      title: "Id fim a fim da transação"
-      description: "EndToEndIdentification que transita na PACS002, PACS004 e PACS008"
       pattern: "[a-zA-Z0-9]{32}"
       minLength: 32
       maxLength: 32
+      title: Id fim a fim da transação
+      description: EndToEndIdentification que transita na PACS002, PACS004 e PACS008
     DevolucaoId:
       type: "string"
-      title: "Id da Devolução"
-      description: "Id gerado pelo cliente para representar unicamente uma devolução."
       pattern: "[a-zA-Z0-9]{1,35}"
+      title: Id da Devolução
+      description: Id gerado pelo cliente para representar unicamente uma devolução.
     DevolucaoSolicitadaNatureza:
       type: "string"
-      title: "Natureza da Devolução Solicitada"
+
+      enum:
+        - "ORIGINAL"
+        - "RETIRADA"
+      title: Natureza da Devolução Solicitada
       description: |
         Indica qual é a natureza da devolução solicitada. Uma solicitação de devolução pelo usuário recebedor pode ser relacionada a um Pix
          comum (com código: `MD06` da pacs.004), ou a um Pix de Saque ou Troco (com códigos possíveis: `MD06` e `SL02` da pacs.004). Na ausência 
@@ -5729,13 +5733,16 @@ components:
         - Pix Troco: o valor da devolução é limitado ao valor relativo à compra ou ao troco:
           - Quando a devolução for referente à compra, o valor limita-se ao valor da compra (a natureza nesse caso deve ser ORIGINAL); e
           - Quando a devolução for referente ao troco, o valor limita-se ao valor do troco (a natureza nesse caso deve ser RETIRADA).
+    DevolucaoNatureza:
+      type: "string"
 
       enum:
         - "ORIGINAL"
         - "RETIRADA"
-    DevolucaoNatureza:
-      type: "string"
-      title: "Natureza da Devolução"
+        - "MED_OPERACIONAL"
+        - "MED_FRAUDE"
+        - "MED_PIX_AUTOMATICO"
+      title: Natureza da Devolução
       description: |
         Indica qual é a natureza da devolução. Uma devolução pode ser relacionada a um Pix comum (com códigos possíveis: `MD06`, `BE08` e `FR01` da pacs.004 e `REFU` da pacs.008), 
         ou a um Pix de Saque ou Troco (com códigos possíveis:  `MD06` e `SL02` da pacs.004). Na ausência deste campo a natureza deve ser interpretada como 
@@ -5754,16 +5761,14 @@ components:
         - Pix Troco: o valor da devolução é limitado ao valor relativo à compra ou ao troco:
           - Quando a devolução for referente à compra, o valor limita-se ao valor da compra (a natureza nesse caso deve ser ORIGINAL); e
           - Quando a devolução for referente ao troco, o valor limita-se ao valor do troco (a natureza nesse caso deve ser RETIRADA).
+    DevolucaoNaturezaPixAutomatico:
+      type: "string"
 
       enum:
         - "ORIGINAL"
-        - "RETIRADA"
-        - "MED_OPERACIONAL"
-        - "MED_FRAUDE"
         - "MED_PIX_AUTOMATICO"
-    DevolucaoNaturezaPixAutomatico:
-      type: "string"
-      title: "Natureza da Devolução"
+        - "MED_FRAUDE"        
+      title: Natureza da Devolução
       description: |
         Indica qual é a natureza da devolução. Uma devolução pode ser relacionada a um Pix comum (com códigos possíveis: `MD06` e `FR01` da pacs.004 e `REFU` da pacs.008). Na ausência deste campo a natureza deve ser interpretada como 
         sendo de um Pix comum (`ORIGINAL`).
@@ -5775,26 +5780,22 @@ components:
 
         Os valores de devoluções são sempre limitados aos valores máximos a seguir:
         - Pix comum: o valor da devolução é limitado ao `valor` do próprio Pix (a natureza nesse caso pode ser: ORIGINAL, MED_PIX_AUTOMATICO ou MED_FRAUDE);
-
-      enum:
-        - "ORIGINAL"
-        - "MED_PIX_AUTOMATICO"
-        - "MED_FRAUDE"        
     PayloadLocationId:
       type: "integer"
       format: "int64"
-      title: "Id da location"
-      description: "Identificador da location a ser informada na criação da cobrança ."
       readOnly: true
+      title: Id da location
+      description: Identificador da location a ser informada na criação da cobrança .
     PayloadLocationRecId:
       type: "integer"
       format: "int64"
-      title: "Id da location"
-      description: "Identificador da location a ser informada na criação de uma recorrência ."
+      title: Id da location
+      description: Identificador da location a ser informada na criação de uma recorrência .
     Revisao:
       type: "integer"
       format: "int32"
-      title: "Revisão"
+      readOnly: true
+      title: Revisão
       description: |
         # O campo `revisao`
 
@@ -5809,11 +5810,10 @@ components:
         O campo `loc` não ocasiona uma alteração na cobrança em si.
         Não é necessário armazenar histórico das alterações do campo `loc` para uma determinada cobrança.
         Para os outros campos da cobrança, registra-se histórico.
-      readOnly: true
     ChavePix:
       type: "string"
-      title: "Chave DICT do recebedor"
       maxLength: 77
+      title: Chave DICT do recebedor
     ChavePixCobranca:
       allOf:
         - $ref: "#/components/schemas/ChavePix"
@@ -5824,21 +5824,21 @@ components:
         * Os tipos de chave podem ser: telefone, e-mail, cpf/cnpj ou EVP.
         * O formato das chaves pode ser encontrado na seção "Formatação das chaves do DICT no BR Code" do [Manual de Padrões para iniciação do Pix](https://www.bcb.gov.br/estabilidadefinanceira/pix).
     CodigoMunicipio:
-      title: "Código do município"
       type: "string"
       pattern: "/^\\d{7}$/"
+      title: Código do município
     EmailUsuario:
       type: "string"
-      title: "Email"
-      description: "Email do usuário."
+      title: Email
+      description: Email do usuário.
     IspbParticipante:
       type: "string"
       pattern: "^[0-9A-Z]{8}$"
     NomeUsuario:
       type: "string"
-      title: "Nome"
-      description: "Nome do usuário."
       maxLength: 200
+      title: Nome
+      description: Nome do usuário.
     PessoaFisica:
       type: "object"
       required: ["cpf", "nome"]
@@ -5847,8 +5847,8 @@ components:
         cpf:
           allOf:
             - $ref: "#/components/schemas/IdentificadorCPF"
-          title: "CPF"
-          description: "CPF do usuário."
+          title: CPF
+          description: CPF do usuário.
         nome:
           $ref: "#/components/schemas/NomeUsuario"
     PessoaJuridica:
@@ -5859,15 +5859,15 @@ components:
         cnpj:
           allOf:
             - $ref: "#/components/schemas/IdentificadorCNPJ"
-          title: "CNPJ"
-          description: "CNPJ do usuário."
+          title: CNPJ
+          description: CNPJ do usuário.
         nome:
           $ref: "#/components/schemas/NomeUsuario"
     NomeUsuarioRecorrencia:
       type: "string"
-      title: "Nome"
-      description: "Nome do usuário."
       maxLength: 140
+      title: Nome
+      description: Nome do usuário.
     PessoaFisicaRecorrencia:
       type: "object"
       required: ["cpf", "nome"]
@@ -5876,8 +5876,8 @@ components:
         cpf:
           allOf:
             - $ref: "#/components/schemas/IdentificadorCPF"
-          title: "CPF"
-          description: "CPF do usuário."
+          title: CPF
+          description: CPF do usuário.
         nome:
           $ref: "#/components/schemas/NomeUsuarioRecorrencia"
     PessoaJuridicaRecorrencia:
@@ -5888,8 +5888,8 @@ components:
         cnpj:
           allOf:
             - $ref: "#/components/schemas/IdentificadorCNPJ"
-          title: "CNPJ"
-          description: "CNPJ do usuário."
+          title: CNPJ
+          description: CNPJ do usuário.
         nome:
           $ref: "#/components/schemas/NomeUsuarioRecorrencia"
     IdentificadorCPF:
@@ -5903,8 +5903,8 @@ components:
         cpf:
           allOf:
             - $ref: "#/components/schemas/IdentificadorCPF"
-          title: "CPF"
-          description: "CPF do usuário."
+          title: CPF
+          description: CPF do usuário.
     IdentificadorCNPJ:
       type: "string"
       pattern: "^[0-9A-Z]{14}$"
@@ -5916,31 +5916,31 @@ components:
         cnpj:
           allOf:
             - $ref: "#/components/schemas/IdentificadorCNPJ"
-          title: "CNPJ"
-          description: "CNPJ do usuário."
+          title: CNPJ
+          description: CNPJ do usuário.
     DadosComplementaresPessoa:
       type: "object"
       properties:
         logradouro:
           type: "string"
-          title: "Logradouro"
-          description: "Logradouro do usuário."
           maxLength: 200
+          title: Logradouro
+          description: Logradouro do usuário.
         cidade:
           type: "string"
-          title: "Cidade"
-          description: "Cidade do usuário."
           maxLength: 200
+          title: Cidade
+          description: Cidade do usuário.
         uf:
           type: "string"
-          title: "UF"
-          description: "UF do usuário."
           maxLength: 2
+          title: UF
+          description: UF do usuário.
         cep:
           type: "string"
-          title: "CEP"
-          description: "CEP do usuário."
           maxLength: 8
+          title: CEP
+          description: CEP do usuário.
     DadosDevedor:
       type: "object"
       properties:
@@ -5980,9 +5980,9 @@ components:
                   properties:
                     nomeFantasia:
                       type: "string"
-                      title: "Nome fantasia"
-                      description: "Nome fantasia."
                       maxLength: 200
+                      title: Nome fantasia
+                      description: Nome fantasia.
           allOf:
             - required: ["logradouro", "cidade", "uf", "cep"]
             - $ref: "#/components/schemas/DadosComplementaresPessoa"
@@ -5994,19 +5994,19 @@ components:
           allOf:
             - type: "string"
               maxLength: 20
-          title: "Conta do Usuário Pagador"
-          description: "Número da conta do usuário pagador."
+          title: Conta do Usuário Pagador
+          description: Número da conta do usuário pagador.
         ispbParticipante:
           allOf:
             - $ref: "#/components/schemas/IspbParticipante"
-          title: "ISPB do usuário pagador."
-          description: "ISPB do usuário pagador."
+          title: ISPB do usuário pagador.
+          description: ISPB do usuário pagador.
         agencia:
           allOf:
             - type: "string"
               maxLength: 4
-          title: "Agência do Usuário Pagador"
-          description: "Número da agência do usuário pagador."
+          title: Agência do Usuário Pagador
+          description: Número da agência do usuário pagador.
     DadosBancariosRecebedor:
       type: "object"
       required: ["conta", "tipoConta"]
@@ -6015,20 +6015,20 @@ components:
           allOf:
             - type: "string"
               maxLength: 20
-          description: "Número da conta do usuário recebedor."
+          description: Número da conta do usuário recebedor.
         tipoConta:
           type: "string"
-          title: "Tipo da conta do usuário recebedor"
-          description: "Tipo da conta do usuário recebedor."
           enum:
             - "CORRENTE"
             - "POUPANCA"
             - "PAGAMENTO"
+          title: Tipo da conta do usuário recebedor
+          description: Tipo da conta do usuário recebedor.
         agencia:
           allOf:
             - type: "string"
               maxLength: 4
-          description: "Número da agência do usuário recebedor."
+          description: Número da agência do usuário recebedor.
     DadosPagadorRec:
       type: "object"
       title: "Dados do Pagador"
@@ -6041,8 +6041,8 @@ components:
                 ispbParticipante:
                   allOf:
                     - $ref: "#/components/schemas/IspbParticipante"
-                  title: "ISPB do PSP pagador."
-                  description: "ISPB do PSP pagador."
+                  title: ISPB do PSP pagador.
+                  description: ISPB do PSP pagador.
             - type: "object"
               properties:
                 codMun:
@@ -6074,13 +6074,13 @@ components:
         cnpj:
           allOf:
             - $ref: "#/components/schemas/IdentificadorCNPJ"
-          title: "CNPJ"
-          description: "Filtro pelo CNPJ do devedor. Não pode ser utilizado ao mesmo tempo que o CPF."
+          title: CNPJ
+          description: Filtro pelo CNPJ do devedor. Não pode ser utilizado ao mesmo tempo que o CPF.
         criacao:
           allOf:
             - $ref: "#/components/schemas/DataHoraCriacao"
-          description: "Data e hora em que o webhook foi cadastrado. Respeita RFC 3339."
           readOnly: true
+          description: Data e hora em que o webhook foi cadastrado. Respeita RFC 3339.
     WebhookRecBase:
       type: "object"
       required: ["webhookUrl"]
@@ -6088,9 +6088,9 @@ components:
       properties:
         webhookUrl:
           type: "string"
-          title: "URL Webhook"
           format: uri
           example: https://pix.example.com/api/webhookrec/
+          title: URL Webhook
     WebhookRecCompleto:
       type: "object"
       required: ["webhookUrl"]
@@ -6098,14 +6098,14 @@ components:
       properties:
         webhookUrl:
           type: "string"
-          title: "URL Webhook"
           format: uri
           example: https://pix.example.com/api/webhookrec/
+          title: URL Webhook
         criacao:
           allOf:
             - $ref: "#/components/schemas/DataHoraCriacao"
-          description: "Data e hora em que o webhook foi cadastrado. Respeita RFC 3339."
           readOnly: true
+          description: Data e hora em que o webhook foi cadastrado. Respeita RFC 3339.
     WebhookCobRCompleto:
       type: "object"
       required: ["webhookUrl"]
@@ -6113,14 +6113,14 @@ components:
       properties:
         webhookUrl:
           type: "string"
-          title: "URL Webhook"
           format: uri
           example: https://pix.example.com/api/webhookrec/
+          title: URL Webhook
         criacao:
           allOf:
             - $ref: "#/components/schemas/DataHoraCriacao"
-          description: "Data e hora em que o webhook foi cadastrado. Respeita RFC 3339."
           readOnly: true
+          description: Data e hora em que o webhook foi cadastrado. Respeita RFC 3339.
     WebhookCobCompleto:
       type: "object"
       required: ["webhookUrl"]
@@ -6128,14 +6128,14 @@ components:
       properties:
         webhookUrl:
           type: "string"
-          title: "URL Webhook"
           format: uri
           example: https://pix.example.com/api/webhookcob/
+          title: URL Webhook
         criacao:
           allOf:
             - $ref: "#/components/schemas/DataHoraCriacao"
-          description: "Data e hora em que o webhook foi cadastrado. Respeita RFC 3339."
           readOnly: true
+          description: Data e hora em que o webhook foi cadastrado. Respeita RFC 3339.
     WebhookCobVSolicitado:
       type: "object"
       required: ["webhookUrl"]
@@ -6143,14 +6143,14 @@ components:
       properties:
         webhookUrl:
           type: "string"
-          title: "URL Webhook"
           format: uri
           example: https://pix.example.com/api/webhookcobv/
+          title: URL Webhook
         criacao:
           allOf:
             - $ref: "#/components/schemas/DataHoraCriacao"
-          description: "Data e hora em que o webhook foi cadastrado. Respeita RFC 3339."
           readOnly: true
+          description: Data e hora em que o webhook foi cadastrado. Respeita RFC 3339.
     WebhookCobVCompleto:
       type: "object"
       required: ["webhookUrl"]
@@ -6158,14 +6158,14 @@ components:
       properties:
         webhookUrl:
           type: "string"
-          title: "URL Webhook"
           format: uri
           example: https://pix.example.com/api/webhookcobv/
+          title: URL Webhook
         criacao:
           allOf:
             - $ref: "#/components/schemas/DataHoraCriacao"
-          description: "Data e hora em que o webhook foi cadastrado. Respeita RFC 3339."
           readOnly: true
+          description: Data e hora em que o webhook foi cadastrado. Respeita RFC 3339.
     InfoBaseAgenciaConta:
       type: "object"
       required: ["agencia", "conta"]
@@ -6175,14 +6175,14 @@ components:
           allOf:
             - type: "string"
               maxLength: 4
-          title: "Agência"
-          description: "Número da agência do usuário."
+          title: Agência
+          description: Número da agência do usuário.
         conta:
           allOf:
             - type: "string"
               maxLength: 20
-          title: "Conta Corrente"
-          description: "Número da conta do usuário."
+          title: Conta Corrente
+          description: Número da conta do usuário.
     InfoBaseChave:
       type: "object"
       required: ["tipo", "chave"]
@@ -6190,9 +6190,9 @@ components:
       properties:
         tipo:
           type: "string"
-          title: "Tipo do Objeto"
           enum:
             - "pix"
+          title: Tipo do Objeto
         chave:
           $ref: "#/components/schemas/ChavePixCobranca"
     WebhookRecSolicitado:
@@ -6207,9 +6207,9 @@ components:
       properties:
         webhookUrl:
           type: "string"
-          title: "URL Webhook"
           format: uri
           example: https://pix.example.com/api/webhookrec/
+          title: URL Webhook
     WebhookCobSolicitado:
       type: "object"
       required: ["webhookUrl"]
@@ -6217,9 +6217,9 @@ components:
       properties:
         webhookUrl:
           type: "string"
-          title: "URL Webhook"
           format: uri
           example: https://pix.example.com/api/webhookcob/
+          title: URL Webhook
     CobExpiracao:
       type: "object"
       title: "Expiração"
@@ -6227,11 +6227,11 @@ components:
         expiracao:
           type: "integer"
           format: "int32"
-          title: "Tempo de vida da cobrança, especificado em segundos."
-          description: |
-            Tempo de vida da cobrança, especificado em segundos a partir da data de criação (Calendario.criacao)
           example: 3600
           default: 86400
+          title: Tempo de vida da cobrança, especificado em segundos.
+          description: |
+            Tempo de vida da cobrança, especificado em segundos a partir da data de criação (Calendario.criacao)
     CobDataDeVencimento:
       type: "object"
       title: "Data de Vencimento"
@@ -6240,13 +6240,14 @@ components:
         dataDeVencimento:
           allOf:
             - $ref: "#/components/schemas/Data"
-          title: "Data de vencimento da cobrança"
-          description: "Trata-se de uma data, no formato `YYYY-MM-DD`, segundo ISO 8601. É a data de vencimento da cobrança. A cobrança pode ser honrada até esse dia, inclusive, em qualquer horário do dia."
           example: "2020-04-01"
+          title: Data de vencimento da cobrança
+          description: Trata-se de uma data, no formato `YYYY-MM-DD`, segundo ISO 8601. É a data de vencimento da cobrança. A cobrança pode ser honrada até esse dia, inclusive, em qualquer horário do dia.
         validadeAposVencimento:
           type: "integer"
           format: "int32"
-          title: "Validade após vencimento"
+          default: 30
+          title: Validade após vencimento
           description: |
             Trata-se da quantidade de dias corridos após calendario.dataDeVencimento,
             em que a cobrança poderá ser paga.
@@ -6372,7 +6373,6 @@ components:
             Tenta-se pagar no dia 2021-09-05, domingo: aceito. 
             Tenta-se pagar no dia 2021-09-06, segunda: aceito. (5) 
             ```
-          default: 30
     CobApresentacao:
       type: "object"
       title: "Apresentação"
@@ -6381,8 +6381,8 @@ components:
         apresentacao:
           allOf:
             - $ref: "#/components/schemas/DataHora"
-          title: "Timestamp de apresentação do QR Code"
-          description: "Timestamp que indica o momento em que o payload JSON que representa a cobrança foi recuperado. Ou seja, idealmente, é o momento em que o usuário realizou a captura do QR Code para verificar os dados de pagamento. Respeita o formato definido na RFC 3339."
+          title: Timestamp de apresentação do QR Code
+          description: Timestamp que indica o momento em que o payload JSON que representa a cobrança foi recuperado. Ou seja, idealmente, é o momento em que o usuário realizou a captura do QR Code para verificar os dados de pagamento. Respeita o formato definido na RFC 3339.
     CobCriacao:
       type: "object"
       title: "Criação"
@@ -6391,7 +6391,7 @@ components:
         criacao:
           allOf:
             - $ref: "#/components/schemas/DataHoraCriacao"
-          description: "Timestamp que indica o momento em que foi criada a cobrança. Respeita o formato definido na RFC 3339."
+          description: Timestamp que indica o momento em que foi criada a cobrança. Respeita o formato definido na RFC 3339.
     CobVValor:
       type: "object"
       title: "Valor da cobrança com vencimento"
@@ -6400,8 +6400,8 @@ components:
         original:
           allOf:
             - $ref: "#/components/schemas/ValorDecimal"
-          title: "Valor"
-          description: "Valor original da cobrança."
+          title: Valor
+          description: Valor original da cobrança.
         multa:
           type: "object"
           required: ["modalidade", "valorPerc"]
@@ -6411,17 +6411,17 @@ components:
             modalidade:
               type: "integer"
               format: "int32"
-              title: "Modalidade da multa"
               minimum: 1
               maximum: 2
+              title: Modalidade da multa
               description: |
                 ##### Modalidade da multa, conforme tabela de domínios.
                 <table><tr><th>Descrição</th><th>Domínio</th></tr><tr><td>Valor Fixo</td><td>1</td></tr><tr><td>Percentual</td><td>2</td></tr></table>
             valorPerc:
               allOf:
                 - $ref: "#/components/schemas/ValorDecimal"
-              title: "Valor da multa absoluta"
-              description: 'Multa do documento em valor absoluto ou percentual, conforme "valor.multa.modalidade".'
+              title: Valor da multa absoluta
+              description: Multa do documento em valor absoluto ou percentual, conforme "valor.multa.modalidade".
         juros:
           type: "object"
           required: ["modalidade", "valorPerc"]
@@ -6433,14 +6433,14 @@ components:
               format: "int32"
               minimum: 1
               maximum: 8
-              title: "Modalidade de juros"
+              title: Modalidade de juros
               description: |
                 ##### Modalidade de juros, conforme tabela de domínios.
                 <table><tr><th>Descrição</th><th>Domínio</th></tr><tr><td>Valor (dias corridos)</td><td>1</td></tr><tr><td>Percentual ao dia (dias corridos)</td><td>2</td></tr><tr><td>Percentual ao mês (dias corridos)</td><td>3</td></tr><tr><td>Percentual ao ano (dias corridos)</td><td>4</td></tr><tr><td>Valor (dias úteis)</td><td>5</td></tr><tr><td>Percentual ao dia (dias úteis)</td><td>6</td></tr><tr><td>Percentual ao mês (dias úteis)</td><td>7</td></tr><tr><td>Percentual ao ano (dias úteis)</td><td>8</td></tr></table>
             valorPerc:
               allOf:
                 - $ref: "#/components/schemas/ValorDecimal"
-              title: "Valor"
+              title: Valor
         abatimento:
           title: "Abatimento aplicado"
           required: ["modalidade", "valorPerc"]
@@ -6451,15 +6451,15 @@ components:
               format: "int32"
               minimum: 1
               maximum: 2
-              title: "Modalidade de abatimentos"
+              title: Modalidade de abatimentos
               description: |
                 ##### Modalidade de abatimentos, conforme tabela de domínios.
                 <table><tr><th>Descrição</th><th>Domínio</th></tr><tr><td>Valor Fixo</td><td>1</td></tr><tr><td>Percentual</td><td>2</td></tr></table>
             valorPerc:
               allOf:
                 - $ref: "#/components/schemas/ValorDecimal"
-              title: "Abatimentos"
-              description: "Abatimentos ou outras deduções aplicadas ao documento, em valor absoluto ou percentual do valor original do documento."
+              title: Abatimentos
+              description: Abatimentos ou outras deduções aplicadas ao documento, em valor absoluto ou percentual do valor original do documento.
         desconto:
           title: "Descontos aplicados"
           required: ["modalidade"]
@@ -6472,7 +6472,7 @@ components:
                   format: "int32"
                   minimum: 1
                   maximum: 6
-                  title: "Modalidade de descontos"
+                  title: Modalidade de descontos
                   description: |
                     ##### Modalidade de desconto, conforme tabela de domínios.
                     <table><tr><th>Descrição</th><th>Domínio</th></tr><tr><td>Valor Fixo até a[s] data[s] informada[s]</td><td>1</td></tr><tr><td>Percentual até a data informada</td><td>2</td></tr><tr><td>Valor por antecipação dia corrido</td><td>3</td></tr><tr><td>Valor por antecipação dia útil</td><td>4</td></tr><tr><td>Percentual por antecipação dia corrido</td><td>5</td></tr><tr><td>Percentual por antecipação dia útil</td><td>6</td></tr></table>
@@ -6492,49 +6492,49 @@ components:
                     allOf:
                       - properties:
                           data:
-                            title: "Data limite para o desconto absoluto da cobrança"
-                            description: 'Descontos por pagamento antecipado, com data fixa. Matriz com até três elementos, sendo que cada elemento é composto por um par "data e valorPerc", para estabelecer descontos percentuais ou absolutos, até aquela data de pagamento. Trata-se de uma data, no formato `YYYY-MM-DD`, segundo ISO 8601. A data de desconto obrigatoriamente deverá ser menor ou igual à data de vencimento da cobrança.'
                             allOf:
                               - $ref: "#/components/schemas/Data"
                             example: "2020-04-01"
+                            title: Data limite para o desconto absoluto da cobrança
+                            description: Descontos por pagamento antecipado, com data fixa. Matriz com até três elementos, sendo que cada elemento é composto por um par "data e valorPerc", para estabelecer descontos percentuais ou absolutos, até aquela data de pagamento. Trata-se de uma data, no formato `YYYY-MM-DD`, segundo ISO 8601. A data de desconto obrigatoriamente deverá ser menor ou igual à data de vencimento da cobrança.
                       - properties:
                           valorPerc:
                             allOf:
                               - $ref: "#/components/schemas/ValorDecimal"
-                            title: "Valor do desconto absoluto"
-                            description: "Desconto em valor absoluto ou percentual por dia, útil ou corrido, conforme valor.desconto.modalidade"
+                            title: Valor do desconto absoluto
+                            description: Desconto em valor absoluto ou percentual por dia, útil ou corrido, conforme valor.desconto.modalidade
             - type: "object"
               required: ["valorPerc"]
               properties:
                 valorPerc:
                   allOf:
                     - $ref: "#/components/schemas/ValorDecimal"
-                  title: "Abatimentos"
-                  description: "Abatimentos ou outras deduções aplicadas ao documento, em valor absoluto ou percentual do valor original do documento."
+                  title: Abatimentos
+                  description: Abatimentos ou outras deduções aplicadas ao documento, em valor absoluto ou percentual do valor original do documento.
 
     ModalidadeAlteracao:
       type: "integer"
       format: "int32"
       minimum: 0
       maximum: 1
-      title: "Modalidade de alteração"
-      description: "Trata-se de um campo que determina se o valor final do documento pode ser alterado pelo pagador. Na ausência desse campo, assume-se que não se pode alterar o valor do documento de cobrança, ou seja, assume-se o valor 0. Se o campo estiver presente e com valor 1, então está determinado que o valor final da cobrança pode ter seu valor alterado pelo pagador."
+      title: Modalidade de alteração
+      description: Trata-se de um campo que determina se o valor final do documento pode ser alterado pelo pagador. Na ausência desse campo, assume-se que não se pode alterar o valor do documento de cobrança, ou seja, assume-se o valor 0. Se o campo estiver presente e com valor 1, então está determinado que o valor final da cobrança pode ter seu valor alterado pelo pagador.
     ModalidadeAlteracaoSaque:
       type: "integer"
       format: "int32"
       minimum: 0
       maximum: 1
       default: 0
-      title: "Modalidade de alteração do saque"
-      description: "Modalidade de alteração de valor do saque. Quando não preenchido o valor assumido é o 0 (zero)."
+      title: Modalidade de alteração do saque
+      description: Modalidade de alteração de valor do saque. Quando não preenchido o valor assumido é o 0 (zero).
     ModalidadeAlteracaoTroco:
       type: "integer"
       format: "int32"
       minimum: 0
       maximum: 1
       default: 0
-      title: "Modalidade de alteração do troco"
-      description: "Modalidade de alteração de valor do troco. Quando não preenchido o valor assumido é o 0 (zero)."
+      title: Modalidade de alteração do troco
+      description: Modalidade de alteração de valor do troco. Quando não preenchido o valor assumido é o 0 (zero).
     CobValor:
       type: "object"
       title: "Valor da cobrança imediata"
@@ -6543,11 +6543,57 @@ components:
         original:
           allOf:
             - $ref: "#/components/schemas/ValorDecimal"
-          title: "Valor"
-          description: "Valor original da cobrança."
+          title: Valor
+          description: Valor original da cobrança.
         modalidadeAlteracao:
           $ref: "#/components/schemas/ModalidadeAlteracao"
         retirada:
+          type: "object"
+          oneOf:
+            - type: "object"
+              required: ["saque"]
+              not:
+                required: ["troco"]
+              properties:
+                saque:
+                  type: "object"
+                  required: ["valor", "modalidadeAgente", "prestadorDoServicoDeSaque"]
+                  properties:
+                    valor:
+                      allOf:
+                        - $ref: "#/components/schemas/ValorDecimal"
+                      title: Valor do saque
+                      description: Valor do saque efetuado
+                    modalidadeAlteracao:
+                      $ref: "#/components/schemas/ModalidadeAlteracaoSaque"
+                    modalidadeAgente:
+                      $ref: "#/components/schemas/ModalidadeAgenteSaque"
+                    prestadorDoServicoDeSaque:
+                      $ref: "#/components/schemas/PrestadorDoServicoDeSaque"
+                  title: Saque
+                  description: Informações relacionadas ao saque
+            - type: "object"
+              required: ["troco"]
+              not:
+                required: ["saque"]
+              properties:
+                troco:
+                  type: "object"
+                  required: ["valor", "modalidadeAgente", "prestadorDoServicoDeSaque"]
+                  properties:
+                    valor:
+                      allOf:
+                        - $ref: "#/components/schemas/ValorDecimal"
+                      title: Valor do troco
+                      description: Valor do troco efetuado
+                    modalidadeAlteracao:
+                      $ref: "#/components/schemas/ModalidadeAlteracaoTroco"
+                    modalidadeAgente:
+                      $ref: "#/components/schemas/ModalidadeAgenteTroco"
+                    prestadorDoServicoDeSaque:
+                      $ref: "#/components/schemas/PrestadorDoServicoDeSaque"
+                  title: Troco
+                  description: Informações relacionadas ao troco
           description: |
             É uma estrutura opcional relacionada ao conceito de recebimento de numerário. Apenas um agrupamento por vez é permitido, quando há `saque` não há `troco` e vice-versa. 
 
@@ -6745,53 +6791,7 @@ components:
               },
               ...
               ```
-          title: "Informações de retirada"
-          type: "object"
-          oneOf:
-            - type: "object"
-              required: ["saque"]
-              not:
-                required: ["troco"]
-              properties:
-                saque:
-                  type: "object"
-                  title: "Saque"
-                  required: ["valor", "modalidadeAgente", "prestadorDoServicoDeSaque"]
-                  description: "Informações relacionadas ao saque"
-                  properties:
-                    valor:
-                      allOf:
-                        - $ref: "#/components/schemas/ValorDecimal"
-                      title: "Valor do saque"
-                      description: "Valor do saque efetuado"
-                    modalidadeAlteracao:
-                      $ref: "#/components/schemas/ModalidadeAlteracaoSaque"
-                    modalidadeAgente:
-                      $ref: "#/components/schemas/ModalidadeAgenteSaque"
-                    prestadorDoServicoDeSaque:
-                      $ref: "#/components/schemas/PrestadorDoServicoDeSaque"
-            - type: "object"
-              required: ["troco"]
-              not:
-                required: ["saque"]
-              properties:
-                troco:
-                  type: "object"
-                  title: "Troco"
-                  required: ["valor", "modalidadeAgente", "prestadorDoServicoDeSaque"]
-                  description: "Informações relacionadas ao troco"
-                  properties:
-                    valor:
-                      allOf:
-                        - $ref: "#/components/schemas/ValorDecimal"
-                      title: "Valor do troco"
-                      description: "Valor do troco efetuado"
-                    modalidadeAlteracao:
-                      $ref: "#/components/schemas/ModalidadeAlteracaoTroco"
-                    modalidadeAgente:
-                      $ref: "#/components/schemas/ModalidadeAgenteTroco"
-                    prestadorDoServicoDeSaque:
-                      $ref: "#/components/schemas/PrestadorDoServicoDeSaque"
+          title: Informações de retirada
     CobPayloadValor:
       type: "object"
       title: "Valor da cobrança imediata retornada pelo payload"
@@ -6801,11 +6801,51 @@ components:
         original:
           allOf:
             - $ref: "#/components/schemas/ValorDecimal"
-          title: "Valor"
-          description: "Valor original da cobrança."
+          title: Valor
+          description: Valor original da cobrança.
         modalidadeAlteracao:
           $ref: "#/components/schemas/ModalidadeAlteracao"
         retirada:
+          type: "object"
+          oneOf:
+            - type: "object"
+              properties:
+                saque:
+                  type: "object"
+                  required: ["valor", "modalidadeAgente", "prestadorDoServicoDeSaque"]
+                  properties:
+                    valor:
+                      allOf:
+                        - $ref: "#/components/schemas/ValorDecimal"
+                      title: Valor do saque
+                      description: Valor do saque efetuado
+                    modalidadeAlteracao:
+                      $ref: "#/components/schemas/ModalidadeAlteracaoSaque"
+                    modalidadeAgente:
+                      $ref: "#/components/schemas/ModalidadeAgenteSaque"
+                    prestadorDoServicoDeSaque:
+                      $ref: "#/components/schemas/PrestadorDoServicoDeSaque"
+                  title: Saque
+                  description: Informações relacionadas ao saque
+            - type: "object"
+              properties:
+                troco:
+                  type: "object"
+                  required: ["valor", "modalidadeAgente", "prestadorDoServicoDeSaque"]
+                  properties:
+                    valor:
+                      allOf:
+                        - $ref: "#/components/schemas/ValorDecimal"
+                      title: Valor do troco
+                      description: Valor do troco efetuado
+                    modalidadeAlteracao:
+                      $ref: "#/components/schemas/ModalidadeAlteracaoTroco"
+                    modalidadeAgente:
+                      $ref: "#/components/schemas/ModalidadeAgenteTroco"
+                    prestadorDoServicoDeSaque:
+                      $ref: "#/components/schemas/PrestadorDoServicoDeSaque"
+                  title: Troco
+                  description: Informações relacionadas ao troco
           description: |
             É uma estrutura opcional relacionada ao conceito de recebimento de numerário. Apenas um agrupamento por vez é permitido, quando há `saque` não há `troco` e vice-versa. 
 
@@ -7003,47 +7043,7 @@ components:
               },
               ...
               ```
-          title: "Informações de retirada"
-          type: "object"
-          oneOf:
-            - type: "object"
-              properties:
-                saque:
-                  type: "object"
-                  title: "Saque"
-                  required: ["valor", "modalidadeAgente", "prestadorDoServicoDeSaque"]
-                  description: "Informações relacionadas ao saque"
-                  properties:
-                    valor:
-                      allOf:
-                        - $ref: "#/components/schemas/ValorDecimal"
-                      title: "Valor do saque"
-                      description: "Valor do saque efetuado"
-                    modalidadeAlteracao:
-                      $ref: "#/components/schemas/ModalidadeAlteracaoSaque"
-                    modalidadeAgente:
-                      $ref: "#/components/schemas/ModalidadeAgenteSaque"
-                    prestadorDoServicoDeSaque:
-                      $ref: "#/components/schemas/PrestadorDoServicoDeSaque"
-            - type: "object"
-              properties:
-                troco:
-                  type: "object"
-                  title: "Troco"
-                  required: ["valor", "modalidadeAgente", "prestadorDoServicoDeSaque"]
-                  description: "Informações relacionadas ao troco"
-                  properties:
-                    valor:
-                      allOf:
-                        - $ref: "#/components/schemas/ValorDecimal"
-                      title: "Valor do troco"
-                      description: "Valor do troco efetuado"
-                    modalidadeAlteracao:
-                      $ref: "#/components/schemas/ModalidadeAlteracaoTroco"
-                    modalidadeAgente:
-                      $ref: "#/components/schemas/ModalidadeAgenteTroco"
-                    prestadorDoServicoDeSaque:
-                      $ref: "#/components/schemas/PrestadorDoServicoDeSaque"
+          title: Informações de retirada
     CobVPayloadValor:
       type: "object"
       title: "Valor da cobrança com vencimento calculada retornada pelo payload"
@@ -7053,33 +7053,33 @@ components:
         original:
           allOf:
             - $ref: "#/components/schemas/ValorDecimal"
-          title: "Valor"
-          description: "Valor original da cobrança."
+          title: Valor
+          description: Valor original da cobrança.
         multa:
-          title: "Multa aplicada"
-          description: "Multa aplicada à cobrança"
           allOf:
             - $ref: "#/components/schemas/ValorDecimal"
+          title: Multa aplicada
+          description: Multa aplicada à cobrança
         juros:
-          title: "Juro aplicado"
-          description: "Juro aplicado à cobrança"
           allOf:
             - $ref: "#/components/schemas/ValorDecimal"
+          title: Juro aplicado
+          description: Juro aplicado à cobrança
         abatimento:
-          title: "Abatimento aplicado"
-          description: "Abatimento aplicado à cobrança"
           allOf:
             - $ref: "#/components/schemas/ValorDecimal"
+          title: Abatimento aplicado
+          description: Abatimento aplicado à cobrança
         desconto:
-          title: "Desconto aplicado"
-          description: "Descontos aplicados à cobrança"
           allOf:
             - $ref: "#/components/schemas/ValorDecimal"
+          title: Desconto aplicado
+          description: Descontos aplicados à cobrança
         final:
           allOf:
             - $ref: "#/components/schemas/ValorDecimal"
-          title: "Valor final"
-          description: "Valor final da cobrança."
+          title: Valor final
+          description: Valor final da cobrança.
     RecCompleta:
       type: "object"
       title: "Recorrência Completa"
@@ -7146,16 +7146,16 @@ components:
               properties:
                 jornada:
                   type: "string"
-                  title: "Jornada de ativação"
                   enum:
                     - "JORNADA_2"
                     - "JORNADA_3"
                     - "JORNADA_4"
+                  title: Jornada de ativação
                 pixCopiaECola:
                   type: "string"
-                  title: "Pix Copia e Cola correspondente à Recorrência."
-                  description: "Este campo retorna o valor do Pix Copia e Cola correspondente à recorrência. Trata-se da sequência de caracteres que representa o BR Code."
                   maxLength: 512
+                  title: Pix Copia e Cola correspondente à Recorrência.
+                  description: Este campo retorna o valor do Pix Copia e Cola correspondente à recorrência. Trata-se da sequência de caracteres que representa o BR Code.
     RecCompletaPesquisada:
       type: "object"
       title: "Recorrência Completa Pesquisada"
@@ -7270,8 +7270,8 @@ components:
                     ispbParticipante:
                       allOf:
                         - $ref: "#/components/schemas/IspbParticipante"
-                      title: "ISPB do usuário recebedor."
-                      description: "ISPB do usuário recebedor."
+                      title: ISPB do usuário recebedor.
+                      description: ISPB do usuário recebedor.
         - $ref: "#/components/schemas/RecConfiguracao"
         - $ref: "#/components/schemas/RecAtualizacao"
     RecRevisada:
@@ -7284,9 +7284,9 @@ components:
           properties:
             status:
               type: "string"
-              title: "Status do registro da recorrência"
               enum:
                 - "CANCELADA"
+              title: Status do registro da recorrência
         - type: "object"
           properties:
             vinculo:
@@ -7348,7 +7348,13 @@ components:
           properties:
             tipoJornada:
               type: "string"
-              title: "Jornada de ativação"
+              enum:
+                - "JORNADA_1"
+                - "JORNADA_2"
+                - "JORNADA_3"
+                - "JORNADA_4"
+                - "AGUARDANDO_DEFINICAO"
+              title: Jornada de ativação
               description: |
                 Dado relacionado ao caminho percorrido pelo processo de adesão a recorrência pelo usuário pagador, os valores possíveis são:
                   - JORNADA_1: Usuário pagador aceitou a recorrência através de notificação externa ao ecossistema
@@ -7356,12 +7362,6 @@ components:
                   - JORNADA_3: Usuário pagador iniciou a recorrência através de leitura de QR Code composto e pagamento de cobrança imediata. O uso desta jornada torna obrigatório o preenchimento da informação dadosJornada.txid
                   - JORNADA_4: Usuário pagador escolheu aderir à recorrência através de leitura de QR Code composto relacionado à cobrança com vencimento ou estática relacionada a um contrato vigente
                   - AGUARDANDO_DEFINICAO: Valor inicial posterior a criação e anterior a ativação da recorrência.
-              enum:
-                - "JORNADA_1"
-                - "JORNADA_2"
-                - "JORNADA_3"
-                - "JORNADA_4"
-                - "AGUARDANDO_DEFINICAO"
             dadosJornada:
               type: "object"
               title: "Dados de confirmação da jornada e início da recorrência"
@@ -7400,13 +7400,13 @@ components:
       properties:
         status:
           type: "string"
-          title: "Status do registro da recorrência"
           enum:
             - "CRIADA"
             - "APROVADA"
             - "REJEITADA"
             - "EXPIRADA"
             - "CANCELADA"
+          title: Status do registro da recorrência
     RecConfiguracao:
       type: "object"
       title: "Configuração da Recorrência"
@@ -7414,10 +7414,10 @@ components:
       properties:
         politicaRetentativa:
           type: "string"
-          title: "Política de retentativa pós vencimento da recorrência"
           enum:
             - "NAO_PERMITE"
             - "PERMITE_3R_7D"
+          title: Política de retentativa pós vencimento da recorrência
     RecAtualizacao:
       type: "object"
       title: "Histórico de atualização da recorrência."
@@ -7433,18 +7433,18 @@ components:
             properties:
               status:
                 type: "string"
-                title: "Status da recorrência"
-                description: "Status da recorrência."
                 enum:
                   - "CRIADA"
                   - "APROVADA"
                   - "REJEITADA"
                   - "EXPIRADA"
                   - "CANCELADA"
+                title: Status da recorrência
+                description: Status da recorrência.
               data:
                 allOf:
                   - $ref: "#/components/schemas/DataHora"
-                description: "Data e hora do registro de status atualizado. Respeita RFC 3339."
+                description: Data e hora do registro de status atualizado. Respeita RFC 3339.
     RecEncerramento:
       type: "object"
       title: "Detalhamento do encerramento da recorrência."
@@ -7463,18 +7463,18 @@ components:
                   properties:
                     codigo:
                       type: "string"
-                      title: "Código da rejeição"
-                      description: "Código da rejeição. Corresponde ao código de rejeição presente no catálogo de mensagens."
                       enum:
                         - AP13
                         - AP14
                         - AP15
                       maxLength: 4
+                      title: Código da rejeição
+                      description: Código da rejeição. Corresponde ao código de rejeição presente no catálogo de mensagens.
                     descricao:
                       type: "string"
-                      title: "Descricao da rejeição"
-                      description: "Descricao da causa da rejeição"
                       maxLength: 400
+                      title: Descricao da rejeição
+                      description: Descricao da causa da rejeição
             - type: "object"
               properties:
                 cancelamento:
@@ -7485,16 +7485,14 @@ components:
                   properties:
                     solicitante:
                       type: "string"
-                      title: "Solicitante do cancelamento"
                       enum:
                         - PSP_PAGADOR
                         - USUARIO_PAGADOR
                         - PSP_RECEBEDOR
                         - USUARIO_RECEBEDOR
+                      title: Solicitante do cancelamento
                     codigo:
                       type: "string"
-                      title: "Código do cancelamento"
-                      description: "Código do cancelamento. Corresponde ao código de cancelamento presente no catálogo de mensagens. **IMPORTANTE:** `PCFD` e `ERSL` estão em desuso (deprecated) sem substitutos."
                       enum:
                        - ACCL
                        - CPCL
@@ -7505,14 +7503,21 @@ components:
                        - SLCR
                        - SLDB
                       maxLength: 4
+                      title: Código do cancelamento
+                      description: Código do cancelamento. Corresponde ao código de cancelamento presente no catálogo de mensagens. **IMPORTANTE:** `PCFD` e `ERSL` estão em desuso (deprecated) sem substitutos.
                     descricao:
                       type: "string"
-                      title: "Descricao do cancelamento"
-                      description: "Descricao do cancelamento."
                       maxLength: 400
+                      title: Descricao do cancelamento
+                      description: Descricao do cancelamento.
     RecId:
       type: "string"
-      title: "ID Recorrência"
+
+      pattern: "[a-zA-Z0-9]{29}"
+      minLength: 29
+      maxLength: 29
+      example: RR1234567820240115abcdefghijk
+      title: ID Recorrência
       description: |
         # Identificador da Recorrência
 
@@ -7527,22 +7532,17 @@ components:
         Dessa forma, o ID da recorrência deve ser formado de acordo com um dos tipos a seguir:
         - "RRxxxxxxxxyyyyMMddkkkkkkkkkkk"; para recorrência criada dentro do Pix e que permite novas tentativas de pagamento pós vencimento; ou
         - "RNxxxxxxxxyyyyMMddkkkkkkkkkkk"; para recorrência criada dentro do Pix e que não permite novas tentativas de pagamento pós vencimento.”
-
-      pattern: "[a-zA-Z0-9]{29}"
-      minLength: 29
-      maxLength: 29
-      example: RR1234567820240115abcdefghijk
     Convenio:
       type: "string"
-      title: "Convênio"
-      description: "Convênio entre usuário e participante recebedor."
       maxLength: 60
+      title: Convênio
+      description: Convênio entre usuário e participante recebedor.
     DataInicialRecorrencia:
       allOf:
         - $ref: "#/components/schemas/Data"
-      title: "Data estimada de primeiro pagamento."
-      description: "Trata-se de uma data, no formato `YYYY-MM-DD`, segundo ISO 8601. Data estimada de primeiro pagamento."
       example: "2023-04-01"
+      title: Data estimada de primeiro pagamento.
+      description: Trata-se de uma data, no formato `YYYY-MM-DD`, segundo ISO 8601. Data estimada de primeiro pagamento.
     RecBase:
       title: "Recorrência Base"
       type: "object"
@@ -7557,13 +7557,13 @@ components:
           properties:
             objeto:
               type: "string"
-              title: "Identificador do objeto de vínculo"
-              description: "Campo de texto livre para informações referentes ao contrato que permitam ao usuário pagador reconhecer o objeto dos pagamentos periódicos por meio do Pix Automático."
               maxLength: 35
               example: 
                 - "Conta de energia Av. Paulista, 1804"
                 - "Serviço de internet banda larga"
                 - "Assinatura anual"
+              title: Identificador do objeto de vínculo
+              description: Campo de texto livre para informações referentes ao contrato que permitam ao usuário pagador reconhecer o objeto dos pagamentos periódicos por meio do Pix Automático.
             devedor:
               description: "O objeto devedor organiza as informações sobre o devedor da recorrência."
               oneOf:
@@ -7571,9 +7571,9 @@ components:
                 - $ref: "#/components/schemas/PessoaJuridicaRecorrencia"
             contrato:
               type: "string"
-              title: "Objeto da autorização"
-              description: "Número, identificador, ou código que representa o objeto da autorização (contrato, pedido etc.)."
               maxLength: 35
+              title: Objeto da autorização
+              description: Número, identificador, ou código que representa o objeto da autorização (contrato, pedido etc.).
         calendario:
           type: "object"
           title: "Informações sobre calendário da recorrência"
@@ -7585,31 +7585,31 @@ components:
             dataFinal:
               allOf:
                 - $ref: "#/components/schemas/Data"
-              title: "Data final da vigência."
-              description: "Campo opcional que deve ser preenchido para autorizações com vigência pré-definida, devendo ser compatível com os valores informados em tipoFrequencia e a dataInicialRecorrencia. Não deve ser preenchido para autorizações por tempo indeterminado. Trata-se de uma data, no formato `YYYY-MM-DD`, segundo ISO 8601."
               example: "2023-04-01"
+              title: Data final da vigência.
+              description: Campo opcional que deve ser preenchido para autorizações com vigência pré-definida, devendo ser compatível com os valores informados em tipoFrequencia e a dataInicialRecorrencia. Não deve ser preenchido para autorizações por tempo indeterminado. Trata-se de uma data, no formato `YYYY-MM-DD`, segundo ISO 8601.
             periodicidade:
               type: "string"
-              title: "Periodicidade das cobranças recorrentes."
               enum:
                 - "SEMANAL"
                 - "MENSAL"
                 - "TRIMESTRAL"
                 - "SEMESTRAL"
                 - "ANUAL"
+              title: Periodicidade das cobranças recorrentes.
         valor:
           type: "object"
           properties:
             valorRec:
               allOf:
                 - $ref: "#/components/schemas/ValorDecimal"
-              title: "Valor da recorrência"
-              description: "Campo opcional, deve ser preenchido apenas quando o valor dos pagamentos for fixo ou não for sujeito a alteração durante a vigência da autorização."
+              title: Valor da recorrência
+              description: Campo opcional, deve ser preenchido apenas quando o valor dos pagamentos for fixo ou não for sujeito a alteração durante a vigência da autorização.
             valorMinimoRecebedor:
               allOf:
                 - $ref: "#/components/schemas/ValorDecimal"
-              title: "Valor mínimo da recorrência"
-              description: "Campo opcional. Valor definido pelo usuário recebedor. Se o usuário pagador atribuir um valor máximo para os pagamentos daquela autorização, ele não poderá ser inferior ao piso definido pelo usuário recebedor. Não pode ser preenchido nas autorizações de valor fixo, ou seja, com campo valor preenchido."
+              title: Valor mínimo da recorrência
+              description: Campo opcional. Valor definido pelo usuário recebedor. Se o usuário pagador atribuir um valor máximo para os pagamentos daquela autorização, ele não poderá ser inferior ao piso definido pelo usuário recebedor. Não pode ser preenchido nas autorizações de valor fixo, ou seja, com campo valor preenchido.
     SolicRecId:
       type: "object"
       title: "Id da Solicitação de recorrência"
@@ -7618,7 +7618,11 @@ components:
       properties:
         idSolicRec:
           type: "string"
-          title: "ID Solicitação da Recorrência"
+          pattern: "[a-zA-Z0-9]{29}"
+          minLength: 29
+          maxLength: 29
+          example: SC1234567820240115abcdefghijk
+          title: ID Solicitação da Recorrência
           description: |
             # Identificador da Solicitação da Recorrência
 
@@ -7628,10 +7632,6 @@ components:
               - xxxxxxxx – ISPB do agente que envia a mensagem pain.009 de solicitação de confirmação da recorrência (8 caracteres alfanuméricos [A-Z|0-9]);
               - yyyyMMdd – data (8 caracteres) de criação da mensagem pain.009 de solicitação de confirmação da recorrência;
               - kkkkkkkkkkk – sequencial criado pelo agente que gerou a mensagem de solicitação de confirmação da recorrência (11 caracteres alfanuméricos [a-z|A-Z|0-9]). Deve ser único dentro de cada “yyyyMMdd”.
-          pattern: "[a-zA-Z0-9]{29}"
-          minLength: 29
-          maxLength: 29
-          example: SC1234567820240115abcdefghijk
     SolicRecBase:
       type: "object"
       title: "Solicitação de Recorrência Base"
@@ -7648,8 +7648,8 @@ components:
             dataExpiracaoSolicitacao:
               allOf:
                 - $ref: "#/components/schemas/DataHora"
-              title: "Data da expiração da solicitação enviada ao usuário pagador."
-              description: "Data da expiração da solicitação enviada ao usuário pagador. Respeita RFC 3339."
+              title: Data da expiração da solicitação enviada ao usuário pagador.
+              description: Data da expiração da solicitação enviada ao usuário pagador. Respeita RFC 3339.
         destinatario:
           allOf:
             - $ref: "#/components/schemas/DadosBancarios"
@@ -7663,7 +7663,6 @@ components:
       properties:
         status:
           type: "string"
-          title: "Status do registro da solicitação de recorrência"
           enum:
             - "CRIADA"
             - "ENVIADA"
@@ -7672,6 +7671,7 @@ components:
             - "ACEITA"
             - "EXPIRADA"
             - "CANCELADA"
+          title: Status do registro da solicitação de recorrência
     SolicRecAtualizacao:
       type: "object"
       title: "Histórico de Status da Solicitação de Recorrência"
@@ -7687,7 +7687,6 @@ components:
             properties:
               status:
                 type: "string"
-                title: "Status do registro da solicitação de recorrência"
                 enum:
                   - "CRIADA"
                   - "ENVIADA"
@@ -7696,10 +7695,11 @@ components:
                   - "ACEITA"
                   - "EXPIRADA"
                   - "CANCELADA"
+                title: Status do registro da solicitação de recorrência
               data:
                 allOf:
                   - $ref: "#/components/schemas/DataHora"
-                description: "Data e hora do registro de status atualizado. Respeita RFC 3339."
+                description: Data e hora do registro de status atualizado. Respeita RFC 3339.
     SolicRecEncerramento:
       type: "object"
       title: "Detalhamento do encerramento da solicitação de recorrência."
@@ -7716,10 +7716,10 @@ components:
               properties:
                 motivo:
                   type: "string"
-                  title: "Motivo da rejeição"
-                  description: "Motivo pelo qual a solicitação de recorrência foi rejeitada."
                   enum:
                     - "DADOS_BANCARIOS_INVALIDOS"
+                  title: Motivo da rejeição
+                  description: Motivo pelo qual a solicitação de recorrência foi rejeitada.
     SolicRecSolicitada:
       type: "object"
       title: "Solicitação de Recorrência"
@@ -7734,9 +7734,9 @@ components:
       properties:
         status:
           type: "string"
-          title: "Status do registro da solicitação de recorrência"
           enum:
             - "CANCELADA"
+          title: Status do registro da solicitação de recorrência
     SolicRecCompleta:
       type: "object"
       title: "Solicitação de Recorrência Completa"
@@ -7760,8 +7760,8 @@ components:
       properties:
         chaveDeAcesso:
           type: "string"
-          title: "Chave de Acesso para o Documento Fiscal"
           pattern: "^[a-zA-Z0-9]{1,50}$"
+          title: Chave de Acesso para o Documento Fiscal
     TributoCompleto:
       type: "object"
       title: "Tributos Detalhados"
@@ -7931,12 +7931,12 @@ components:
         valor:
           allOf:
             - $ref: "#/components/schemas/ValorDecimal"
-          title: "Valor do tributo"
+          title: Valor do tributo
           #description: "Valor do tributo relacionado ao pagamento."
         data:
           allOf:
             - $ref: "#/components/schemas/DataHora"
-          title: "Data de referência do tributo"
+          title: Data de referência do tributo
     ValorTributoDetalheSolicitado:
       type: "object"
       title: "Informação solicitada do valor do tributo"
@@ -7945,7 +7945,7 @@ components:
         valor:
           allOf:
             - $ref: "#/components/schemas/ValorDecimal"
-          title: "Valor do tributo"
+          title: Valor do tributo
           #description: "Valor do tributo relacionado ao pagamento."
     ValorLiquidoEstimado:
       type: "object"
@@ -7954,7 +7954,7 @@ components:
         valorLiquidoEstimado:
           allOf:
             - $ref: "#/components/schemas/ValorDecimal"
-          title: "Valor Líquido Estimado."
+          title: Valor Líquido Estimado.
           description: |-
             Valor estimado da cobrança após recolhimento de CBS e IBS.
 
@@ -7988,9 +7988,9 @@ components:
                 criacao:
                   allOf:
                     - $ref: "#/components/schemas/DataCriacao"
-                  title: "Data de criação da cobrança"
-                  description: "Trata-se de uma data, no formato `YYYY-MM-DD`, segundo ISO 8601. É a data de criação da cobrança."
                   example: "2023-04-01"
+                  title: Data de criação da cobrança
+                  description: Trata-se de uma data, no formato `YYYY-MM-DD`, segundo ISO 8601. É a data de criação da cobrança.
         - type: "object"
           properties:
             recebedor:
@@ -8028,9 +8028,9 @@ components:
                 criacao:
                   allOf:
                     - $ref: "#/components/schemas/DataCriacao"
-                  title: "Data de criação da cobrança"
-                  description: "Trata-se de uma data, no formato `YYYY-MM-DD`, segundo ISO 8601. É a data de criação da cobrança."
                   example: "2023-04-01"
+                  title: Data de criação da cobrança
+                  description: Trata-se de uma data, no formato `YYYY-MM-DD`, segundo ISO 8601. É a data de criação da cobrança.
         - $ref: "#/components/schemas/CobRStatus"
         - $ref: "#/components/schemas/CobRConfiguracao"
         - $ref: "#/components/schemas/DadosDevedorRecorrencia"
@@ -8064,8 +8064,6 @@ components:
             properties:
               status:
                 type: "string"
-                title: "Status da cobrança"
-                description: "Status da cobrança."
                 enum:
                   - "CRIADA"
                   - "ATIVA"
@@ -8073,10 +8071,12 @@ components:
                   - "EXPIRADA"
                   - "REJEITADA"
                   - "CANCELADA"
+                title: Status da cobrança
+                description: Status da cobrança.
               data:
                 allOf:
                   - $ref: "#/components/schemas/DataHora"
-                description: "Data e hora do registro de status atualizado. Respeita RFC 3339."
+                description: Data e hora do registro de status atualizado. Respeita RFC 3339.
         encerramento:
           type: "object"
           title: "Detalhamento do encerramento da cobrança."
@@ -8091,16 +8091,14 @@ components:
                   properties:
                     solicitante:
                       type: "string"
-                      title: "Solicitante do cancelamento"
                       enum:
                         - PSP_PAGADOR
                         - USUARIO_PAGADOR
                         - PSP_RECEBEDOR
                         - USUARIO_RECEBEDOR
+                      title: Solicitante do cancelamento
                     codigo:
                       type: "string"
-                      title: "Código do cancelamento"
-                      description: "Código do cancelamento. Corresponde ao código de cancelamento presente no catálogo de mensagens."
                       maxLength: 4
                       enum:
                         - ACCT
@@ -8110,11 +8108,13 @@ components:
                         - OTHR
                         - SLBD
                         - SLCR
+                      title: Código do cancelamento
+                      description: Código do cancelamento. Corresponde ao código de cancelamento presente no catálogo de mensagens.
                     descricao:
                       type: "string"
-                      title: "Descricao do cancelamento"
-                      description: "Descricao da causa do cancelamento"
                       maxLength: 400
+                      title: Descricao do cancelamento
+                      description: Descricao da causa do cancelamento
             - type: "object"
               properties:
                 rejeicao:
@@ -8125,11 +8125,6 @@ components:
                   properties:
                     codigo:
                       type: "string"
-                      title: "Código da rejeição"
-                      description: |
-                        Código da rejeição. Corresponde ao código de rejeição presente no catálogo de mensagens. 
-
-                        Os códigos: `AB10`, `AC06`, `AM02`, `DS27`, `DTNT`, `FBRD`, `IRNT`, `NIEC`, `NIPA`, `QUNT` e `RC09` estão em desuso.
                       maxLength: 4
                       enum:
                         - AB10
@@ -8154,11 +8149,16 @@ components:
                         - QUNT
                         - RC09
                         - UDEI
+                      title: Código da rejeição
+                      description: |
+                        Código da rejeição. Corresponde ao código de rejeição presente no catálogo de mensagens. 
+
+                        Os códigos: `AB10`, `AC06`, `AM02`, `DS27`, `DTNT`, `FBRD`, `IRNT`, `NIEC`, `NIPA`, `QUNT` e `RC09` estão em desuso.
                     descricao:
                       type: "string"
-                      title: "Descricao da rejeição"
-                      description: "Descricao da causa da rejeição"
                       maxLength: 400
+                      title: Descricao da rejeição
+                      description: Descricao da causa da rejeição
     CobRTentativas:
       type: "object"
       title: "Histórico de Tentativas da Cobrança Recorrente"
@@ -8174,20 +8174,18 @@ components:
               dataLiquidacao:
                 allOf:
                   - $ref: "#/components/schemas/Data"
-                description: "Data prevista para liquidação da cobrança. Trata-se de uma data, no formato `YYYY-MM-DD`, segundo ISO 8601."
                 example: "2023-04-01"
+                description: Data prevista para liquidação da cobrança. Trata-se de uma data, no formato `YYYY-MM-DD`, segundo ISO 8601.
               tipo:
                 type: "string"
-                title: "Tipo da Tentativa"
-                description: "Tipo da tentativa da cobrança."
                 enum:
                   - "AGND"
                   - "NTAG"
                   - "RIFL"
+                title: Tipo da Tentativa
+                description: Tipo da tentativa da cobrança.
               status:
                 type: "string"
-                title: "Status da Tentativa"
-                description: "Status da tentativa da cobrança."
                 enum:
                   - "SOLICITADA"
                   - "AGENDADA"
@@ -8195,6 +8193,8 @@ components:
                   - "CANCELADA"
                   - "REJEITADA"
                   - "EXPIRADA"
+                title: Status da Tentativa
+                description: Status da tentativa da cobrança.
               endToEndId:
                 $ref: "#/components/schemas/EndToEndId"
               atualizacao:
@@ -8207,8 +8207,6 @@ components:
                   properties:
                     status:
                       type: "string"
-                      title: "Status da Tentativa"
-                      description: "Status da tentativa da cobrança."
                       enum:
                         - "SOLICITADA"
                         - "AGENDADA"
@@ -8216,10 +8214,12 @@ components:
                         - "CANCELADA"
                         - "REJEITADA"
                         - "EXPIRADA"
+                      title: Status da Tentativa
+                      description: Status da tentativa da cobrança.
                     data:
                       allOf:
                         - $ref: "#/components/schemas/DataHora"
-                      description: "Data e hora do registro de status atualizado. Respeita RFC 3339."
+                      description: Data e hora do registro de status atualizado. Respeita RFC 3339.
               rejeicao:
                 type: "object"
                 title: "Informações sobre a rejeição da tentativa da cobrança"
@@ -8228,13 +8228,6 @@ components:
                 properties:
                   codigo:
                     type: "string"
-                    title: "Código da rejeição da tentativa"
-                    description: |
-                      Código da rejeição da tentativa. Corresponde ao código de rejeição presente no catálogo de mensagens. 
-                      
-                      Os códigos de rejeição da tentativa `AC05`,`AM09`,`CRNC`, `DENC`,`DTED`, `FCD2`, `GRER`, `MIDI`, `MSUC`, `NITX` e `UDEI` causam a rejeição da cobrança recorrente correspondente.
-
-                      Os códigos de rejeição da tentativa `DS27`, `FBRD` e `RC09` estão em desuso.
                     maxLength: 4
                     enum:
                       - AB10
@@ -8260,11 +8253,18 @@ components:
                       - QUNT
                       - RC09
                       - UDEI
+                    title: Código da rejeição da tentativa
+                    description: |
+                      Código da rejeição da tentativa. Corresponde ao código de rejeição presente no catálogo de mensagens. 
+
+                      Os códigos de rejeição da tentativa `AC05`,`AM09`,`CRNC`, `DENC`,`DTED`, `FCD2`, `GRER`, `MIDI`, `MSUC`, `NITX` e `UDEI` causam a rejeição da cobrança recorrente correspondente.
+
+                      Os códigos de rejeição da tentativa `DS27`, `FBRD` e `RC09` estão em desuso.
                   descricao:
                     type: "string"
-                    title: "Descricao da rejeição"
-                    description: "Descricao da causa da rejeição"
                     maxLength: 400          
+                    title: Descricao da rejeição
+                    description: Descricao da causa da rejeição
     CobRRevisada:
       type: "object"
       title: "Cobrança Recorrente Revisada"
@@ -8315,8 +8315,8 @@ components:
                 original:
                   allOf:
                     - $ref: "#/components/schemas/ValorDecimal"
-                  title: "Valor"
-                  description: "Valor original da cobrança."
+                  title: Valor
+                  description: Valor original da cobrança.
         - type: "object"
           properties:
             tributo:
@@ -8351,17 +8351,16 @@ components:
       properties:
         politicaRetentativa:
           type: "string"
-          title: "Política de retentativa da cobrança recorrente"
           enum:
             - "NAO_PERMITE"
             - "PERMITE_3R_7D"
+          title: Política de retentativa da cobrança recorrente
     CobRStatus:
       type: "object"
       title: "Status da Cobrança Recorrente"
       properties:
         status:
           type: "string"
-          title: "Status do registro da cobrança"
           enum:
             - "CRIADA"
             - "ATIVA"
@@ -8369,15 +8368,16 @@ components:
             - "EXPIRADA"
             - "REJEITADA"
             - "CANCELADA"
+          title: Status do registro da cobrança
     CobRStatusRevisada:
       type: "object"
       title: "Status da Cobrança Recorrente"
       properties:
         status:
           type: "string"
-          title: "Status do registro da cobrança"
           enum:
             - "CANCELADA"
+          title: Status do registro da cobrança
     CobRBase:
       type: "object"
       title: "Cobrança Recorrente Base"
@@ -8386,9 +8386,9 @@ components:
       properties:
         infoAdicional:
           type: "string"
-          title: "Informações adicionais da fatura."
-          description: "Informações adicionais da fatura."
           maxLength: 140
+          title: Informações adicionais da fatura.
+          description: Informações adicionais da fatura.
         calendario:
           type: "object"
           title: "Informações sobre calendário da cobrança"
@@ -8398,9 +8398,9 @@ components:
             dataDeVencimento:
               allOf:
                 - $ref: "#/components/schemas/Data"
-              title: "Data de vencimento da cobrança"
-              description: "Trata-se de uma data, no formato `YYYY-MM-DD`, segundo ISO 8601. É a data de vencimento da cobrança."
               example: "2023-04-01"
+              title: Data de vencimento da cobrança
+              description: Trata-se de uma data, no formato `YYYY-MM-DD`, segundo ISO 8601. É a data de vencimento da cobrança.
         valor:
           type: "object"
           title: "Valor da cobrança recorrente"
@@ -8410,8 +8410,8 @@ components:
             original:
               allOf:
                 - $ref: "#/components/schemas/ValorDecimal"
-              title: "Valor"
-              description: "Valor original da cobrança."
+              title: Valor
+              description: Valor original da cobrança.
         ajusteDiaUtil:
           type: "boolean"
           title: "Ajuste data prevista para liquidação para próximo dia útil"
@@ -8430,9 +8430,9 @@ components:
           $ref: "#/components/schemas/ChavePixCobranca"
         solicitacaoPagador:
           type: "string"
-          title: "Solicitação ao pagador"
-          description: "O campo solicitacaoPagador, opcional, determina um texto a ser apresentado ao pagador para que ele possa digitar uma informação correlata, em formato livre, a ser enviada ao recebedor. Esse texto será preenchido, na pacs.008, pelo PSP do pagador, no campo RemittanceInformation <RmtInf>. O tamanho do campo <RmtInf> na pacs.008 está limitado a 140 caracteres."
           maxLength: 140
+          title: Solicitação ao pagador
+          description: O campo solicitacaoPagador, opcional, determina um texto a ser apresentado ao pagador para que ele possa digitar uma informação correlata, em formato livre, a ser enviada ao recebedor. Esse texto será preenchido, na pacs.008, pelo PSP do pagador, no campo RemittanceInformation <RmtInf>. O tamanho do campo <RmtInf> na pacs.008 está limitado a 140 caracteres.
         infoAdicionais:
           type: "array"
           title: "Informações adicionais"
@@ -8444,14 +8444,14 @@ components:
             properties:
               nome:
                 type: "string"
-                title: "Nome"
-                description: "Nome do campo."
                 maxLength: 50
+                title: Nome
+                description: Nome do campo.
               valor:
                 type: "string"
-                title: "Valor"
-                description: "Dados do campo."
                 maxLength: 200
+                title: Valor
+                description: Dados do campo.
     CobBaseCopiaCola:
       type: "object"
       title: "Cobrança Base com Copia e Cola"
@@ -8461,9 +8461,9 @@ components:
           properties:
             pixCopiaECola:
               type: "string"
-              title: "Pix Copia e Cola correspondente à cobrança."
-              description: "Este campo retorna o valor do Pix Copia e Cola correspondente à cobrança. Trata-se da sequência de caracteres que representa o BR Code."
               maxLength: 512
+              title: Pix Copia e Cola correspondente à cobrança.
+              description: Este campo retorna o valor do Pix Copia e Cola correspondente à cobrança. Trata-se da sequência de caracteres que representa o BR Code.
         - $ref: "#/components/schemas/CobBase"
     CobSolicitada:
       type: "object"
@@ -8561,9 +8561,9 @@ components:
           properties:
             status:
               type: "string"
-              title: "Status do registro da cobrança"
               enum:
                 - "REMOVIDA_PELO_USUARIO_RECEBEDOR"
+              title: Status do registro da cobrança
         - type: "object"
           properties:
             valor:
@@ -8596,9 +8596,9 @@ components:
           properties:
             status:
               type: "string"
-              title: "Status do registro da cobrança"
               enum:
                 - "REMOVIDA_PELO_USUARIO_RECEBEDOR"
+              title: Status do registro da cobrança
         - type: "object"
           properties:
             valor:
@@ -8721,7 +8721,12 @@ components:
         - $ref: "#/components/schemas/ValorLiquidoEstimado"
     CobStatus:
       type: "string"
-      title: "Status do registro da cobrança."
+      enum:
+        - "ATIVA"
+        - "CONCLUIDA"
+        - "REMOVIDA_PELO_USUARIO_RECEBEDOR"
+        - "REMOVIDA_PELO_PSP"
+      title: Status do registro da cobrança.
       description: |
         Estado do registro da cobrança. Não se confunde com o estado da cobrança em si, ou seja, não guarda relação com o fato de a cobrança encontrar-se vencida ou expirada, por exemplo.
 
@@ -8730,14 +8735,15 @@ components:
         - `CONCLUIDA`: indica que o registro se refere a uma cobrança que já foi paga e, por conseguinte, não pode acolher outro pagamento;
         - `REMOVIDA_PELO_USUARIO_RECEBEDOR`: indica que o usuário recebedor solicitou a remoção do registro da cobrança;
         - `REMOVIDA_PELO_PSP`: indica que o PSP Recebedor solicitou a remoção do registro da cobrança.
+    CobVStatus:
+      type: "string"
       enum:
         - "ATIVA"
         - "CONCLUIDA"
         - "REMOVIDA_PELO_USUARIO_RECEBEDOR"
         - "REMOVIDA_PELO_PSP"
-    CobVStatus:
-      type: "string"
-      title: "Status do registro da cobrança com vencimento."
+        - "REMOVIDA_PELO_PSP_BOLETO"
+      title: Status do registro da cobrança com vencimento.
       description: |
         Estado do registro da cobrança com vencimento. Não se confunde com o estado da cobrança em si, ou seja, não guarda relação com o fato de a cobrança encontrar-se vencida ou expirada, por exemplo.
 
@@ -8748,12 +8754,6 @@ components:
         - `REMOVIDA_PELO_USUARIO_RECEBEDOR`: indica que o usuário recebedor solicitou a remoção do registro da cobrança;
         - `REMOVIDA_PELO_PSP`: indica que o PSP Recebedor solicitou a remoção do registro da cobrança; e
         - `REMOVIDA_PELO_PSP_BOLETO`: indica que o PSP Recebedor solicitou a remoção do registro de cobrança, porque o pagamento é possível apenas por boleto.
-      enum:
-        - "ATIVA"
-        - "CONCLUIDA"
-        - "REMOVIDA_PELO_USUARIO_RECEBEDOR"
-        - "REMOVIDA_PELO_PSP"
-        - "REMOVIDA_PELO_PSP_BOLETO"
     LoteCobVGerado:
       title: "Lote de cobranças com vencimento gerado"
       type: "object"
@@ -8762,15 +8762,15 @@ components:
         id:
           type: "integer"
           format: "int64"
-          title: "Id do lote"
+          title: Id do lote
         descricao:
           type: "string"
-          title: "Descrição do lote"
+          title: Descrição do lote
         criacao:
           allOf:
             - $ref: "#/components/schemas/DataHoraCriacao"
-          title: "Data de criação do lote"
-          description: "Timestamp que indica o momento em que foi criado o lote. Respeita o formato definido na RFC 3339."
+          title: Data de criação do lote
+          description: Timestamp que indica o momento em que foi criado o lote. Respeita o formato definido na RFC 3339.
         cobsv:
           type: "array"
           items:
@@ -8837,15 +8837,15 @@ components:
         id:
           type: "integer"
           format: "int64"
-          title: "Identificador do lote em formato numérico."
+          title: Identificador do lote em formato numérico.
         descricao:
           type: "string"
-          title: "Descrição do lote"
+          title: Descrição do lote
         criacao:
           allOf:
             - $ref: "#/components/schemas/DataHoraCriacao"
-          title: "Data de criação do lote"
-          description: "Timestamp que indica o momento em que foi criado o lote. Respeita o formato definido na RFC 3339."
+          title: Data de criação do lote
+          description: Timestamp que indica o momento em que foi criado o lote. Respeita o formato definido na RFC 3339.
         cobsv:
           type: "array"
           items:
@@ -8856,18 +8856,18 @@ components:
                 $ref: "#/components/schemas/TxId"
               status:
                 type: "string"
-                title: "Status da solicitação de criação/alteração da cobrança no contexto de criação via lote"
                 enum:
                   - "EM_PROCESSAMENTO"
                   - "CRIADA"
                   - "NEGADA"
+                title: Status da solicitação de criação/alteração da cobrança no contexto de criação via lote
               problema:
                 $ref: "#/components/schemas/Problema"
               criacao:
                 allOf:
                   - $ref: "#/components/schemas/DataHoraCriacao"
-                description: "Data e hora em que a cobrança foi criada. Respeita RFC 3339."
                 readOnly: true
+                description: Data e hora em que a cobrança foi criada. Respeita RFC 3339.
     LotesCobVConsultados:
       title: "Lotes de solicitações de cobranças com vencimento"
       type: "object"
@@ -8979,14 +8979,14 @@ components:
     LocalizacaoPayloadCobranca:
       allOf:
         - $ref: "#/components/schemas/LocalizacaoPayload"
-      description: "Localização do Payload a ser informada na criação da cobrança."
       example: "pix.example.com/qr/v2/2353c790eefb11eaadc10242ac120002"
+      description: Localização do Payload a ser informada na criação da cobrança.
     LocalizacaoPayload:
       type: "string"
-      title: "Localização do payload"
       maxLength: 77
       format: uri
       readOnly: true
+      title: Localização do payload
     PayloadLocation:
       type: "object"
       title: "Location do Payload"
@@ -8999,15 +8999,15 @@ components:
           $ref: "#/components/schemas/LocalizacaoPayloadCobranca"
         tipoCob:
           type: "string"
-          title: "Tipo da cobrança"
           enum:
             - "cob"
             - "cobv"
+          title: Tipo da cobrança
         criacao:
           allOf:
             - $ref: "#/components/schemas/DataHoraCriacao"
-          description: "Data e hora em que a location foi criada. Respeita RFC 3339."
           readOnly: true
+          description: Data e hora em que a location foi criada. Respeita RFC 3339.
     PayloadLocationSolicitada:
       type: "object"
       title: "Location do Payload Solicitada"
@@ -9016,10 +9016,10 @@ components:
       properties:
         tipoCob:
           type: "string"
-          title: "Tipo da cobrança"
           enum:
             - "cob"
             - "cobv"
+          title: Tipo da cobrança
     PayloadLocationRecSolicitada:
       type: "object"
       title: "Location do Payload Solicitada"
@@ -9028,9 +9028,9 @@ components:
       properties:
         tipo:
           type: "string"
-          title: "Tipo da cobrança"
           enum:
             - "rec"
+          title: Tipo da cobrança
     PayloadLocationRecGerada:
       type: "object"
       title: "Location do Payload Completa"
@@ -9042,13 +9042,13 @@ components:
         location:
           allOf:
             - $ref: "#/components/schemas/LocalizacaoPayload"
-          description: "Localização do Payload a ser informada na criação da recorrência."
           example: "pix.example.com/qr/v2/rec/2353c790eefb11eaadc10242ac120002"
+          description: Localização do Payload a ser informada na criação da recorrência.
         criacao:
           allOf:
             - $ref: "#/components/schemas/DataHoraCriacao"
-          description: "Data e hora em que a location foi criada. Respeita RFC 3339."
           readOnly: true
+          description: Data e hora em que a location foi criada. Respeita RFC 3339.
     PayloadLocationRecCompleta:
       type: "object"
       title: "Location do Payload Completa"
@@ -9073,15 +9073,15 @@ components:
           $ref: "#/components/schemas/LocalizacaoPayloadCobranca"
         tipoCob:
           type: "string"
-          title: "Tipo da cobrança"
           enum:
             - "cob"
             - "cobv"
+          title: Tipo da cobrança
         criacao:
           allOf:
             - $ref: "#/components/schemas/DataHoraCriacao"
-          description: "Data e hora em que a location foi criada. Respeita RFC 3339."
           readOnly: true
+          description: Data e hora em que a location foi criada. Respeita RFC 3339.
     PayloadLocationCob:
       type: "object"
       title: "Location do Payload"
@@ -9107,20 +9107,20 @@ components:
         cpf:
           allOf:
             - $ref: "#/components/schemas/IdentificadorCPF"
-          title: "CPF"
-          description: "Filtro pelo CPF do devedor. Não pode ser utilizado ao mesmo tempo que o CNPJ."
+          title: CPF
+          description: Filtro pelo CPF do devedor. Não pode ser utilizado ao mesmo tempo que o CNPJ.
         cnpj:
           allOf:
             - $ref: "#/components/schemas/IdentificadorCNPJ"
-          title: "CNPJ"
-          description: "Filtro pelo CNPJ do devedor. Não pode ser utilizado ao mesmo tempo que o CPF."
+          title: CNPJ
+          description: Filtro pelo CNPJ do devedor. Não pode ser utilizado ao mesmo tempo que o CPF.
         locationPresente:
           type: "boolean"
           description: "Filtro pela existência de location vinculada."
         status:
           type: "string"
-          title: "Status do registro da recorrência"
-          description: "Filtro pelo status das recorrências."
+          title: Status do registro da recorrência
+          description: Filtro pelo status das recorrências.
         recebedor:
           type: "object"
           title: "Recebedor"
@@ -9146,20 +9146,20 @@ components:
         cpf:
           allOf:
             - $ref: "#/components/schemas/IdentificadorCPF"
-          title: "CPF"
-          description: "Filtro pelo CPF do devedor. Não pode ser utilizado ao mesmo tempo que o CNPJ."
+          title: CPF
+          description: Filtro pelo CPF do devedor. Não pode ser utilizado ao mesmo tempo que o CNPJ.
         cnpj:
           allOf:
             - $ref: "#/components/schemas/IdentificadorCNPJ"
-          title: "CNPJ"
-          description: "Filtro pelo CNPJ do devedor. Não pode ser utilizado ao mesmo tempo que o CPF."
+          title: CNPJ
+          description: Filtro pelo CNPJ do devedor. Não pode ser utilizado ao mesmo tempo que o CPF.
         locationPresente:
           type: "boolean"
           description: "Filtro pela existência de location vinculada."
         status:
           type: "string"
-          title: "Status do registro da cobrança"
-          description: "Filtro pelo status das cobranças."
+          title: Status do registro da cobrança
+          description: Filtro pelo status das cobranças.
         paginacao:
           $ref: "#/components/schemas/Paginacao"
     ParametrosConsultaCobR:
@@ -9181,17 +9181,17 @@ components:
         cpf:
           allOf:
             - $ref: "#/components/schemas/IdentificadorCPF"
-          title: "CPF"
-          description: "Filtro pelo CPF do devedor. Não pode ser utilizado ao mesmo tempo que o CNPJ."
+          title: CPF
+          description: Filtro pelo CPF do devedor. Não pode ser utilizado ao mesmo tempo que o CNPJ.
         cnpj:
           allOf:
             - $ref: "#/components/schemas/IdentificadorCNPJ"
-          title: "CNPJ"
-          description: "Filtro pelo CNPJ do devedor. Não pode ser utilizado ao mesmo tempo que o CPF."
+          title: CNPJ
+          description: Filtro pelo CNPJ do devedor. Não pode ser utilizado ao mesmo tempo que o CPF.
         status:
           type: "string"
-          title: "Status do registro da cobrança"
-          description: "Filtro pelo status das cobranças."
+          title: Status do registro da cobrança
+          description: Filtro pelo status das cobranças.
         recebedor:
           type: "object"
           title: "Recebedor"
@@ -9273,8 +9273,8 @@ components:
     HorarioProcessamentoPix:
       allOf:
         - $ref: "#/components/schemas/DataHora"
-      title: "Horário"
-      description: "Horário em que o Pix foi processado no PSP."
+      title: Horário
+      description: Horário em que o Pix foi processado no PSP.
     Pix:
       type: "object"
       title: "Pix"
@@ -9289,8 +9289,8 @@ components:
         valor:
           allOf:
             - $ref: "#/components/schemas/ValorDecimal"
-          title: "Valor do Pix."
-          description: "Valor do Pix."
+          title: Valor do Pix.
+          description: Valor do Pix.
         componentesValor:
           type: "object"
           title: "Informações sobre o valor do Pix"
@@ -9471,8 +9471,8 @@ components:
           $ref: "#/components/schemas/HorarioProcessamentoPix"
         infoPagador:
           type: "string"
-          title: "Informação livre do pagador"
           maxLength: 140
+          title: Informação livre do pagador
         devolucoes:
           type: "array"
           title: "Devoluções"
@@ -9484,7 +9484,7 @@ components:
         valorLiquido:
           allOf:
             - $ref: "#/components/schemas/ValorDecimal"
-          title: "Valor Líquido do Pix."
+          title: Valor Líquido do Pix.
           description: |-
             Valor líquido do Pix após recolhimento de CBS e IBS.
 
@@ -9504,8 +9504,8 @@ components:
         valor:
           allOf:
             - $ref: "#/components/schemas/ValorDecimal"
-          title: "Valor do Pix."
-          description: "Valor do Pix."
+          title: Valor do Pix.
+          description: Valor do Pix.
         componentesValor:
           type: "object"
           title: "Informações sobre o valor do Pix"
@@ -9675,8 +9675,8 @@ components:
           $ref: "#/components/schemas/HorarioProcessamentoPix"
         infoPagador:
           type: "string"
-          title: "Informação livre do pagador"
           maxLength: 140
+          title: Informação livre do pagador
         devolucoes:
           type: "array"
           title: "Devoluções"
@@ -9688,7 +9688,7 @@ components:
         valorLiquido:
           allOf:
             - $ref: "#/components/schemas/ValorDecimal"
-          title: "Valor Líquido do Pix."
+          title: Valor Líquido do Pix.
           description: |-
             Valor líquido do Pix após recolhimento de CBS e IBS.
 
@@ -9704,33 +9704,33 @@ components:
             valor:
               allOf:
                 - $ref: "#/components/schemas/ValorDecimal"
-              title: "Valor original"
-              description: "Valor original do Pix."
+              title: Valor original
+              description: Valor original do Pix.
     ModalidadeAgenteSaque:
       type: "string"
-      title: "Modalidade do Agente"
-      description: |
-        ##### Modalidade do Agente
-        <table><tr><th>SIGLA</th><th>Descrição</th></tr><tr><td>AGTEC</td><td>Agente Estabelecimento Comercial</td></tr><tr><td>AGTOT</td><td>Agente Outra Espécie de Pessoa Jurídica ou Correspondente no País</td></tr><tr><td>AGPSS</td><td>Em desuso. Utilizar <b>AGFSS</b>.</td></tr><tr><td>AGFSS</td><td>Agente Facilitador de Serviço de Saque</td></tr></table>
       enum:
         - "AGTEC"
         - "AGTOT"
         - "AGPSS"
         - "AGFSS"
-    ModalidadeAgenteTroco:
-      type: "string"
-      title: "Modalidade do Agente"
+      title: Modalidade do Agente
       description: |
         ##### Modalidade do Agente
-        <table><tr><th>SIGLA</th><th>Descrição</th></tr><tr><td>AGTEC</td><td>Agente Estabelecimento Comercial</td></tr><tr><td>AGTOT</td><td>Agente Outra Espécie de Pessoa Jurídica ou Correspondente no País</td></tr></table>
+        <table><tr><th>SIGLA</th><th>Descrição</th></tr><tr><td>AGTEC</td><td>Agente Estabelecimento Comercial</td></tr><tr><td>AGTOT</td><td>Agente Outra Espécie de Pessoa Jurídica ou Correspondente no País</td></tr><tr><td>AGPSS</td><td>Em desuso. Utilizar <b>AGFSS</b>.</td></tr><tr><td>AGFSS</td><td>Agente Facilitador de Serviço de Saque</td></tr></table>
+    ModalidadeAgenteTroco:
+      type: "string"
       enum:
         - "AGTEC"
         - "AGTOT"
+      title: Modalidade do Agente
+      description: |
+        ##### Modalidade do Agente
+        <table><tr><th>SIGLA</th><th>Descrição</th></tr><tr><td>AGTEC</td><td>Agente Estabelecimento Comercial</td></tr><tr><td>AGTOT</td><td>Agente Outra Espécie de Pessoa Jurídica ou Correspondente no País</td></tr></table>
     PrestadorDoServicoDeSaque:
       type: "string"
-      title: "Facilitador de Serviço de Saque"
       pattern: "^[0-9A-Z]{8}$"
-      description: "ISPB do Facilitador de Serviço de Saque"
+      title: Facilitador de Serviço de Saque
+      description: ISPB do Facilitador de Serviço de Saque
     PixValorSaque:
       type: "object"
       properties:
@@ -9741,8 +9741,8 @@ components:
             valor:
               allOf:
                 - $ref: "#/components/schemas/ValorDecimal"
-              title: "Valor do Saque Pix"
-              description: "Valor do Saque Pix."
+              title: Valor do Saque Pix
+              description: Valor do Saque Pix.
             modalidadeAgente:
               $ref: "#/components/schemas/ModalidadeAgenteSaque"
             prestadorDoServicoDeSaque:
@@ -9757,8 +9757,8 @@ components:
             valor:
               allOf:
                 - $ref: "#/components/schemas/ValorDecimal"
-              title: "Valor do Troco Pix"
-              description: "Valor do Troco Pix."
+              title: Valor do Troco Pix
+              description: Valor do Troco Pix.
             modalidadeAgente:
               $ref: "#/components/schemas/ModalidadeAgenteTroco"
             prestadorDoServicoDeSaque:
@@ -9773,8 +9773,8 @@ components:
             valor:
               allOf:
                 - $ref: "#/components/schemas/ValorDecimal"
-              title: "Valor relativo aos juros."
-              description: "Valor dos juros."
+              title: Valor relativo aos juros.
+              description: Valor dos juros.
     PixValorMulta:
       type: "object"
       properties:
@@ -9785,8 +9785,8 @@ components:
             valor:
               allOf:
                 - $ref: "#/components/schemas/ValorDecimal"
-              title: "Valor relativo a multa."
-              description: "Valor da multa."
+              title: Valor relativo a multa.
+              description: Valor da multa.
     PixValorDesconto:
       type: "object"
       properties:
@@ -9797,8 +9797,8 @@ components:
             valor:
               allOf:
                 - $ref: "#/components/schemas/ValorDecimal"
-              title: "Valor relativo a desconto."
-              description: "Valor do desconto."
+              title: Valor relativo a desconto.
+              description: Valor do desconto.
     PixValorAbatimento:
       type: "object"
       properties:
@@ -9809,29 +9809,29 @@ components:
             valor:
               allOf:
                 - $ref: "#/components/schemas/ValorDecimal"
-              title: "Valor relativo a abatimento."
-              description: "Valor do abatimento."
+              title: Valor relativo a abatimento.
+              description: Valor do abatimento.
     HorarioDevolucao:
       type: "object"
       properties:
         solicitacao:
           allOf:
             - $ref: "#/components/schemas/DataHora"
-          title: "Horário de solicitação"
-          description: "Horário no qual a devolução foi solicitada no PSP."
+          title: Horário de solicitação
+          description: Horário no qual a devolução foi solicitada no PSP.
         liquidacao:
           allOf:
             - $ref: "#/components/schemas/DataHora"
-          title: "Horário de liquidacao"
-          description: "Horário no qual a devolução foi liquidada no PSP."
+          title: Horário de liquidacao
+          description: Horário no qual a devolução foi liquidada no PSP.
     RtrId:
       type: "string"
-      title: "RtrId"
-      description: "ReturnIdentification que transita na PACS004."
       example: "D12345678202009091000abcde123456"
       pattern: "[a-zA-Z0-9]{32}"
       minLength: 32
       maxLength: 32
+      title: RtrId
+      description: ReturnIdentification que transita na PACS004.
     Devolucao:
       type: "object"
       title: "Devolução"
@@ -9844,32 +9844,32 @@ components:
         valor:
           allOf:
             - $ref: "#/components/schemas/ValorDecimal"
-          title: "Valor a devolver."
-          description: "Valor a devolver."
+          title: Valor a devolver.
+          description: Valor a devolver.
         natureza:
           $ref: "#/components/schemas/DevolucaoNatureza"
         descricao:
           type: "string"
-          title: "Mensagem ao pagador relativa à devolução."
-          description: "O campo `descricao`, opcional, determina um texto a ser apresentado ao pagador contendo informações sobre a devolução. Esse texto será preenchido, na pacs.004, pelo PSP do recebedor, no campo RemittanceInformation. O tamanho do campo na pacs.004 está limitado a 140 caracteres."
           maxLength: 140
+          title: Mensagem ao pagador relativa à devolução.
+          description: O campo `descricao`, opcional, determina um texto a ser apresentado ao pagador contendo informações sobre a devolução. Esse texto será preenchido, na pacs.004, pelo PSP do recebedor, no campo RemittanceInformation. O tamanho do campo na pacs.004 está limitado a 140 caracteres.
         horario:
           $ref: "#/components/schemas/HorarioDevolucao"
         status:
           type: "string"
-          title: "Status"
-          description: "Status da devolução."
           enum: ["EM_PROCESSAMENTO", "DEVOLVIDO", "NAO_REALIZADO"]
+          title: Status
+          description: Status da devolução.
         motivo:
           type: "string"
-          title: "Descrição do status."
+          maxLength: 140
+          title: Descrição do status.
           description: |
             # Status da Devolução
 
             Campo opcional que pode ser utilizado pelo PSP recebedor para detalhar os motivos
             de a devolução ter atingido o status em questão.
             Pode ser utilizado, por exemplo, para detalhar o motivo de a devolução não ter sido realizada.
-          maxLength: 140
     DevolucaoPixAutomatico:
       type: "object"
       title: "Devolução"
@@ -9882,32 +9882,32 @@ components:
         valor:
           allOf:
             - $ref: "#/components/schemas/ValorDecimal"
-          title: "Valor a devolver."
-          description: "Valor a devolver."
+          title: Valor a devolver.
+          description: Valor a devolver.
         natureza:
           $ref: "#/components/schemas/DevolucaoNaturezaPixAutomatico"
         descricao:
           type: "string"
-          title: "Mensagem ao pagador relativa à devolução."
-          description: "O campo `descricao`, opcional, determina um texto a ser apresentado ao pagador contendo informações sobre a devolução. Esse texto será preenchido, na pacs.004, pelo PSP do recebedor, no campo RemittanceInformation. O tamanho do campo na pacs.004 está limitado a 140 caracteres."
           maxLength: 140
+          title: Mensagem ao pagador relativa à devolução.
+          description: O campo `descricao`, opcional, determina um texto a ser apresentado ao pagador contendo informações sobre a devolução. Esse texto será preenchido, na pacs.004, pelo PSP do recebedor, no campo RemittanceInformation. O tamanho do campo na pacs.004 está limitado a 140 caracteres.
         horario:
           $ref: "#/components/schemas/HorarioDevolucao"
         status:
           type: "string"
-          title: "Status"
-          description: "Status da devolução."
           enum: ["EM_PROCESSAMENTO", "DEVOLVIDO", "NAO_REALIZADO"]
+          title: Status
+          description: Status da devolução.
         motivo:
           type: "string"
-          title: "Descrição do status."
+          maxLength: 140
+          title: Descrição do status.
           description: |
             # Status da Devolução
 
             Campo opcional que pode ser utilizado pelo PSP recebedor para detalhar os motivos
             de a devolução ter atingido o status em questão.
             Pode ser utilizado, por exemplo, para detalhar o motivo de a devolução não ter sido realizada.
-          maxLength: 140
     DevolucaoSolicitada:
       type: "object"
       required: ["valor"]
@@ -9915,15 +9915,15 @@ components:
         valor:
           allOf:
             - $ref: "#/components/schemas/ValorDecimal"
-          title: "Valor"
-          description: "Valor solicitado para devolução. A soma dos valores de todas as devolucões não podem ultrapassar o valor total do Pix."
+          title: Valor
+          description: Valor solicitado para devolução. A soma dos valores de todas as devolucões não podem ultrapassar o valor total do Pix.
         natureza:
           $ref: "#/components/schemas/DevolucaoSolicitadaNatureza"
         descricao:
           type: "string"
-          title: "Mensagem ao pagador relativa à devolução."
-          description: "O campo `descricao`, opcional, determina um texto a ser apresentado ao pagador contendo informações sobre a devolução. Esse texto será preenchido, na pacs.004, pelo PSP do recebedor, no campo RemittanceInformation. O tamanho do campo na pacs.004 está limitado a 140 caracteres."
           maxLength: 140
+          title: Mensagem ao pagador relativa à devolução.
+          description: O campo `descricao`, opcional, determina um texto a ser apresentado ao pagador contendo informações sobre a devolução. Esse texto será preenchido, na pacs.004, pelo PSP do recebedor, no campo RemittanceInformation. O tamanho do campo na pacs.004 está limitado a 140 caracteres.
     ParametrosConsultaPayloadLocation:
       type: "object"
       title: "Parâmetros de consulta de locations"
@@ -10029,11 +10029,11 @@ components:
         cpf:
           allOf:
             - $ref: "#/components/schemas/IdentificadorCPF"
-          description: "CPF"
+          description: CPF
         cnpj:
           allOf:
             - $ref: "#/components/schemas/IdentificadorCNPJ"
-          description: "CNPJ"
+          description: CNPJ
         paginacao:
           $ref: "#/components/schemas/Paginacao"
     ParametrosConsultaWebhooks:
@@ -10126,43 +10126,43 @@ components:
       properties:
         paginaAtual:
           type: "integer"
-          title: "Página atual"
-          description: "Número da página recuperada."
           minimum: 0
+          title: Página atual
+          description: Número da página recuperada.
         itensPorPagina:
           type: "integer"
-          title: "Itens por página"
-          description: "Quantidade de registros retornado na página."
           minimum: 1
+          title: Itens por página
+          description: Quantidade de registros retornado na página.
         quantidadeDePaginas:
           type: "integer"
-          title: "Quantidade de páginas"
-          description: "Quantidade de páginas disponíveis para consulta."
           minimum: 1
+          title: Quantidade de páginas
+          description: Quantidade de páginas disponíveis para consulta.
         quantidadeTotalDeItens:
           type: "integer"
-          title: "Quantidade total de itens"
-          description: "Quantidade total de itens disponíveis de acordo com os parâmetros informados."
           minimum: 0
+          title: Quantidade total de itens
+          description: Quantidade total de itens disponíveis de acordo com os parâmetros informados.
     Violacao:
       type: "object"
       title: "Violações"
       properties:
         razao:
           type: "string"
-          title: "Descrição do erro"
-          description: "Descrição do erro"
           example: "Valor da cobrança não pode ser 0.00"
+          title: Descrição do erro
+          description: Descrição do erro
         propriedade:
           type: "string"
-          title: "Nome da propriedade"
-          description: "Nome da propriedade"
           example: "cob.chave"
+          title: Nome da propriedade
+          description: Nome da propriedade
         valor:
           type: "string"
-          title: "Valor da propriedade"
-          description: "Valor da propriedade"
           example: "061996671234"
+          title: Valor da propriedade
+          description: Valor da propriedade
     Problema:
       type: object
       required: ["type", "title", "status"]
@@ -10170,19 +10170,19 @@ components:
         type:
           type: string
           format: uri
-          description: "URI de referência que identifica o tipo de problema. De acordo com a RFC 7807."
           example: "https://pix.bcb.gov.br/api/v2/error/NaoEncontrado"
+          description: URI de referência que identifica o tipo de problema. De acordo com a RFC 7807.
         title:
           type: string
-          description: "Descrição resumida do problema."
           example: Not found
+          description: Descrição resumida do problema.
         status:
           type: integer
-          description: "Código HTTP do status retornado."
           example: 404
+          description: Código HTTP do status retornado.
         detail:
           type: string
-          description: "Descrição completa do problema."
+          description: Descrição completa do problema.
         correlationId:
           type: string
           description: Identificador de correlação do problema para fins de suporte
@@ -10196,26 +10196,26 @@ components:
     DataCriacao:
       allOf:
         - $ref: "#/components/schemas/Data"
-      title: "Data de Criação"
-      description: "Data de criação do registro, no formato `YYYY-MM-DD`."
+      title: Data de Criação
+      description: Data de criação do registro, no formato `YYYY-MM-DD`.
     DataHora:
       type: "string"
       format: "date-time"
     DataHoraCriacao:
       allOf:
         - $ref: "#/components/schemas/DataHora"
-      title: "Data de Criação"
-      description: "Data e hora de criação do registro, no formato RFC 3339."
+      title: Data de Criação
+      description: Data e hora de criação do registro, no formato RFC 3339.
     Inicio:
       allOf:
         - $ref: "#/components/schemas/DataHora"
-      title: "Data de início"
-      description: "Data e hora inicial do intervalo da consulta, inclusive. O filtro considera registros criados nesse instante ou depois dele. Formato RFC 3339."
+      title: Data de início
+      description: Data e hora inicial do intervalo da consulta, inclusive. O filtro considera registros criados nesse instante ou depois dele. Formato RFC 3339.
     Fim:
       allOf:
         - $ref: "#/components/schemas/DataHora"
-      title: "Data de fim"
-      description: "Data e hora final do intervalo da consulta, inclusive. O filtro considera registros criados nesse instante ou antes dele. Formato RFC 3339."
+      title: Data de fim
+      description: Data e hora final do intervalo da consulta, inclusive. O filtro considera registros criados nesse instante ou antes dele. Formato RFC 3339.
   parameters:
     paginaAtual:
       in: "query"

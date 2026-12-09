@@ -1,4 +1,2 @@
 type: "string"
-title: "Descricao da rejeição"
-description: "Descricao da causa da rejeição"
 maxLength: 400          

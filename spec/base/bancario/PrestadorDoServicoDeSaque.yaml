@@ -1,4 +1,2 @@
 type: "string"
-title: "Facilitador de Serviço de Saque"
 pattern: "^[0-9A-Z]{8}$"
-description: "ISPB do Facilitador de Serviço de Saque"

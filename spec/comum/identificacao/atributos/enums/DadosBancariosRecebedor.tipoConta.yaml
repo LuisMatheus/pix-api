@@ -1,6 +1,4 @@
 type: "string"
-title: "Tipo da conta do usuário recebedor"
-description: "Tipo da conta do usuário recebedor."
 enum:
   - "CORRENTE"
   - "POUPANCA"

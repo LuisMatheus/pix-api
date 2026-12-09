@@ -1,5 +1,4 @@
 type: "string"
-title: "Status da solicitação de criação/alteração da cobrança no contexto de criação via lote"
 enum:
   - "EM_PROCESSAMENTO"
   - "CRIADA"

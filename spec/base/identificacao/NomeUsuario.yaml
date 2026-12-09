@@ -1,4 +1,2 @@
 type: "string"
-title: "Nome"
-description: "Nome do usuário."
 maxLength: 200

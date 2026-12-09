@@ -1,0 +1,15 @@
+herdados/CobVPayloadValor.abatimento.yaml:
+  title: Abatimento aplicado
+  description: Abatimento aplicado à cobrança
+herdados/CobVPayloadValor.desconto.yaml:
+  title: Desconto aplicado
+  description: Descontos aplicados à cobrança
+herdados/CobVPayloadValor.final.yaml:
+  title: Valor final
+  description: Valor final da cobrança.
+herdados/CobVPayloadValor.juros.yaml:
+  title: Juro aplicado
+  description: Juro aplicado à cobrança
+herdados/CobVPayloadValor.multa.yaml:
+  title: Multa aplicada
+  description: Multa aplicada à cobrança

@@ -1,4 +1,2 @@
 type: "string"
-title: "Informações adicionais da fatura."
-description: "Informações adicionais da fatura."
 maxLength: 140

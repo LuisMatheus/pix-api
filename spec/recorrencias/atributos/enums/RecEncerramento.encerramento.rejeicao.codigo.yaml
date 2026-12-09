@@ -1,6 +1,4 @@
 type: "string"
-title: "Código da rejeição"
-description: "Código da rejeição. Corresponde ao código de rejeição presente no catálogo de mensagens."
 enum:
   - AP13
   - AP14

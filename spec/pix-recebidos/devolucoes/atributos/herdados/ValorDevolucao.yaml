@@ -1,4 +1,2 @@
 allOf:
   - $ref: "../../../../base/valores/ValorDecimal.yaml"
-title: "Valor a devolver."
-description: "Valor a devolver."

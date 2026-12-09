@@ -1,4 +1,3 @@
 type: "string"
-title: "URL Webhook"
 format: uri
 example: https://pix.example.com/api/webhookcobv/

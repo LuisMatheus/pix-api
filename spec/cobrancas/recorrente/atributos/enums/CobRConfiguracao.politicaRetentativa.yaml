@@ -1,5 +1,4 @@
 type: "string"
-title: "Política de retentativa da cobrança recorrente"
 enum:
   - "NAO_PERMITE"
   - "PERMITE_3R_7D"

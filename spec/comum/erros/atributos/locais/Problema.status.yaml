@@ -1,3 +1,2 @@
 type: integer
-description: "Código HTTP do status retornado."
 example: 404

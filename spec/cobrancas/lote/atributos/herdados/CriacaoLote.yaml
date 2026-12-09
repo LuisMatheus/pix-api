@@ -1,4 +1,2 @@
 allOf:
   - $ref: "../../../../base/datas/DataHoraCriacao.yaml"
-title: "Data de criação do lote"
-description: "Timestamp que indica o momento em que foi criado o lote. Respeita o formato definido na RFC 3339."

@@ -1,4 +1,3 @@
 allOf:
   - $ref: "../../../../base/locations/LocalizacaoPayload.yaml"
-description: "Localização do Payload a ser informada na criação da recorrência."
 example: "pix.example.com/qr/v2/rec/2353c790eefb11eaadc10242ac120002"

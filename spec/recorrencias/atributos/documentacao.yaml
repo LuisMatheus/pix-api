@@ -1,0 +1,74 @@
+enums/RecAtivacao.ativacao.tipoJornada.yaml:
+  title: Jornada de ativação
+  description: |
+    Dado relacionado ao caminho percorrido pelo processo de adesão a recorrência pelo usuário pagador, os valores possíveis são:
+      - JORNADA_1: Usuário pagador aceitou a recorrência através de notificação externa ao ecossistema
+      - JORNADA_2: Usuário pagador aceitou a recorrência através de leitura de QR Code de recorrência
+      - JORNADA_3: Usuário pagador iniciou a recorrência através de leitura de QR Code composto e pagamento de cobrança imediata. O uso desta jornada torna obrigatório o preenchimento da informação dadosJornada.txid
+      - JORNADA_4: Usuário pagador escolheu aderir à recorrência através de leitura de QR Code composto relacionado à cobrança com vencimento ou estática relacionada a um contrato vigente
+      - AGUARDANDO_DEFINICAO: Valor inicial posterior a criação e anterior a ativação da recorrência.
+enums/RecAtualizacao.atualizacao.status.yaml:
+  title: Status da recorrência
+  description: Status da recorrência.
+enums/RecBase.calendario.periodicidade.yaml:
+  title: Periodicidade das cobranças recorrentes.
+enums/RecCompleta.dadosQR.jornada.yaml:
+  title: Jornada de ativação
+enums/RecConfiguracao.politicaRetentativa.yaml:
+  title: Política de retentativa pós vencimento da recorrência
+enums/RecEncerramento.encerramento.cancelamento.codigo.yaml:
+  title: Código do cancelamento
+  description: Código do cancelamento. Corresponde ao código de cancelamento presente no catálogo de mensagens. **IMPORTANTE:** `PCFD` e `ERSL` estão em desuso (deprecated) sem substitutos.
+enums/RecEncerramento.encerramento.cancelamento.solicitante.yaml:
+  title: Solicitante do cancelamento
+enums/RecEncerramento.encerramento.rejeicao.codigo.yaml:
+  title: Código da rejeição
+  description: Código da rejeição. Corresponde ao código de rejeição presente no catálogo de mensagens.
+enums/RecRevisada.status.yaml:
+  title: Status do registro da recorrência
+enums/RecStatus.status.yaml:
+  title: Status do registro da recorrência
+herdados/DadosPagadorRec.pagador.codMun.yaml:
+  description: |
+    Código baseado na Tabela de Códigos de Municípios do __[IBGE](https://www.ibge.gov.br/explica/codigos-dos-municipios.php)__ que apresenta a lista dos municípios brasileiros associados a um código composto de 7 dígitos, sendo os dois primeiros referentes ao código da Unidade da Federação.
+herdados/DadosPagadorRec.pagador.ispbParticipante.yaml:
+  title: ISPB do PSP pagador.
+  description: ISPB do PSP pagador.
+herdados/DataInicialRecorrencia.yaml:
+  title: Data estimada de primeiro pagamento.
+  description: Trata-se de uma data, no formato `YYYY-MM-DD`, segundo ISO 8601. Data estimada de primeiro pagamento.
+herdados/RecAtualizacao.atualizacao.data.yaml:
+  description: Data e hora do registro de status atualizado. Respeita RFC 3339.
+herdados/RecBase.calendario.dataFinal.yaml:
+  title: Data final da vigência.
+  description: Campo opcional que deve ser preenchido para autorizações com vigência pré-definida, devendo ser compatível com os valores informados em tipoFrequencia e a dataInicialRecorrencia. Não deve ser preenchido para autorizações por tempo indeterminado. Trata-se de uma data, no formato `YYYY-MM-DD`, segundo ISO 8601.
+herdados/RecBase.valor.valorMinimoRecebedor.yaml:
+  title: Valor mínimo da recorrência
+  description: Campo opcional. Valor definido pelo usuário recebedor. Se o usuário pagador atribuir um valor máximo para os pagamentos daquela autorização, ele não poderá ser inferior ao piso definido pelo usuário recebedor. Não pode ser preenchido nas autorizações de valor fixo, ou seja, com campo valor preenchido.
+herdados/RecBase.valor.valorRec.yaml:
+  title: Valor da recorrência
+  description: Campo opcional, deve ser preenchido apenas quando o valor dos pagamentos for fixo ou não for sujeito a alteração durante a vigência da autorização.
+locais/Convenio.yaml:
+  title: Convênio
+  description: Convênio entre usuário e participante recebedor.
+locais/NomeUsuarioRecorrencia.yaml:
+  title: Nome
+  description: Nome do usuário.
+locais/RecBase.vinculo.contrato.yaml:
+  title: Objeto da autorização
+  description: Número, identificador, ou código que representa o objeto da autorização (contrato, pedido etc.).
+locais/RecBase.vinculo.objeto.yaml:
+  title: Identificador do objeto de vínculo
+  description: Campo de texto livre para informações referentes ao contrato que permitam ao usuário pagador reconhecer o objeto dos pagamentos periódicos por meio do Pix Automático.
+locais/RecCompleta.dadosQR.pixCopiaECola.yaml:
+  title: Pix Copia e Cola correspondente à Recorrência.
+  description: Este campo retorna o valor do Pix Copia e Cola correspondente à recorrência. Trata-se da sequência de caracteres que representa o BR Code.
+locais/RecEncerramento.encerramento.cancelamento.descricao.yaml:
+  title: Descricao do cancelamento
+  description: Descricao do cancelamento.
+locais/RecEncerramento.encerramento.rejeicao.descricao.yaml:
+  title: Descricao da rejeição
+  description: Descricao da causa da rejeição
+locais/StatusConsultaRecorrencia.yaml:
+  title: Status do registro da recorrência
+  description: Filtro pelo status das recorrências.

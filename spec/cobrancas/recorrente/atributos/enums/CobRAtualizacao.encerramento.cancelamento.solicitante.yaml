@@ -1,5 +1,4 @@
 type: "string"
-title: "Solicitante do cancelamento"
 enum:
   - PSP_PAGADOR
   - USUARIO_PAGADOR

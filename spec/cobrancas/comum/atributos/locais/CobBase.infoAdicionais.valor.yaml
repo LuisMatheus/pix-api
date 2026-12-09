@@ -1,4 +1,2 @@
 type: "string"
-title: "Valor"
-description: "Dados do campo."
 maxLength: 200

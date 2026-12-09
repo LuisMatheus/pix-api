@@ -1,5 +1,4 @@
 type: "string"
-title: "Localização do payload"
 maxLength: 77
 format: uri
 readOnly: true

@@ -3,5 +3,3 @@ format: "int32"
 minimum: 0
 maximum: 1
 default: 0
-title: "Modalidade de alteração do troco"
-description: "Modalidade de alteração de valor do troco. Quando não preenchido o valor assumido é o 0 (zero)."

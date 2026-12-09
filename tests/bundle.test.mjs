@@ -159,3 +159,83 @@ maxLength: 140
   write('cobrancas/atributos/herdados/Descricao.yaml', '$ref: "Descricao.yaml"\n');
   assert.throws(() => bundle(root), /Referência circular em tipos/);
 });
+
+test('a montagem aplica os catálogos a bases registradas e a cada uso de atributos locais', (t) => {
+  mkdirSync('reports', { recursive: true });
+  const root = mkdtempSync(join('reports', 'test-bundle-docs-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const write = (file, text) => writeFileSync(join(root, file), text);
+  mkdirSync(join(root, 'base'), { recursive: true });
+  mkdirSync(join(root, 'cobrancas', 'atributos', 'locais'), { recursive: true });
+  write('openapi.yaml', `openapi: 3.0.0
+paths: {}
+components:
+  schemas:
+    Texto:
+      $ref: base/Texto.yaml
+    Cobranca:
+      $ref: cobranca.yaml
+`);
+  write('base/Texto.yaml', 'type: string\npattern: "^[A-Z]+$"\nexample: PIX\n');
+  write('base/documentacao.yaml', `Texto.yaml:
+  title: Texto
+  description: |
+    Letras maiúsculas.
+
+    Pode ser reutilizado.
+`);
+  write('cobranca.yaml', `type: object
+properties:
+  base:
+    $ref: base/Texto.yaml
+  primeiro:
+    $ref: cobrancas/atributos/locais/Codigo.yaml
+  segundo: { $ref: cobrancas/atributos/locais/Codigo.yaml }
+`);
+  write('cobrancas/atributos/locais/Codigo.yaml', `allOf:
+  - $ref: ../../../base/Texto.yaml
+maxLength: 10
+example: PIX
+`);
+  const update = description => write('cobrancas/atributos/documentacao.yaml', `locais/Codigo.yaml:
+  description: ${description}\n`);
+
+  for (const description of ['Código da cobrança.', 'Código atualizado.']) {
+    update(description);
+    const { Texto, Cobranca } = parse(bundle(root)).components.schemas;
+    assert.deepEqual(Texto, {
+      type: 'string', pattern: '^[A-Z]+$', example: 'PIX', title: 'Texto',
+      description: 'Letras maiúsculas.\n\nPode ser reutilizado.\n',
+    });
+    assert.deepEqual(Cobranca.properties.base, { $ref: '#/components/schemas/Texto' });
+    assert.deepEqual(Cobranca.properties.primeiro, {
+      allOf: [{ $ref: '#/components/schemas/Texto' }], maxLength: 10, example: 'PIX', description,
+    });
+    assert.deepEqual(Cobranca.properties.segundo, Cobranca.properties.primeiro);
+  }
+});
+
+test('a montagem aponta entradas inválidas nos catálogos de atributos', (t) => {
+  mkdirSync('reports', { recursive: true });
+  const root = mkdtempSync(join('reports', 'test-bundle-catalogo-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const write = (file, text) => writeFileSync(join(root, file), text);
+  mkdirSync(join(root, 'base'));
+  write('openapi.yaml', 'openapi: 3.0.0\npaths: {}\ncomponents: {}\n');
+  write('base/Texto.yaml', 'type: string\n');
+
+  for (const [catalog, message] of [
+    ['Ausente.yaml: { title: Ausente }\n', /documentacao\.yaml \[Ausente\.yaml\].*inexistente/],
+    ['Texto.yaml: { title: A }\nTexto.yaml: { title: B }\n', /documentacao\.yaml.*Map keys must be unique[\s\S]*Texto\.yaml/],
+    ['Texto.yaml: { title: A, title: B }\n', /documentacao\.yaml.*Map keys must be unique[\s\S]*Texto\.yaml/],
+    ['Texto.yaml: { pattern: "^[A-Z]+$" }\n', /documentacao\.yaml \[Texto\.yaml\].*pattern/],
+    ['Texto.yaml: { description: 10 }\n', /documentacao\.yaml \[Texto\.yaml\].*description precisa ser texto/],
+  ]) {
+    write('base/documentacao.yaml', catalog);
+    assert.throws(() => bundle(root), message);
+  }
+
+  write('base/documentacao.yaml', 'Texto.yaml: { title: Catálogo }\n');
+  write('base/Texto.yaml', 'type: string\ntitle: Definição\n');
+  assert.throws(() => bundle(root), /documentacao\.yaml \[Texto\.yaml\].*title também está definido no atributo/);
+});

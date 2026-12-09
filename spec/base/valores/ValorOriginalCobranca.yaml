@@ -1,4 +1,2 @@
 allOf:
   - $ref: "ValorDecimal.yaml"
-title: "Valor"
-description: "Valor original da cobrança."

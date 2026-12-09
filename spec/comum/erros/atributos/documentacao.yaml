@@ -1,0 +1,19 @@
+locais/Problema.correlationId.yaml:
+  description: Identificador de correlação do problema para fins de suporte
+locais/Problema.detail.yaml:
+  description: Descrição completa do problema.
+locais/Problema.status.yaml:
+  description: Código HTTP do status retornado.
+locais/Problema.title.yaml:
+  description: Descrição resumida do problema.
+locais/Problema.type.yaml:
+  description: URI de referência que identifica o tipo de problema. De acordo com a RFC 7807.
+locais/Violacao.propriedade.yaml:
+  title: Nome da propriedade
+  description: Nome da propriedade
+locais/Violacao.razao.yaml:
+  title: Descrição do erro
+  description: Descrição do erro
+locais/Violacao.valor.yaml:
+  title: Valor da propriedade
+  description: Valor da propriedade

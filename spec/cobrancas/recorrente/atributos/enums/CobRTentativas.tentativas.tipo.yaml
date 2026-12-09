@@ -1,6 +1,4 @@
 type: "string"
-title: "Tipo da Tentativa"
-description: "Tipo da tentativa da cobrança."
 enum:
   - "AGND"
   - "NTAG"

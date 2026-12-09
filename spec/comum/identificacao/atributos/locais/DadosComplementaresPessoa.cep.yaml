@@ -1,4 +1,2 @@
 type: "string"
-title: "CEP"
-description: "CEP do usuário."
 maxLength: 8

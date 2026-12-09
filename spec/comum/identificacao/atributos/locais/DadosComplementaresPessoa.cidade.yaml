@@ -1,4 +1,2 @@
 type: "string"
-title: "Cidade"
-description: "Cidade do usuário."
 maxLength: 200

@@ -1,4 +1,3 @@
 type: "string"
-title: "Tipo da cobrança"
 enum:
   - "rec"

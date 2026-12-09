@@ -1,4 +1,2 @@
 allOf:
   - $ref: "../../../base/valores/ValorDecimal.yaml"
-title: "Valor do Saque Pix"
-description: "Valor do Saque Pix."

@@ -1,4 +1,2 @@
 type: "string"
-title: "Descricao do cancelamento"
-description: "Descricao do cancelamento."
 maxLength: 400

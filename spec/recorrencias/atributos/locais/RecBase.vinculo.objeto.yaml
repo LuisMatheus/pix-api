@@ -1,6 +1,4 @@
 type: "string"
-title: "Identificador do objeto de vínculo"
-description: "Campo de texto livre para informações referentes ao contrato que permitam ao usuário pagador reconhecer o objeto dos pagamentos periódicos por meio do Pix Automático."
 maxLength: 35
 example: 
   - "Conta de energia Av. Paulista, 1804"

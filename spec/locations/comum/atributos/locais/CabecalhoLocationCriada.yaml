@@ -1,5 +1,3 @@
 type: "string"
 format: "uri"
-title: "Identificador da location criada."
-description: "Identificador da location criada."
 example: "pix.example.com/api/loc/1234567"

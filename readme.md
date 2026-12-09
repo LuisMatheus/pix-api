@@ -24,12 +24,13 @@ O laboratório e seus testes estão no repositório [pix-psp](https://github.com
 
 As fontes do contrato ficam em `spec/`. Edite os módulos e gere o `openapi.yaml` da raiz antes de abrir o pull request. O arquivo da raiz é versionado para manter o endereço público do contrato e permitir a revisão do conteúdo publicado.
 
-O comando `npm run bundle` insere os fragmentos na ordem de `spec/openapi.yaml` e converte as referências entre arquivos em ponteiros internos. O montador preserva a formatação dos módulos e a sequência de chaves do contrato.
+O comando `npm run bundle` insere os fragmentos na ordem de `spec/openapi.yaml`, converte as referências entre arquivos em ponteiros internos e acrescenta os textos dos catálogos de atributos.
 
 ```text
 spec/
   openapi.yaml
   base/
+    documentacao.yaml
     bancario/
     consulta/
     datas/
@@ -44,6 +45,7 @@ spec/
     recorrente/
     lote/
       atributos/
+        documentacao.yaml
         enums/
         herdados/
         locais/
@@ -69,6 +71,8 @@ Para adicionar um modelo ou uma operação, crie o arquivo YAML no domínio e re
 Guarde cada tipo compartilhado em um arquivo de `spec/base/<assunto>/`. Enums compartilhados ficam em `spec/base/enums/`. [Agencia.yaml](spec/base/bancario/Agencia.yaml)
 
 Dentro de cada domínio, use `atributos/locais/` para definições próprias, `atributos/herdados/` para especializações de outros tipos e `atributos/enums/` para enums locais. Procure manter até três definições por cadeia de herança. Em lotes, `InicioConsultaLote` reutiliza `Inicio`, que reutiliza `DataHora`. [InicioConsultaLote.yaml](spec/cobrancas/lote/atributos/herdados/InicioConsultaLote.yaml)
+
+Edite regras como `type`, `pattern`, `default` e `required` nos arquivos de definição. Os exemplos continuam nos arquivos que já os declaram. Edite `title` e `description` no `documentacao.yaml` da pasta `atributos/` do domínio ou no catálogo de `spec/base/`. Cada entrada usa o caminho do atributo a partir do catálogo, como `locais/ModalidadeAlteracaoSaque.yaml`. O bundle reúne as regras e o texto no mesmo contrato. [Definição da modalidade de alteração do saque](spec/cobrancas/imediata/atributos/locais/ModalidadeAlteracaoSaque.yaml) · [Catálogo da cobrança imediata](spec/cobrancas/imediata/atributos/documentacao.yaml)
 
 Modelos, rotas e corpos de requisição compõem seus campos por `$ref` relativos. O bundle insere as definições sem registro no ponto de uso. Registre em `spec/openapi.yaml` os tipos que têm entrada própria em `components.schemas`. [ParametrosConsultaLote.yaml](spec/cobrancas/lote/schemas/ParametrosConsultaLote.yaml)
 
@@ -102,6 +106,8 @@ npm run preview:docs
 ```
 
 Abra [http://localhost:8000](http://localhost:8000). A prévia gera a documentação diretamente de `spec/` e recarrega a página quando você salva uma alteração. Se a compilação falhar, o erro aparece no terminal e o navegador continua exibindo a última versão válida. Para encerrar, pressione `Ctrl+C`.
+
+No VS Code, use `spec/openapi.yaml` para navegar pelas definições e abra o `openapi.yaml` da raiz no 42Crunch para visualizar o contrato completo após rodar `npm run bundle`.
 
 O Redoc usa o mesmo gerador da publicação. Os scripts do Redoc são carregados pela CDN da Redocly. Para atualizar o `openapi.yaml` versionado, execute `npm run bundle`.
 

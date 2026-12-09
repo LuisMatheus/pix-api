@@ -1,7 +1,5 @@
 type: "object"
-title: "Troco"
 required: ["valor", "modalidadeAgente", "prestadorDoServicoDeSaque"]
-description: "Informações relacionadas ao troco"
 properties:
   valor:
     $ref: "./ValorTroco.yaml"

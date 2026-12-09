@@ -1,4 +1,2 @@
 allOf:
   - $ref: "../../../base/bancario/IspbParticipante.yaml"
-title: "ISPB do PSP pagador."
-description: "ISPB do PSP pagador."

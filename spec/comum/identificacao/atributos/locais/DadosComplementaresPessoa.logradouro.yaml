@@ -1,4 +1,2 @@
 type: "string"
-title: "Logradouro"
-description: "Logradouro do usuário."
 maxLength: 200
