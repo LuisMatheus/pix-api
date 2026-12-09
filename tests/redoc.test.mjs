@@ -24,7 +24,7 @@ test('o índice agrupa por tag em ordem alfabética e preserva o contrato', () =
   const posicao = vista.tags.findIndex(tag => tag.name === 'Endpoints');
   assert.equal(vista.tags[posicao - 1].name, 'WebhookCobV');
   const [indice] = vista.tags.splice(posicao, 1);
-  const etiquetas = /\[<span data-metodo="[a-z]+"[^>]*>([A-Z]+)<\/span> \`(\/[^\`]+)\`\]/g;
+  const etiquetas = /<span data-metodo="[a-z]+"[^>]*>([A-Z]+)<\/span> \`(\/[^\`]+)\`/g;
   const secoes = [...indice.description.matchAll(/<h3>([^<]+)<\/h3>\n\n([\s\S]*?)(?=\n\n<h3>|$)/g)];
   const grupos = new Map(secoes.map(([, tag, tabela]) => {
     const rotulos = [...tabela.matchAll(etiquetas)].map(([, metodo, caminho]) => `${metodo} ${caminho}`);

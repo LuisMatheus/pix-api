@@ -22,6 +22,7 @@ const estiloEtiqueta = [
   'text-align: center',
   'vertical-align: middle',
 ].join('; ');
+const cabecalhoTabela = '| <span style="display: inline-block; min-inline-size: min(18rem, 50vw)">Endpoint</span> | Operação |';
 
 export function adicionarIndiceEndpoints(contrato) {
   const tags = [...(contrato.tags ?? [])];
@@ -36,7 +37,7 @@ export function adicionarIndiceEndpoints(contrato) {
       if (!operacao) continue;
 
       const etiqueta = `<span data-metodo="${metodo}" style="${estiloEtiqueta}; background-color: ${cor}">${metodo.toUpperCase()}</span>`;
-      const rotulo = `${etiqueta} \`${caminho}\``;
+      const rotulo = `<span style="display: inline-flex; align-items: center; white-space: nowrap">${etiqueta} \`${caminho}\`</span>`;
       const tag = operacao.tags?.[0];
       const endpoint = tag ? `[${rotulo}](#/${tag.toLowerCase()}/paths/${ponteiro}/${metodo})` : rotulo;
       const resumo = operacao.summary?.replaceAll('|', '\\|').replace(/\s+/g, ' ') ?? '';
@@ -49,7 +50,7 @@ export function adicionarIndiceEndpoints(contrato) {
   // O Redoc transforma títulos Markdown em entradas separadas na navegação.
   const description = gruposOrdenados.map(([nome, linhas]) => {
     const titulo = nome.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-    return [`<h3>${titulo}</h3>`, '', '| Endpoint | Operação |', '| --- | --- |', ...linhas].join('\n');
+    return [`<h3>${titulo}</h3>`, '', cabecalhoTabela, '| --- | --- |', ...linhas].join('\n');
   }).join('\n\n');
   tags.splice(posicao + 1, 0, { name: 'Endpoints', description });
   return { ...contrato, tags };
