@@ -22,7 +22,22 @@ const estiloEtiqueta = [
   'text-align: center',
   'vertical-align: middle',
 ].join('; ');
-const cabecalhoTabela = '| <span style="display: inline-block; min-inline-size: min(18rem, 50vw)">Endpoint</span> | Operação |';
+const cabecalhoTabela = '| <span data-indice-endpoints>Endpoint</span> | Operação |';
+const seletorTabela = 'table.md:has(th [data-indice-endpoints])';
+
+export const estilosIndiceEndpoints = `
+.md-table-wrapper:has(> table.md th [data-indice-endpoints]) {
+  overflow-x: auto;
+}
+${seletorTabela} {
+  table-layout: fixed;
+  inline-size: 100%;
+  min-inline-size: 30rem;
+}
+${seletorTabela} th:first-child {
+  inline-size: 20rem;
+}
+`;
 
 export function adicionarIndiceEndpoints(contrato) {
   const tags = [...(contrato.tags ?? [])];

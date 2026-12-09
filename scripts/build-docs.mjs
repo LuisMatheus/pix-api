@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parse, stringify } from 'yaml';
-import { adicionarIndiceEndpoints } from './indice-endpoints.mjs';
+import { adicionarIndiceEndpoints, estilosIndiceEndpoints } from './indice-endpoints.mjs';
 
 const [contract = 'openapi.yaml', directory = 'site'] = process.argv.slice(2);
 const bytes = readFileSync(contract);
@@ -24,16 +24,21 @@ try {
     entrada = join(scratch, 'vista.json');
     writeFileSync(entrada, JSON.stringify(vista));
   }
+  const html = join(directory, 'index.html');
   execFileSync(process.execPath, [
     'node_modules/@redocly/cli/bin/cli.js',
     'build-docs', entrada,
     '--config', redocConfig,
-    '--output', join(directory, 'index.html'),
+    '--output', html,
     '--title', 'API Pix',
   ], {
     stdio: 'inherit',
     env: { ...process.env, REDOCLY_TELEMETRY: 'off' },
   });
+  if (vista !== original) {
+    const pagina = readFileSync(html, 'utf8');
+    writeFileSync(html, pagina.replace('</head>', `<style>${estilosIndiceEndpoints}</style>\n</head>`));
+  }
 } finally {
   rmSync(scratch, { recursive: true, force: true });
 }
