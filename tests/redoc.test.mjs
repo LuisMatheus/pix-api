@@ -18,18 +18,31 @@ test('as rotas de gestão usam a mesma base HTTP das respectivas coleções', ()
   }
 });
 
-test('o índice lista os endpoints após a tag de notificações e preserva o contrato', () => {
+test('o índice agrupa por tag em ordem alfabética e preserva o contrato', () => {
   const original = structuredClone(contrato);
   const vista = adicionarIndiceEndpoints(contrato);
   const posicao = vista.tags.findIndex(tag => tag.name === 'Endpoints');
   assert.equal(vista.tags[posicao - 1].name, 'WebhookCobV');
   const [indice] = vista.tags.splice(posicao, 1);
-  const rotulos = [...indice.description.matchAll(/\[\`([A-Z]+ \/[^\`]+)\`\]/g)].map(([, rotulo]) => rotulo);
-  const operacoes = Object.entries(original.paths).flatMap(([caminho, item]) => Object.entries(item)
-    .filter(([, operacao]) => Array.isArray(operacao?.tags))
-    .map(([metodo]) => `${metodo.toUpperCase()} ${caminho}`));
-  assert.deepEqual(new Set(rotulos), new Set(operacoes));
-  assert.equal(rotulos.length, operacoes.length);
+  const etiquetas = /\[<span data-metodo="[a-z]+"[^>]*>([A-Z]+)<\/span> \`(\/[^\`]+)\`\]/g;
+  const secoes = [...indice.description.matchAll(/<h3>([^<]+)<\/h3>\n\n([\s\S]*?)(?=\n\n<h3>|$)/g)];
+  const grupos = new Map(secoes.map(([, tag, tabela]) => {
+    const rotulos = [...tabela.matchAll(etiquetas)].map(([, metodo, caminho]) => `${metodo} ${caminho}`);
+    return [tag, rotulos.sort()];
+  }));
+  const esperados = new Map();
+  for (const [caminho, item] of Object.entries(original.paths)) {
+    for (const [metodo, operacao] of Object.entries(item)) {
+      const tag = operacao?.tags?.[0];
+      if (!tag) continue;
+      if (!esperados.has(tag)) esperados.set(tag, []);
+      esperados.get(tag).push(`${metodo.toUpperCase()} ${caminho}`);
+    }
+  }
+  for (const rotulos of esperados.values()) rotulos.sort();
+  const ordemAlfabetica = [...esperados.keys()].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  assert.deepEqual([...grupos.keys()], ordemAlfabetica);
+  assert.deepEqual(grupos, esperados);
   assert.ok(indice.description.includes('#/cobv/paths/~1cobv~1{txid}/get'));
   assert.deepEqual(vista, original);
   assert.deepEqual(contrato, original);
