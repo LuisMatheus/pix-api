@@ -27,6 +27,8 @@ jobs:
     name: quality-gate
     runs-on: ubuntu-22.04
     timeout-minutes: 15
+    env:
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -35,7 +37,8 @@ jobs:
       - name: Configurar Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22.22.2'
+          node-version-file: .node-version
+          cache: npm
       - name: Instalar dependências
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Conferir contrato gerado
@@ -45,10 +48,8 @@ jobs:
       - name: Validar regras ativas do contrato
         if: ${{ inputs.run_lint }}
         run: npm run lint
-      - name: Comparar contrato com a base do PR
+      - name: Obter o commit base do PR
         if: github.event_name == 'pull_request'
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           if [ -z "$BASE_SHA" ]; then
             echo "O evento do PR não informou o commit da base." >&2
@@ -57,17 +58,23 @@ jobs:
           if ! git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
             git fetch --no-tags --depth=1 origin "$BASE_SHA"
           fi
-          curl --fail --silent --show-error --location --retry 3 \
-            https://github.com/oasdiff/oasdiff/releases/download/v1.39.0/oasdiff_1.39.0_linux_amd64.tar.gz \
-            --output "$RUNNER_TEMP/oasdiff.tar.gz"
-          printf '%s  %s\n' \
-            '71a85930728f367a2086077b7ae1411319421549d18473a3e8258b6451520433' \
-            "$RUNNER_TEMP/oasdiff.tar.gz" | sha256sum --check
-          tar -xzf "$RUNNER_TEMP/oasdiff.tar.gz" -C "$RUNNER_TEMP" oasdiff
+      - name: Conferir a geração do Redoc
+        run: |
+          if [ -n "$BASE_SHA" ] && git diff --quiet "$BASE_SHA" HEAD -- \
+            openapi.yaml redocly.yaml package.json package-lock.json .node-version \
+            scripts/build-docs.mjs scripts/indice-endpoints.mjs; then
+            echo 'O contrato e as entradas do Redoc coincidem com a base do PR.'
+            exit 0
+          fi
+          npm run build:docs -- openapi.yaml reports/redoc
+          test -s reports/redoc/index.html
+          cmp openapi.yaml reports/redoc/openapi.yaml
+      - name: Comparar contrato com a base do PR
+        if: github.event_name == 'pull_request'
+        run: |
           git show "$BASE_SHA:openapi.yaml" > "$RUNNER_TEMP/base-openapi.yaml"
           mkdir -p reports
-          "$RUNNER_TEMP/oasdiff" changelog "$RUNNER_TEMP/base-openapi.yaml" openapi.yaml \
-            --include-path-params --format markdown --lang pt-br > reports/compatibility.md
+          node scripts/oasdiff.mjs "$RUNNER_TEMP/base-openapi.yaml" openapi.yaml > reports/compatibility.md
           cat reports/compatibility.md
           cat reports/compatibility.md >> "$GITHUB_STEP_SUMMARY"
       - name: Disponibilizar relatórios

@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
-const [mode, oasdiff] = process.argv.slice(2);
+const [mode] = process.argv.slice(2);
 const tag = process.env.RELEASE_TAG;
 const heading = `## [${tag}]`;
 const notesPath = 'reports/release-notes.md';
@@ -51,7 +51,8 @@ if (mode === 'validate') {
   appendFileSync(process.env.GITHUB_OUTPUT, `tag=${tag}\nprerelease=${prerelease}\n`);
   console.log(`Release: ${tag}; pré-release: ${prerelease}.`);
 } else if (mode === 'prepare') {
-  if (!oasdiff) throw new Error('Informe o caminho do executável oasdiff.');
+  // O modo update também é executado a partir de uma cópia isolada deste script.
+  const { gerarChangelog } = await import('./oasdiff.mjs');
   const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
   const tags = git('tag', '--merged', 'HEAD', '--list', 'fork-v*').split('\n')
     .map(name => ({ name, version: version(name) }))
@@ -60,21 +61,11 @@ if (mode === 'validate') {
   const previous = tags[0]?.name ?? '';
   mkdirSync('reports/release', { recursive: true });
   writeFileSync('reports/base-openapi.yaml', execFileSync('git', ['show', `${previous || 'HEAD'}:openapi.yaml`], { maxBuffer: 16 * 1024 * 1024 }));
-  const report = execFileSync(oasdiff, [
-    'changelog', 'reports/base-openapi.yaml', 'openapi.yaml',
-    '--include-path-params', '--format', 'markdown', '--lang', 'pt-br',
-  ], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 }).trim();
+  const report = await gerarChangelog('reports/base-openapi.yaml', 'openapi.yaml');
   const description = previous
     ? `Comparação do contrato entre \`${previous}\` e \`${tag}\`.`
     : 'Primeira release do fork. O contrato desta versão é a base inicial das próximas comparações.';
-  // O oasdiff 1.39 traduz as descrições, mas mantém estes textos do template em inglês.
-  const body = report
-    .replace(/^# API Changelog .*$/m, '# Alterações no contrato')
-    .replace(/^## API Changes$/gm, '## Alterações na API')
-    .replace(/^No changes detected$/m, 'Nenhuma alteração detectada no contrato.')
-    .replace(/^No (?:breaking )?changes to report, but the specs are different$/m, 'Os contratos são diferentes, mas não há alterações para relatar.')
-    .replace(/^(#{1,4}) /gm, '##$1 ')
-    || 'Nenhuma alteração no contrato.';
+  const body = report.replace(/^(#{1,4}) /gm, '##$1 ');
   const entry = `${heading}\n\n${description}\n\n${body}\n`;
   writeFileSync(notesPath, entry);
   writeFileSync('reports/release/changelog.md', insertEntry(readFileSync('changelog.md', 'utf8'), entry));

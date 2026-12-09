@@ -1,6 +1,6 @@
 # Scripts da API Pix
 
-Execute os comandos na raiz do repositório. Para o fluxo local, use Node.js 22 e instale as dependências com `npm ci --ignore-scripts`.
+Execute os comandos na raiz do repositório. Para o fluxo local, use a versão do Node.js em [`.node-version`](../.node-version) e instale as dependências com `npm ci --ignore-scripts`.
 
 | Arquivo | Comando ou uso | Função |
 | --- | --- | --- |
@@ -11,6 +11,7 @@ Execute os comandos na raiz do repositório. Para o fluxo local, use Node.js 22 
 | [indice-endpoints.mjs](indice-endpoints.mjs) | Usado pelo build do Redoc | Gera o índice de endpoints a partir do contrato. |
 | [docker-tools.sh](docker-tools.sh) | `./scripts/docker-tools.sh --help` | Executa geração, prévia, changelog, lint ou testes em um container temporário. |
 | [changelog.mjs](changelog.mjs) | `./scripts/docker-tools.sh changelog` | Monta o contrato atual e imprime o relatório do oasdiff. |
+| [oasdiff.mjs](oasdiff.mjs) | `node scripts/oasdiff.mjs <base.yaml> <atual.yaml>` | Baixa e verifica o binário Linux do oasdiff e compara os dois contratos com as mesmas opções usadas no quality gate e na release. |
 | [release-changelog.mjs](release-changelog.mjs) | [Workflow de release](../.github/workflows/release.yml) | Valida a tag do fork, compara o contrato com o da versão anterior via oasdiff e prepara as notas e o changelog. |
 
 ## Visualizar a documentação

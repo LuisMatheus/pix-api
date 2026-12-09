@@ -29,7 +29,8 @@ jobs:
       - name: Configurar Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22.22.2'
+          node-version-file: .node-version
+          cache: npm
       - name: Obter contrato da geração concluída
         if: github.event_name == 'workflow_run'
         uses: actions/download-artifact@v4

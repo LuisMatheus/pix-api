@@ -24,7 +24,8 @@ jobs:
       - name: Configurar Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22.22.2'
+          node-version-file: .node-version
+          cache: npm
       - name: Validar versão do fork
         id: version
         env:
@@ -47,14 +48,7 @@ jobs:
         env:
           RELEASE_TAG: ${{ steps.version.outputs.tag }}
         run: |
-          curl --fail --silent --show-error --location --retry 3 \
-            https://github.com/oasdiff/oasdiff/releases/download/v1.39.0/oasdiff_1.39.0_linux_amd64.tar.gz \
-            --output "$RUNNER_TEMP/oasdiff.tar.gz"
-          printf '%s  %s\n' \
-            '71a85930728f367a2086077b7ae1411319421549d18473a3e8258b6451520433' \
-            "$RUNNER_TEMP/oasdiff.tar.gz" | sha256sum --check
-          tar -xzf "$RUNNER_TEMP/oasdiff.tar.gz" -C "$RUNNER_TEMP" oasdiff
-          node scripts/release-changelog.mjs prepare "$RUNNER_TEMP/oasdiff"
+          node scripts/release-changelog.mjs prepare
           cp scripts/release-changelog.mjs "$RUNNER_TEMP/release-changelog.mjs"
       - name: Preparar arquivos da release
         run: |

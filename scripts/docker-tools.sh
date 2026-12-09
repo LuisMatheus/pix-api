@@ -53,7 +53,8 @@ case "$command" in
     *) echo "Comando de contrato desconhecido: $command" >&2; exit 2 ;;
 esac
 
-project_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+project_dir=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
+node_version=$(cat "$project_dir/.node-version")
 if [ "$command" = preview:docs ]; then
     set -- --init --publish 127.0.0.1:8000:8000 --env PIX_DOCS_HOST=0.0.0.0
 elif [ "$command" = bundle ]; then
@@ -77,7 +78,7 @@ docker run --rm "$@" \
     --env PIX_EXEMPLOS_ESTRITOS \
     --mount "type=bind,source=$project_dir,target=/input,readonly" \
     --workdir /tmp \
-    node:22.22.2-bookworm-slim \
+    "node:${node_version}-bookworm-slim" \
     sh -eu -c '
         tools_dir=$(mktemp -d /tmp/pix-api-tools.XXXXXX)
         cd "$tools_dir"

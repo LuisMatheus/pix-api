@@ -74,7 +74,7 @@ Modelos, rotas e corpos de requisição compõem seus campos por `$ref` relativo
 
 ### Execução local (padrão)
 
-O fluxo padrão é executar os comandos diretamente no terminal, na raiz do repositório. Use Node.js 22.22.2, npm 10 ou superior e Git. Geração, documentação e validação usam o mesmo ambiente Node.js.
+O fluxo padrão é executar os comandos diretamente no terminal, na raiz do repositório. Use npm 10 ou superior, Git e a versão do Node.js definida em [`.node-version`](.node-version). O Docker e os workflows usam essa versão.
 
 O [guia dos scripts](scripts/README.md) descreve os arquivos e os comandos disponíveis.
 
@@ -148,6 +148,8 @@ Para retomar uma regra, altere sua severidade de `off` para `error` em `redocly.
 `quality-gate.yml` confere o arquivo gerado, valida a estrutura e executa as demais regras de lint quando `run_lint` estiver habilitado. Nos PRs, o `oasdiff` gera um relatório de compatibilidade em português, disponível no resumo da execução e no artefato `contract-reports`. Esse relatório apoia a aprovação do gestor; mudanças de compatibilidade são revisadas conforme o versionamento e as regras da API Pix.
 
 A comparação usa o commit exato da base do PR. Se ele não estiver no checkout, o workflow busca apenas esse commit, com profundidade 1 e sem tags.
+
+O quality gate também gera o Redoc e confere o contrato para download nas execuções manuais e nos PRs que alteram o contrato publicado, o gerador do Redoc ou suas dependências. O resultado fica no diretório `redoc/` do artefato `contract-reports`.
 
 A cada push na `master`, `generate-openapi.yml` gera o `openapi.yaml`, disponibiliza o artefato `openapi-contract` e grava um commit com o arquivo atualizado, quando houver diferenças. A validação estrutural é obrigatória. As demais regras são executadas quando `run_lint` estiver habilitado na execução manual. O push do contrato usa o `GITHUB_TOKEN` com permissão de escrita, sem aprovação do gestor, e é recusado se a branch remota avançar durante a execução.
 
