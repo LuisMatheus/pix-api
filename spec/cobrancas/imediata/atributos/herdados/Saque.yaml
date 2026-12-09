@@ -1,0 +1,13 @@
+type: "object"
+title: "Saque"
+required: ["valor", "modalidadeAgente", "prestadorDoServicoDeSaque"]
+description: "Informações relacionadas ao saque"
+properties:
+  valor:
+    $ref: "./ValorSaque.yaml"
+  modalidadeAlteracao:
+    $ref: "../locais/ModalidadeAlteracaoSaque.yaml"
+  modalidadeAgente:
+    $ref: "../../../../base/enums/ModalidadeAgenteSaque.yaml"
+  prestadorDoServicoDeSaque:
+    $ref: "../../../../base/bancario/PrestadorDoServicoDeSaque.yaml"

@@ -6756,8 +6756,7 @@ components:
                 saque:
                   type: "object"
                   title: "Saque"
-                  required:
-                    ["valor", "modalidadeAgente", "prestadorDoServicoDeSaque"]
+                  required: ["valor", "modalidadeAgente", "prestadorDoServicoDeSaque"]
                   description: "Informações relacionadas ao saque"
                   properties:
                     valor:
@@ -6779,8 +6778,7 @@ components:
                 troco:
                   type: "object"
                   title: "Troco"
-                  required:
-                    ["valor", "modalidadeAgente", "prestadorDoServicoDeSaque"]
+                  required: ["valor", "modalidadeAgente", "prestadorDoServicoDeSaque"]
                   description: "Informações relacionadas ao troco"
                   properties:
                     valor:
@@ -7013,8 +7011,7 @@ components:
                 saque:
                   type: "object"
                   title: "Saque"
-                  required:
-                    ["valor", "modalidadeAgente", "prestadorDoServicoDeSaque"]
+                  required: ["valor", "modalidadeAgente", "prestadorDoServicoDeSaque"]
                   description: "Informações relacionadas ao saque"
                   properties:
                     valor:
@@ -7033,8 +7030,7 @@ components:
                 troco:
                   type: "object"
                   title: "Troco"
-                  required:
-                    ["valor", "modalidadeAgente", "prestadorDoServicoDeSaque"]
+                  required: ["valor", "modalidadeAgente", "prestadorDoServicoDeSaque"]
                   description: "Informações relacionadas ao troco"
                   properties:
                     valor:

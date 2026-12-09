@@ -1,0 +1,13 @@
+type: "object"
+title: "Troco"
+required: ["valor", "modalidadeAgente", "prestadorDoServicoDeSaque"]
+description: "Informações relacionadas ao troco"
+properties:
+  valor:
+    $ref: "./ValorTroco.yaml"
+  modalidadeAlteracao:
+    $ref: "../locais/ModalidadeAlteracaoTroco.yaml"
+  modalidadeAgente:
+    $ref: "../../../../base/enums/ModalidadeAgenteTroco.yaml"
+  prestadorDoServicoDeSaque:
+    $ref: "../../../../base/bancario/PrestadorDoServicoDeSaque.yaml"
