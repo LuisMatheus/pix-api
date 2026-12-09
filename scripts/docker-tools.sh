@@ -27,7 +27,6 @@ Exemplos:
   $0 changelog
   $0 changelog --watch
   $0 preview:docs
-  PIX_DOCS_PERFIL=jornadas $0 preview:docs
   $0 lint:full
   $0 test
   PIX_EXEMPLOS_ESTRITOS=1 $0 test:unit
@@ -56,7 +55,7 @@ esac
 
 project_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 if [ "$command" = preview:docs ]; then
-    set -- --init --publish 127.0.0.1:8000:8000 --env PIX_DOCS_HOST=0.0.0.0 --env PIX_DOCS_PERFIL
+    set -- --init --publish 127.0.0.1:8000:8000 --env PIX_DOCS_HOST=0.0.0.0
 elif [ "$command" = bundle ]; then
     mkdir -p "$project_dir/reports"
     output_dir=$(mktemp -d "$project_dir/reports/bundle-docker.XXXXXX")

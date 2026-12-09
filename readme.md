@@ -60,7 +60,6 @@ spec/
   tributos/
   comum/
   documentacao/
-  redoc/
 ```
 
 Abra `spec/openapi.yaml` no VS Code e siga os `$ref` relativos para navegar até cada arquivo. A rota `/cobv/{txid}` fica em `spec/cobrancas/vencimento/paths/cobv-txid.yaml`. Modelos de cobrança como `CobSolicitada` e `CobVSolicitada` reutilizam `CobBase` de `cobrancas/comum/` com `allOf`. Os callbacks ficam ao lado das operações que os registram.
@@ -106,16 +105,7 @@ Abra [http://localhost:8000](http://localhost:8000). A prévia gera a documenta�
 
 O Redoc usa o mesmo gerador da publicação. Os scripts do Redoc são carregados pela CDN da Redocly. Para atualizar o `openapi.yaml` versionado, execute `npm run bundle`.
 
-#### Organizar o menu do Redoc
-
-O [mapa de navegação](spec/redoc/navegacao.yaml) usa `endpoints` como padrão. O menu segue as tags originais da API na mesma ordem da branch `estudo/estrutura-por-tags`. Use `jornadas` para navegar pelo fluxo de trabalho ou `por-assunto` para reunir operações por tema.
-
-```bash
-PIX_DOCS_PERFIL=jornadas npm run preview:docs
-PIX_DOCS_PERFIL=por-assunto npm run build:docs
-```
-
-Para colocar Webhooks no topo, mova seu bloco para o início da lista `grupos` do perfil. Para definir outra organização, adicione um perfil em `perfis`, inclua cada tag em um grupo e indique o nome em `perfilPadrao`. A prévia acompanha as alterações no mapa. A organização do menu é aplicada ao HTML, e o download oferece o contrato original.
+O menu segue a ordem das tags do contrato. A entrada **Endpoints** reúne as operações após **Gerenciamento de notificações de cobranças com vencimento**. O download disponibiliza o YAML original.
 
 `check:bundle` confere se o arquivo da raiz corresponde aos módulos atuais em `spec/`.
 
@@ -127,7 +117,7 @@ Para visualizar pelo Docker, execute na raiz:
 ./scripts/docker-tools.sh preview:docs
 ```
 
-Abra [http://localhost:8000](http://localhost:8000). O container acompanha as alterações de `spec/`, incluindo o mapa de navegação. Para escolher outro perfil ao iniciar, use, por exemplo, `PIX_DOCS_PERFIL=jornadas ./scripts/docker-tools.sh preview:docs`. O contrato em uso pela prévia fica disponível em [http://localhost:8000/openapi.yaml](http://localhost:8000/openapi.yaml).
+Abra [http://localhost:8000](http://localhost:8000). O container acompanha as alterações de `spec/`. O contrato em uso pela prévia fica disponível em [http://localhost:8000/openapi.yaml](http://localhost:8000/openapi.yaml).
 
 ### Editar exemplos de listas no VS Code
 

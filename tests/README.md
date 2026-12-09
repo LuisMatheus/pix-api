@@ -23,7 +23,7 @@ Para rodar as mesmas suítes pelo Docker, execute os comandos abaixo na raiz. O 
 | Arquivo | O que verifica ou fornece |
 | --- | --- |
 | [bundle.test.mjs](bundle.test.mjs) | Preservação da ordem, da formatação e dos exemplos ao montar o contrato. |
-| [navegacao-redoc.test.mjs](navegacao-redoc.test.mjs) | Seleção de perfis, agrupamento de tags e preservação das operações e dos callbacks. |
+| [redoc.test.mjs](redoc.test.mjs) | Índice de endpoints, preservação do contrato e servidores das rotas de gestão. |
 | [unit.test.mjs](unit.test.mjs) | Conformidade dos exemplos com os esquemas e regras de CPF, Pix, valores e paginação. |
 | [request.test.mjs](request.test.mjs) | Transporte HTTP de exemplos de operações e callbacks usando um servidor local. |
 | [contract.mjs](contract.mjs) e [examples.mjs](examples.mjs) | Carregamento do contrato, resolução de referências e descoberta dos casos exercitados pelas suítes. |

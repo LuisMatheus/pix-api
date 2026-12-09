@@ -2,11 +2,9 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parse, stringify } from 'yaml';
-import { diretorioNavegacao, organizarContrato, selecionarPerfil } from './navegacao-redoc.mjs';
+import { adicionarIndiceEndpoints } from './indice-endpoints.mjs';
 
 const [contract = 'openapi.yaml', directory = 'site'] = process.argv.slice(2);
-const config = parse(readFileSync(join(diretorioNavegacao, 'navegacao.yaml'), 'utf8'));
-const perfil = selecionarPerfil(config, process.env.PIX_DOCS_PERFIL);
 const bytes = readFileSync(contract);
 const downloadUrl = process.env.PIX_DOCS_DOWNLOAD_URL ?? './openapi.yaml';
 const { openapi = {} } = parse(readFileSync('redocly.yaml', 'utf8'));
@@ -19,9 +17,10 @@ try {
   writeFileSync(redocConfig, stringify({
     openapi: { ...openapi, downloadUrls: [{ title: 'Baixar contrato oficial', url: downloadUrl }] },
   }));
+  const original = parse(bytes.toString('utf8'));
+  const vista = adicionarIndiceEndpoints(original);
   let entrada = contract;
-  if (perfil !== 'endpoints') {
-    const vista = organizarContrato(parse(bytes.toString('utf8')), config, perfil);
+  if (vista !== original) {
     entrada = join(scratch, 'vista.json');
     writeFileSync(entrada, JSON.stringify(vista));
   }
@@ -41,4 +40,4 @@ try {
 const publicado = join(directory, 'openapi.yaml');
 if (resolve(publicado) !== resolve(contract)) writeFileSync(publicado, bytes);
 writeFileSync(join(directory, '.nojekyll'), '');
-console.log(`Documentação Redoc (${perfil}) e contrato gerados em ${directory}/.`);
+console.log(`Documentação Redoc e contrato gerados em ${directory}/.`);

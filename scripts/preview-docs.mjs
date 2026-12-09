@@ -60,7 +60,7 @@ async function rebuild() {
       await rm(directory, { recursive: true, force: true });
     }
   } catch (error) {
-    console.error('Falha ao atualizar a prévia. Confira o contrato e o mapa de navegação.');
+    console.error('Falha ao atualizar a prévia do Redoc. Confira o erro abaixo.');
     console.error(error.stderr?.trim() || error.message);
   } finally {
     building = false;
