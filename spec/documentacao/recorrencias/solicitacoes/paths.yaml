@@ -1,0 +1,21 @@
+solicrec-idSolicRec.yaml#/parameters/0/schema:
+  title: Id da solicitação da recorrência
+solicrec-idSolicRec.yaml#/get:
+  summary: Consultar solicitação de confirmação de recorrência.
+  descriptionFile: paths/solicrec-idSolicRec/get.md
+solicrec-idSolicRec.yaml#/get/responses/200:
+  descriptionFile: paths/solicrec-idSolicRec/get/responses/200.md
+solicrec-idSolicRec.yaml#/patch:
+  summary: Revisar solicitação de confirmação de recorrência.
+  descriptionFile: paths/solicrec-idSolicRec/patch.md
+solicrec-idSolicRec.yaml#/patch/responses/201:
+  descriptionFile: paths/solicrec-idSolicRec/patch/responses/201.md
+solicrec-idSolicRec.yaml#/patch/responses/400:
+  descriptionFile: paths/solicrec-idSolicRec/patch/responses/400.md
+solicrec.yaml#/post:
+  summary: Criar solicitação de confirmação de recorrência.
+  descriptionFile: paths/solicrec/post.md
+solicrec.yaml#/post/responses/201:
+  descriptionFile: paths/solicrec/post/responses/201.md
+solicrec.yaml#/post/responses/400:
+  descriptionFile: paths/solicrec/post/responses/400.md

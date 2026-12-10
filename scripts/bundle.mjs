@@ -1,12 +1,11 @@
 import { globSync, mkdtempSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { basename, dirname, isAbsolute, relative, resolve, sep } from 'node:path';
+import { dirname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { isMap, isScalar, isSeq, parseDocument, stringify, visit } from 'yaml';
 
 export const specRoot = fileURLToPath(new URL('../spec/', import.meta.url));
 
-function readYaml(file) {
-  const text = readFileSync(file, 'utf8');
+function readYaml(file, text = readFileSync(file, 'utf8')) {
   const document = parseDocument(text);
   if (document.errors.length) {
     throw new Error(`${file}: ${document.errors.map(error => error.message).join('\n')}`);
@@ -33,48 +32,82 @@ function specFile(root, source, ref) {
   return target;
 }
 
-function attributeDocumentation(root) {
-  const annotations = new Map();
-  const catalogs = globSync(['base/documentacao.yaml', '**/atributos/documentacao.yaml'], { cwd: root });
+function documentationFields(value, definition, file, entry) {
+  if (!isMap(value) || !value.items.length) {
+    throw new Error(`${entry}: esperado um mapa com title, summary ou descriptionFile.`);
+  }
+  const fields = {};
+  for (const { key, value: text } of value.items) {
+    const name = key?.value;
+    if (!['title', 'summary', 'descriptionFile'].includes(name)) {
+      throw new Error(`${entry}: campo não permitido no catálogo: ${name}.`);
+    }
+    if (!isScalar(text) || typeof text.value !== 'string') {
+      throw new Error(`${entry}: ${name} precisa ser texto.`);
+    }
+    const field = name === 'descriptionFile' ? 'description' : name;
+    if (definition.has(field)) throw new Error(`${entry}: ${field} também consta na definição.`);
+    if (name === 'descriptionFile') {
+      if (!text.value.endsWith('.md')) throw new Error(`${entry}: descriptionFile precisa apontar para um arquivo .md.`);
+      const markdown = specFile(dirname(file), file, text.value);
+      if (!statSync(markdown, { throwIfNoEntry: false })?.isFile()) {
+        throw new Error(`${entry}: arquivo de descrição inexistente: ${text.value}.`);
+      }
+      fields.description = readFileSync(markdown, 'utf8');
+    } else {
+      fields[field] = text.value;
+    }
+  }
+  return fields;
+}
+
+function documentedModules(root) {
+  const sources = new Map();
+  const entries = new Set();
+  const docs = resolve(root, 'documentacao');
+  const catalogs = globSync('**/*.yaml', { cwd: docs });
   for (const path of catalogs.sort()) {
-    const file = resolve(root, path);
-    const directory = dirname(file);
+    const file = resolve(docs, path);
+    const directory = resolve(root, path === 'base/atributos.yaml' ? 'base' : path.slice(0, -'.yaml'.length));
     const { contents } = readYaml(file).document;
-    if (!isMap(contents)) throw new Error(`${file}: esperado um mapa de caminhos de atributos.`);
+    if (!isMap(contents)) throw new Error(`${file}: esperado um mapa de caminhos de definições.`);
 
     for (const { key, value } of contents.items) {
       const name = key?.value;
       const entry = `${file} [${name}]`;
-      if (typeof name !== 'string') throw new Error(`${entry}: o caminho do atributo precisa ser texto.`);
-      const target = specFile(directory, file, name);
-      if (relative(directory, target).split(sep).join('/') !== name
-          || !name.endsWith('.yaml') || basename(target) === 'documentacao.yaml') {
+      if (typeof name !== 'string') throw new Error(`${entry}: o caminho da definição precisa ser texto.`);
+      const hash = name.indexOf('#');
+      const filename = hash === -1 ? name : name.slice(0, hash);
+      const fragment = hash === -1 ? '' : name.slice(hash + 1);
+      if (!filename.endsWith('.yaml') || /[?:\\]/.test(filename)
+          || filename.split('/').some(part => !part || part === '.' || part === '..')) {
         throw new Error(`${entry}: informe o caminho relativo de uma definição YAML.`);
       }
-      if (!statSync(target, { throwIfNoEntry: false })?.isFile()) {
-        throw new Error(`${entry}: definição de atributo inexistente.`);
+      const target = resolve(directory, filename);
+      if (hash !== -1 && (!fragment.startsWith('/') || /~(?![01])/.test(fragment))) {
+        throw new Error(`${entry}: informe um ponteiro JSON válido.`);
       }
-      if (annotations.has(target)) throw new Error(`${entry}: atributo documentado em mais de um catálogo.`);
+      const id = target + '#' + fragment;
+      if (entries.has(id)) throw new Error(`${entry}: localização documentada em mais de um catálogo.`);
+      entries.add(id);
 
-      const definition = readYaml(target).document.contents;
+      if (!sources.has(target)) {
+        if (!statSync(target, { throwIfNoEntry: false })?.isFile()) throw new Error(`${entry}: definição inexistente.`);
+        sources.set(target, { ...readYaml(target), edits: [] });
+      }
+      const source = sources.get(target);
+      const definition = documentationTarget(source.document.contents, pointerPath(fragment));
       if (!isMap(definition) || definition.has('$ref')) {
-        throw new Error(`${entry}: a definição precisa ser um schema, sem $ref na raiz.`);
+        throw new Error(`${entry}: esperado um objeto da definição fora de exemplos e sem $ref.`);
       }
-      if (!isMap(value) || !value.items.length) throw new Error(`${entry}: esperado um mapa com title ou description.`);
-      for (const { key: field, value: text } of value.items) {
-        const fieldName = field?.value;
-        if (fieldName !== 'title' && fieldName !== 'description') {
-          throw new Error(`${entry}: campo não permitido no catálogo: ${fieldName}.`);
-        }
-        if (!isScalar(text) || typeof text.value !== 'string') {
-          throw new Error(`${entry}: ${fieldName} precisa ser texto.`);
-        }
-        if (definition.has(fieldName)) throw new Error(`${entry}: ${fieldName} também está definido no atributo.`);
-      }
-      annotations.set(target, value.toJSON());
+      const fields = documentationFields(value, definition, file, entry);
+      source.edits.push(documentationEdit(source.text, definition, fields));
     }
   }
-  return annotations;
+  for (const [file, source] of sources) {
+    sources.set(file, readYaml(file, replaceRanges(source.text, source.edits)));
+  }
+  return sources;
 }
 
 function moduleTarget(root, source, ref) {
@@ -89,6 +122,26 @@ function moduleTarget(root, source, ref) {
 
 function escapePointer(key) {
   return key.replaceAll('~', '~0').replaceAll('/', '~1');
+}
+
+function pointerPath(pointer) {
+  return pointer ? pointer.slice(1).split('/').map(key => key.replaceAll('~1', '/').replaceAll('~0', '~')) : [];
+}
+
+const namedMaps = new Set(['properties', 'patternProperties', 'responses', 'content', 'headers', 'callbacks',
+  'links', 'encoding', 'variables', 'mapping', 'scopes']);
+
+function documentationTarget(node, path) {
+  let named = false;
+  for (const key of path) {
+    if (!named && (['example', 'examples', 'default', 'enum'].includes(key) || key.startsWith('x-'))) return;
+    const nextIsNamed = !named && namedMaps.has(key);
+    if (isMap(node)) node = node.items.find(pair => String(pair.key?.value) === key)?.value;
+    else if (isSeq(node) && /^(0|[1-9]\d*)$/.test(key)) node = node.items[Number(key)];
+    else return;
+    named = nextIsNamed;
+  }
+  if (!named) return node;
 }
 
 export function publicEntries(document) {
@@ -154,9 +207,20 @@ function indent(text, width) {
   return text.replace(/^(?=[^\r\n])/gm, ' '.repeat(width));
 }
 
-function readModule({ file, fragment }) {
-  const source = readYaml(file);
-  const path = fragment.slice(1).split('/').map(key => key.replaceAll('~1', '/').replaceAll('~0', '~'));
+function documentationEdit(text, definition, fields) {
+  if (definition.flow) {
+    const start = definition.range[0] + 1;
+    const replacement = JSON.stringify(fields).slice(1, -1) + (definition.items.length ? ', ' : '');
+    return { start, end: start, replacement };
+  }
+  const start = definition.items[0].key.range[0];
+  const width = start - lineStart(text, start);
+  const replacement = indent(stringify(fields, { lineWidth: 0 }), width).slice(width) + ' '.repeat(width);
+  return { start, end: start, replacement };
+}
+
+function readModule({ file, fragment }, source = readYaml(file)) {
+  const path = pointerPath(fragment);
   const node = fragment ? source.document.getIn(path, true) : source.document.contents;
   if (!isMap(node)) throw new Error(`${file}${fragment ? '#' + fragment : ''}: esperado um objeto OpenAPI.`);
   if (!fragment) return source;
@@ -224,7 +288,7 @@ function materializarExemplos(text) {
 export function bundle(root = specRoot) {
   const entry = resolve(root, 'openapi.yaml');
   const { text, document } = readYaml(entry);
-  const annotations = attributeDocumentation(root);
+  const documented = documentedModules(root);
   const modules = publicEntries(document).map(({ pointer, key, value }) => {
     const ref = isMap(value) && value.items.length === 1 && value.get('$ref', true);
     if (value?.flow || !isScalar(ref) || typeof ref.value !== 'string') {
@@ -247,7 +311,7 @@ export function bundle(root = specRoot) {
     if (trail.includes(id)) {
       throw new Error(`Referência circular em tipos: ${[...trail, id].map(path => relative(root, path)).join(' → ')}`);
     }
-    const { text: fragment, document: node } = readModule(module);
+    const { text: fragment, document: node } = readModule(module, documented.get(file));
     const refs = referenceEdits(node, pointer, (scalar, pair, map) => {
       if (scalar.value.startsWith('#/')) return;
       const target = moduleTarget(root, file, scalar.value);
@@ -279,13 +343,7 @@ export function bundle(root = specRoot) {
       };
     });
     const rendered = replaceRanges(fragment, refs);
-    const content = rendered.endsWith('\n') ? rendered : rendered + '\n';
-    const docs = !module.fragment && annotations.get(file);
-    if (!docs) return content;
-    if (node.contents.flow || node.directives?.docEnd) {
-      return stringify({ ...parseDocument(content).toJSON(), ...docs }, { lineWidth: 0 });
-    }
-    return content + stringify(docs, { lineWidth: 0 });
+    return rendered.endsWith('\n') ? rendered : rendered + '\n';
   }
 
   const edits = modules.map(({ pointer, target, key, ref }) => {

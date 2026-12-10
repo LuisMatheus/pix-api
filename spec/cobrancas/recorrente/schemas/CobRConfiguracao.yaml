@@ -1,5 +1,4 @@
 type: "object"
-title: "Configuração da Cobrança Recorrente"
 required: ["politicaRetentativa"]
 properties:
   politicaRetentativa:

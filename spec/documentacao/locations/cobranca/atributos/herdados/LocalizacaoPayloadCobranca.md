@@ -1,0 +1,1 @@
+Localização do Payload a ser informada na criação da cobrança.

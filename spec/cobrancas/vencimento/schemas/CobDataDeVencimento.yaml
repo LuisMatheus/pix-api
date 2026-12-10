@@ -1,5 +1,4 @@
 type: "object"
-title: "Data de Vencimento"
 required: ["dataDeVencimento"]
 properties:
   dataDeVencimento:

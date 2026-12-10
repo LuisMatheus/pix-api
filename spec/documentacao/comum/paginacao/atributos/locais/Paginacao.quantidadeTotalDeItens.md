@@ -1,0 +1,1 @@
+Quantidade total de itens disponíveis de acordo com os parâmetros informados.

@@ -1,17 +1,13 @@
 type: "object"
-title: "Detalhamento do encerramento da recorrência."
 properties:
   encerramento:
     type: "object"
-    title: "Detalhamento do encerramento da recorrência."
     oneOf:
       - type: "object"
         properties:
           rejeicao:
             type: "object"
-            title: "Informações sobre a rejeição da recorrência"
             required: ["codigo", "descricao"]
-            description: "Informações sobre a rejeição da recorrência"
             properties:
               codigo:
                 $ref: "../atributos/enums/RecEncerramento.encerramento.rejeicao.codigo.yaml"
@@ -21,9 +17,7 @@ properties:
         properties:
           cancelamento:
             type: "object"
-            title: "Informações sobre o cancelamento da recorrência"
             required: ["solicitante", "codigo", "descricao"]
-            description: "Informações sobre o cancelamento da recorrência"
             properties:
               solicitante:
                 $ref: "../atributos/enums/RecEncerramento.encerramento.cancelamento.solicitante.yaml"

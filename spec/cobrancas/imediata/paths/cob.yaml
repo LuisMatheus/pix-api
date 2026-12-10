@@ -1,16 +1,12 @@
 post:
   tags:
     - "Cob"
-  summary: "Criar cobrança imediata."
   security:
     - OAuth2: [cob.write]
-  description: |-
-    Endpoint para criar uma cobrança imediata, neste caso, o txid deve ser definido pelo PSP.
   requestBody:
     $ref: "../requestBodies/CobBody.yaml"
   responses:
     "201":
-      description: "Cobrança imediata criada"
       content:
         "application/json":
           schema:
@@ -25,7 +21,6 @@ post:
             retorno4:
               $ref: "../examples/cobResponse7.yaml"
     "400":
-      description: "Requisição com formato inválido."
       content:
         application/problem+json:
           schema:
@@ -54,15 +49,11 @@ get:
       schema:
         allOf:
           - $ref: "../../../base/identificacao/CPF.yaml"
-        title: "CPF"
-        description: "Filtro pelo CPF do devedor. Não pode ser utilizado ao mesmo tempo que o CNPJ."
     - name: "cnpj"
       in: "query"
       schema:
         allOf:
           - $ref: "../../../base/identificacao/CNPJ.yaml"
-        title: "CNPJ"
-        description: "Filtro pelo CNPJ do devedor. Não pode ser utilizado ao mesmo tempo que o CPF."
     - name: "locationPresente"
       in: "query"
       schema:
@@ -71,20 +62,14 @@ get:
       in: "query"
       schema:
         type: "string"
-        title: "Status do registro da cobrança"
-        description: "Filtro pelo status da cobrança."
     - $ref: "../../../comum/paginacao/parameters/paginaAtual.yaml"
     - $ref: "../../../comum/paginacao/parameters/itensPorPagina.yaml"
   tags:
     - "Cob"
-  summary: "Consultar lista de cobranças imediatas."
   security:
     - OAuth2: [cob.read]
-  description: |-
-    Endpoint para consultar cobranças imediatas através de parâmetros como início, fim, cpf, cnpj e status.
   responses:
     "200":
-      description: "Lista de cobranças imediatas."
       content:
         "application/json":
           schema:

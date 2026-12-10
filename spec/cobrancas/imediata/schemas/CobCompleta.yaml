@@ -1,4 +1,3 @@
-title: "Cobrança imediata completa"
 required: ["status"]
 allOf:
   - $ref: "CobGerada.yaml"
@@ -16,7 +15,6 @@ allOf:
     properties:
       pix:
         type: "array"
-        title: "Pix recebidos"
         items:
           allOf:
             - $ref: "../../../pix-recebidos/schemas/PixConsultado.yaml"

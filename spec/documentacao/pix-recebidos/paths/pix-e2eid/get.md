@@ -1,0 +1,1 @@
+Endpoint para consultar um Pix através de um e2eid.

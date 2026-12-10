@@ -1,0 +1,1 @@
+Dados completos da cobrança recorrente via API Pix

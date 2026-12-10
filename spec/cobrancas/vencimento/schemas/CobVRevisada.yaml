@@ -1,12 +1,8 @@
 type: "object"
-title: "Cobrança com vencimento revisada"
-description: "Dados enviados para revisão da cobrança com vencimento via API Pix"
 allOf:
   - type: "object"
     properties:
       calendario:
-        title: "Calendário"
-        description: "Os campos aninhados sob o identificador calendário organizam informações a respeito de controle de tempo da cobrança."
         allOf:
           - $ref: "CobDataDeVencimento.yaml"
   - $ref: "../../../comum/identificacao/schemas/DadosDevedor.yaml"

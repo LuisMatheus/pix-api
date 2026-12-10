@@ -1,0 +1,28 @@
+enums/StatusCobrancaRevisada.yaml:
+  title: Status do registro da cobrança
+herdados/CobApresentacao.apresentacao.yaml:
+  title: Timestamp de apresentação do QR Code
+  descriptionFile: atributos/herdados/CobApresentacao.apresentacao.md
+herdados/CobCriacao.criacao.yaml:
+  descriptionFile: atributos/herdados/CobCriacao.criacao.md
+herdados/FiltroCnpjDoDevedor.yaml:
+  title: CNPJ
+  descriptionFile: atributos/herdados/FiltroCnpjDoDevedor.md
+herdados/FiltroCpfDoDevedor.yaml:
+  title: CPF
+  descriptionFile: atributos/herdados/FiltroCpfDoDevedor.md
+locais/CobBase.infoAdicionais.nome.yaml:
+  title: Nome
+  descriptionFile: atributos/locais/CobBase.infoAdicionais.nome.md
+locais/CobBase.infoAdicionais.valor.yaml:
+  title: Valor
+  descriptionFile: atributos/locais/CobBase.infoAdicionais.valor.md
+locais/CobBase.solicitacaoPagador.yaml:
+  title: Solicitação ao pagador
+  descriptionFile: atributos/locais/CobBase.solicitacaoPagador.md
+locais/CobBaseCopiaCola.pixCopiaECola.yaml:
+  title: Pix Copia e Cola correspondente à cobrança.
+  descriptionFile: atributos/locais/CobBaseCopiaCola.pixCopiaECola.md
+locais/StatusConsultaCobranca.yaml:
+  title: Status do registro da cobrança
+  descriptionFile: atributos/locais/StatusConsultaCobranca.md

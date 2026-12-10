@@ -7,16 +7,12 @@ parameters:
 put:
   tags:
     - "CobV"
-  summary: "Criar cobrança com vencimento."
   security:
     - OAuth2: [cobv.write]
-  description: |-
-    Endpoint para criar uma cobrança com vencimento.
   requestBody:
     $ref: "../requestBodies/CobVBody.yaml"
   responses:
     "201":
-      description: "Cobrança com vencimento criada"
       content:
         "application/json":
           schema:
@@ -25,7 +21,6 @@ put:
             retorno1:
               $ref: "../examples/cobResponse4.yaml"
     "400":
-      description: "Requisição com formato inválido."
       content:
         application/problem+json:
           schema:
@@ -42,14 +37,12 @@ put:
 patch:
   tags:
     - "CobV"
-  summary: "Revisar cobrança com vencimento."
   security:
     - OAuth2: [cobv.write]
   requestBody:
     $ref: "../requestBodies/CobVBodyRevisada.yaml"
   responses:
     "200":
-      description: "Cobrança com vencimento revisada. A revisão deve ser incrementada em 1."
       content:
         "application/json":
           schema:
@@ -58,7 +51,6 @@ patch:
             retorno1:
               $ref: "../examples/cobResponse4.yaml"
     "400":
-      description: "Requisição com formato inválido."
       content:
         application/problem+json:
           schema:
@@ -81,14 +73,10 @@ get:
         $ref: "../../../base/identificacao/Revisao.yaml"
   tags:
     - "CobV"
-  summary: "Consultar cobrança com vencimento."
   security:
     - OAuth2: [cobv.read]
-  description: |-
-    Endpoint para consultar uma cobrança com vencimento através de um determinado txid.
   responses:
     "200":
-      description: "Dados da cobrança com vencimento."
       content:
         "application/json":
           schema:

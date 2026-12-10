@@ -1,0 +1,9 @@
+herdados/ValorLiquidoEstimado.valorLiquidoEstimado.yaml:
+  title: Valor Líquido Estimado.
+  descriptionFile: atributos/herdados/ValorLiquidoEstimado.valorLiquidoEstimado.md
+herdados/ValorTributo.yaml:
+  title: Valor do tributo
+herdados/ValorTributoDetalheCompleto.data.yaml:
+  title: Data de referência do tributo
+locais/DocumentoFiscal.chaveDeAcesso.yaml:
+  title: Chave de Acesso para o Documento Fiscal

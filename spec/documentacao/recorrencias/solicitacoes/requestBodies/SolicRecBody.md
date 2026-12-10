@@ -1,0 +1,1 @@
+Dados para geração da solicitação da recorrência.

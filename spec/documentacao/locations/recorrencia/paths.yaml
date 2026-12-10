@@ -1,0 +1,27 @@
+locrec-id-idRec.yaml#/parameters/0/schema:
+  title: Id da location cadastrada para servir um payload
+locrec-id-idRec.yaml#/delete:
+  summary: Desvincular uma recorrência de uma location.
+  descriptionFile: paths/locrec-id-idRec/delete.md
+locrec-id-idRec.yaml#/delete/responses/200:
+  descriptionFile: paths/locrec-id-idRec/delete/responses/200.md
+locrec-id.yaml#/parameters/0/schema:
+  title: Id da location cadastrada para servir um payload
+locrec-id.yaml#/get:
+  summary: Recuperar location do payload.
+  descriptionFile: paths/locrec-id/get.md
+locrec-id.yaml#/get/responses/200:
+  descriptionFile: paths/locrec-id/get/responses/200.md
+locrec.yaml#/post:
+  summary: Criar location do payload.
+  descriptionFile: paths/locrec/post.md
+locrec.yaml#/post/responses/201:
+  descriptionFile: paths/locrec/post/responses/201.md
+locrec.yaml#/get:
+  summary: Consultar locations cadastradas.
+  descriptionFile: paths/locrec/get.md
+locrec.yaml#/get/parameters/3/schema:
+  title: Convênio
+  descriptionFile: paths/locrec/get/parameters/3/schema.md
+locrec.yaml#/get/responses/200:
+  descriptionFile: paths/locrec/get/responses/200.md

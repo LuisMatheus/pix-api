@@ -1,0 +1,1 @@
+Endpoint para consultar cobranças com vencimento através de parâmetros como início, fim, cpf, cnpj e status.

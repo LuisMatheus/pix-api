@@ -1,0 +1,28 @@
+SolicRecAtualizacao.yaml:
+  title: Histórico de Status da Solicitação de Recorrência
+SolicRecAtualizacao.yaml#/properties/atualizacao:
+  title: Histórico de Status da Solicitação de Recorrência
+  descriptionFile: schemas/SolicRecAtualizacao/properties/atualizacao.md
+SolicRecBase.yaml:
+  title: Solicitação de Recorrência Base
+  descriptionFile: schemas/SolicRecBase.md
+SolicRecBase.yaml#/properties/calendario:
+  title: Informações de Calendário da Solicitação da Recorrência
+SolicRecCompleta.yaml:
+  title: Solicitação de Recorrência Completa
+  descriptionFile: schemas/SolicRecCompleta.md
+SolicRecEncerramento.yaml:
+  title: Detalhamento do encerramento da solicitação de recorrência.
+SolicRecEncerramento.yaml#/properties/encerramento:
+  title: Detalhamento do encerramento da solicitação de recorrência.
+SolicRecEncerramento.yaml#/properties/encerramento/properties/rejeicao:
+  title: Informações sobre a rejeição da solicitação de recorrência
+  descriptionFile: schemas/SolicRecEncerramento/properties/encerramento/properties/rejeicao.md
+SolicRecRevisada.yaml:
+  title: Solicitação de Recorrência
+  descriptionFile: schemas/SolicRecRevisada.md
+SolicRecSolicitada.yaml:
+  title: Solicitação de Recorrência
+  descriptionFile: schemas/SolicRecSolicitada.md
+SolicRecStatus.yaml:
+  title: Status da Solicitação de Recorrência

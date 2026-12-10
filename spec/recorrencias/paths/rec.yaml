@@ -15,15 +15,11 @@ get:
       schema:
         allOf:
           - $ref: "../../base/identificacao/CPF.yaml"
-        title: "CPF"
-        description: "Filtro pelo CPF do devedor. Não pode ser utilizado ao mesmo tempo que o CNPJ."
     - name: "cnpj"
       in: "query"
       schema:
         allOf:
           - $ref: "../../base/identificacao/CNPJ.yaml"
-        title: "CNPJ"
-        description: "Filtro pelo CNPJ do devedor. Não pode ser utilizado ao mesmo tempo que o CPF."
     - name: "locationPresente"
       in: "query"
       schema:
@@ -32,26 +28,19 @@ get:
       in: "query"
       schema:
         type: "string"
-        title: "Status do registro da recorrência"
-        description: "Filtro pelo status da recorrência."
     - name: "convenio"
       in: "query"
       schema:
         type: "string"
-        title: "Convênio"
         maxLength: 60
-        description: "Filtro pelo convênio associado."
     - $ref: "../../comum/paginacao/parameters/paginaAtual.yaml"
     - $ref: "../../comum/paginacao/parameters/itensPorPagina.yaml"
   tags:
     - "Rec"
-  summary: "Consultar lista de recorrências."
   security:
     - OAuth2: [rec.read]
-  description: "Consultar lista de recorrências."
   responses:
     "200":
-      description: "OK"
       content:
         "application/json":
           schema:
@@ -66,15 +55,12 @@ get:
 post:
   tags:
     - "Rec"
-  summary: "Criar recorrência."
   security:
     - OAuth2: [rec.write]
-  description: "Criar recorrência"
   requestBody:
     $ref: "../requestBodies/RecBody.yaml"
   responses:
     "201":
-      description: "Recorrência criada"
       content:
         "application/json":
           schema:
@@ -85,7 +71,6 @@ post:
             retorno2:
               $ref: "../examples/recResponse2.yaml"
     "400":
-      description: "Requisição com formato inválido."
       content:
         application/problem+json:
           schema:

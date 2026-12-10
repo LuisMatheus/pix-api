@@ -1,0 +1,1 @@
+Categoria cujo valor e data correspondem ao que foi efetivamente segregado na liquidação do Pix.

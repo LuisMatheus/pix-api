@@ -1,7 +1,5 @@
 type: "object"
-title: "Recorrência Completa Pesquisada"
 required: ["status","recebedor"]
-description: "Atributos de Configuração de Recorrência"
 allOf:
   - type: "object"
     properties:
@@ -32,8 +30,6 @@ allOf:
     properties:
       solicitacao:
         type: "array"
-        title: "Solicitações vinculadas"
-        description: "Solicitações vinculadas"
         items:
           allOf:
             - $ref: "../solicitacoes/schemas/SolicRecCompleta.yaml"

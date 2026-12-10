@@ -14,14 +14,10 @@ get:
     - $ref: "../../../comum/paginacao/parameters/itensPorPagina.yaml"
   tags:
     - "LoteCobV"
-  summary: "Consultar lotes de cobranças com vencimento."
   security:
     - OAuth2: [lotecobv.read]
-  description: |-
-    Endpoint para consultar lista de lotes de cobranças com vencimento.
   responses:
     "200":
-      description: "Lotes de cobranças com vencimento."
       content:
         "application/json":
           schema:

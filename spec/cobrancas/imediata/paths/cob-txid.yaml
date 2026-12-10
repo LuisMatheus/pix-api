@@ -7,16 +7,12 @@ parameters:
 put:
   tags:
     - "Cob"
-  summary: "Criar cobrança imediata."
   security:
     - OAuth2: [cob.write]
-  description: |-
-    Endpoint para criar uma cobrança imediata.
   requestBody:
     $ref: "../requestBodies/CobBody.yaml"
   responses:
     "201":
-      description: "Cobrança imediata criada"
       content:
         "application/json":
           schema:
@@ -31,7 +27,6 @@ put:
             retorno4:
               $ref: "../examples/cobResponse7.yaml"
     "400":
-      description: "Requisição com formato inválido."
       content:
         application/problem+json:
           schema:
@@ -48,14 +43,12 @@ put:
 patch:
   tags:
     - "Cob"
-  summary: "Revisar cobrança imediata."
   security:
     - OAuth2: [cob.write]
   requestBody:
     $ref: "../requestBodies/CobBodyRevisada.yaml"
   responses:
     "200":
-      description: "Cobrança imediata revisada. A revisão deve ser incrementada em 1."
       content:
         "application/json":
           schema:
@@ -64,7 +57,6 @@ patch:
             retorno1:
               $ref: "../examples/cobResponse3.yaml"
     "400":
-      description: "Requisição com formato inválido."
       content:
         application/problem+json:
           schema:
@@ -87,14 +79,10 @@ get:
         $ref: "../../../base/identificacao/Revisao.yaml"
   tags:
     - "Cob"
-  summary: "Consultar cobrança imediata."
   security:
     - OAuth2: [cob.read]
-  description: |-
-    Endpoint para consultar uma cobrança através de um determinado txid.
   responses:
     "200":
-      description: "Dados da cobrança imediata."
       content:
         "application/json":
           schema:

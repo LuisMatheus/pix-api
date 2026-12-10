@@ -1,0 +1,1 @@
+Localização do payload da cobrança com vencimento.

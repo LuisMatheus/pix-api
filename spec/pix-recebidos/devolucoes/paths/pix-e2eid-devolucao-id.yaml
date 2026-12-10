@@ -12,16 +12,12 @@ parameters:
 put:
   tags:
     - "Pix"
-  summary: "Solicitar devolução."
   security:
     - OAuth2: [pix.write]
-  description: |
-    Endpoint para solicitar uma devolução através de um e2eid do Pix e do ID da devolução. O motivo que será atribuído à PACS.004 será "MD06" ou "SL02" de acordo com a aba RTReason da PACS.004 que consta no Catálogo de Mensagens do Pix a depender da `natureza` da devolução (Vide a descrição deste campo).
   requestBody:
     $ref: "../requestBodies/DevolucaoBody.yaml"
   responses:
     "201":
-      description: "Dados da devolução."
       content:
         "application/json":
           schema:
@@ -30,7 +26,6 @@ put:
             retorno1:
               $ref: "../examples/devolucaoResponse1.yaml"
     "400":
-      description: "Requisição com formato inválido."
       content:
         application/problem+json:
           schema:
@@ -47,13 +42,10 @@ put:
 get:
   tags:
     - "Pix"
-  summary: "Consultar devolução."
   security:
     - OAuth2: [pix.read]
-  description: "Endpoint para consultar uma devolução através de um End To End ID do Pix e do ID da devolução"
   responses:
     "200":
-      description: "Dados da devolução."
       content:
         "application/json":
           schema:

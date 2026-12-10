@@ -1,0 +1,45 @@
+enums/DadosBancariosRecebedor.tipoConta.yaml:
+  title: Tipo da conta do usuário recebedor
+  descriptionFile: atributos/enums/DadosBancariosRecebedor.tipoConta.md
+enums/InfoBaseChave.tipo.yaml:
+  title: Tipo do Objeto
+herdados/AgenciaPagador.yaml:
+  title: Agência do Usuário Pagador
+  descriptionFile: atributos/herdados/AgenciaPagador.md
+herdados/AgenciaRecebedor.yaml:
+  descriptionFile: atributos/herdados/AgenciaRecebedor.md
+herdados/AgenciaUsuario.yaml:
+  title: Agência
+  descriptionFile: atributos/herdados/AgenciaUsuario.md
+herdados/CnpjDoUsuario.yaml:
+  title: CNPJ
+  descriptionFile: atributos/herdados/CnpjDoUsuario.md
+herdados/ContaPagador.yaml:
+  title: Conta do Usuário Pagador
+  descriptionFile: atributos/herdados/ContaPagador.md
+herdados/ContaRecebedor.yaml:
+  descriptionFile: atributos/herdados/ContaRecebedor.md
+herdados/ContaUsuario.yaml:
+  title: Conta Corrente
+  descriptionFile: atributos/herdados/ContaUsuario.md
+herdados/CpfDoUsuario.yaml:
+  title: CPF
+  descriptionFile: atributos/herdados/CpfDoUsuario.md
+herdados/DadosBancarios.ispbParticipante.yaml:
+  title: ISPB do usuário pagador.
+  descriptionFile: atributos/herdados/DadosBancarios.ispbParticipante.md
+locais/DadosComplementaresPessoa.cep.yaml:
+  title: CEP
+  descriptionFile: atributos/locais/DadosComplementaresPessoa.cep.md
+locais/DadosComplementaresPessoa.cidade.yaml:
+  title: Cidade
+  descriptionFile: atributos/locais/DadosComplementaresPessoa.cidade.md
+locais/DadosComplementaresPessoa.logradouro.yaml:
+  title: Logradouro
+  descriptionFile: atributos/locais/DadosComplementaresPessoa.logradouro.md
+locais/DadosComplementaresPessoa.uf.yaml:
+  title: UF
+  descriptionFile: atributos/locais/DadosComplementaresPessoa.uf.md
+locais/DadosRecebedor.recebedor.nomeFantasia.yaml:
+  title: Nome fantasia
+  descriptionFile: atributos/locais/DadosRecebedor.recebedor.nomeFantasia.md

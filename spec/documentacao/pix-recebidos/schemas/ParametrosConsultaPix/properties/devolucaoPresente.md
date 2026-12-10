@@ -1,0 +1,1 @@
+Filtro pela existência do array de devoluções.

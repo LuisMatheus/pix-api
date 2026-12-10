@@ -1,0 +1,7 @@
+CobNotification.yaml:
+  title: Cobrança Imediata Notificada
+  descriptionFile: schemas/CobNotification.md
+WebhookCobCompleto.yaml:
+  title: Webhook Base
+WebhookCobSolicitado.yaml:
+  title: Webhook Base

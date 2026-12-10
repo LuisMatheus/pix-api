@@ -1,0 +1,1 @@
+Código HTTP do status retornado.

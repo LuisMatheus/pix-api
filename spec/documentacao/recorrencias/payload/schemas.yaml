@@ -1,0 +1,3 @@
+RecPayload.yaml:
+  title: Payload da Recorrência
+  descriptionFile: schemas/RecPayload.md

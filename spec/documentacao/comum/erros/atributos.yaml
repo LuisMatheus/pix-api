@@ -1,0 +1,19 @@
+locais/Problema.correlationId.yaml:
+  descriptionFile: atributos/locais/Problema.correlationId.md
+locais/Problema.detail.yaml:
+  descriptionFile: atributos/locais/Problema.detail.md
+locais/Problema.status.yaml:
+  descriptionFile: atributos/locais/Problema.status.md
+locais/Problema.title.yaml:
+  descriptionFile: atributos/locais/Problema.title.md
+locais/Problema.type.yaml:
+  descriptionFile: atributos/locais/Problema.type.md
+locais/Violacao.propriedade.yaml:
+  title: Nome da propriedade
+  descriptionFile: atributos/locais/Violacao.propriedade.md
+locais/Violacao.razao.yaml:
+  title: Descrição do erro
+  descriptionFile: atributos/locais/Violacao.razao.md
+locais/Violacao.valor.yaml:
+  title: Valor da propriedade
+  descriptionFile: atributos/locais/Violacao.valor.md

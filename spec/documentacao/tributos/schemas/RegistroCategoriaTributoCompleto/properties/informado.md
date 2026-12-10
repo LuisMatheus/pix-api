@@ -1,0 +1,1 @@
+Categoria cujo valor é informado pelo recebedor e a data corresponde ao momento de criação do objeto tributo.

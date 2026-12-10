@@ -1,4 +1,3 @@
-title: "Lote de cobranças com vencimento gerado"
 type: "object"
 required: ["id", "descricao", "criacao", "cobsv"]
 properties:

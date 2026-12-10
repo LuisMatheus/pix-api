@@ -1,0 +1,20 @@
+ParametrosConsultaPayloadLocationRec.yaml:
+  title: Parâmetros de consulta de locations
+  descriptionFile: schemas/ParametrosConsultaPayloadLocationRec.md
+ParametrosConsultaPayloadLocationRec.yaml#/properties/idRecPresente:
+  descriptionFile: schemas/ParametrosConsultaPayloadLocationRec/properties/idRecPresente.md
+ParametrosConsultaPayloadLocationRec.yaml#/properties/recebedor:
+  title: Recebedor
+PayloadLocationRecCompleta.yaml:
+  title: Location do Payload Completa
+  descriptionFile: schemas/PayloadLocationRecCompleta.md
+PayloadLocationRecConsultadas.yaml:
+  title: Locations Consultadas
+PayloadLocationRecConsultadas.yaml#/properties/loc:
+  title: Lista de locations cadastradas
+PayloadLocationRecGerada.yaml:
+  title: Location do Payload Completa
+  descriptionFile: schemas/PayloadLocationRecGerada.md
+PayloadLocationRecSolicitada.yaml:
+  title: Location do Payload Solicitada
+  descriptionFile: schemas/PayloadLocationRecSolicitada.md

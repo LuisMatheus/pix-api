@@ -1,0 +1,26 @@
+loc-id-txid.yaml#/parameters/0/schema:
+  title: Id da location cadastrada para servir um payload
+loc-id-txid.yaml#/delete:
+  summary: Desvincular uma cobrança de uma location.
+  descriptionFile: paths/loc-id-txid/delete.md
+loc-id-txid.yaml#/delete/responses/200:
+  descriptionFile: paths/loc-id-txid/delete/responses/200.md
+loc-id.yaml#/parameters/0/schema:
+  title: Id da location cadastrada para servir um payload
+loc-id.yaml#/get:
+  summary: Recuperar location do payload.
+  descriptionFile: paths/loc-id/get.md
+loc-id.yaml#/get/responses/200:
+  descriptionFile: paths/loc-id/get/responses/200.md
+loc.yaml#/post:
+  summary: Criar location do payload.
+  descriptionFile: paths/loc/post.md
+loc.yaml#/post/responses/201:
+  descriptionFile: paths/loc/post/responses/201.md
+loc.yaml#/post/responses/400:
+  descriptionFile: paths/loc/post/responses/400.md
+loc.yaml#/get:
+  summary: Consultar locations cadastradas.
+  descriptionFile: paths/loc/get.md
+loc.yaml#/get/responses/200:
+  descriptionFile: paths/loc/get/responses/200.md

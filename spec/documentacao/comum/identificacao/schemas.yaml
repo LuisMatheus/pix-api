@@ -1,0 +1,16 @@
+CNPJ.yaml:
+  title: Pessoa Jurídica
+CPF.yaml:
+  title: Pessoa Física
+DadosDevedor.yaml#/properties/devedor:
+  descriptionFile: schemas/DadosDevedor/properties/devedor.md
+DadosRecebedor.yaml#/properties/recebedor:
+  descriptionFile: schemas/DadosRecebedor/properties/recebedor.md
+InfoBaseAgenciaConta.yaml:
+  title: Informações de Agência e Conta
+InfoBaseChave.yaml:
+  title: Informação de Chave DICT
+PessoaFisica.yaml:
+  title: Pessoa Física
+PessoaJuridica.yaml:
+  title: Pessoa Jurídica

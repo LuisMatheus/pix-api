@@ -1,5 +1,4 @@
 type: "object"
-title: "Devolução"
 required: ["id", "rtrId", "valor", "horario", "status"]
 properties:
   id:

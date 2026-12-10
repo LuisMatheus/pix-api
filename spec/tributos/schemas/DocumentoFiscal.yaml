@@ -1,6 +1,4 @@
 type: "object"
-title: "Documento Fiscal"
-description: "Informações detalhadas acerca da documentação fiscal."
 required: ["chaveDeAcesso"]
 properties:
   chaveDeAcesso:

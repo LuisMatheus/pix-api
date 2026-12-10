@@ -1,0 +1,80 @@
+CobRAtualizacao.yaml:
+  title: Histórico de Atualização da Cobrança Recorrente
+CobRAtualizacao.yaml#/properties/atualizacao:
+  title: Histórico de Status
+  descriptionFile: schemas/CobRAtualizacao/properties/atualizacao.md
+CobRAtualizacao.yaml#/properties/encerramento:
+  title: Detalhamento do encerramento da cobrança.
+CobRAtualizacao.yaml#/properties/encerramento/oneOf/0/properties/cancelamento:
+  title: Informações sobre o cancelamento da cobrança
+  descriptionFile: schemas/CobRAtualizacao/properties/encerramento/oneOf/0/properties/cancelamento.md
+CobRAtualizacao.yaml#/properties/encerramento/oneOf/1/properties/rejeicao:
+  title: Informações sobre a rejeição da cobrança
+  descriptionFile: schemas/CobRAtualizacao/properties/encerramento/oneOf/1/properties/rejeicao.md
+CobRBase.yaml:
+  title: Cobrança Recorrente Base
+  descriptionFile: schemas/CobRBase.md
+CobRBase.yaml#/properties/calendario:
+  title: Informações sobre calendário da cobrança
+  descriptionFile: schemas/CobRBase/properties/calendario.md
+CobRBase.yaml#/properties/valor:
+  title: Valor da cobrança recorrente
+  descriptionFile: schemas/CobRBase/properties/valor.md
+CobRBase.yaml#/properties/ajusteDiaUtil:
+  title: Ajuste data prevista para liquidação para próximo dia útil
+  descriptionFile: schemas/CobRBase/properties/ajusteDiaUtil.md
+CobRBase.yaml#/properties/recebedor:
+  descriptionFile: schemas/CobRBase/properties/recebedor.md
+CobRCompleta.yaml:
+  title: Cobrança Recorrente Completa
+  descriptionFile: schemas/CobRCompleta.md
+CobRCompleta.yaml#/allOf/7/properties/pix:
+  title: Pix recebidos
+CobRConfiguracao.yaml:
+  title: Configuração da Cobrança Recorrente
+CobRGerada.yaml:
+  title: Cobrança Recorrente Gerada
+  descriptionFile: schemas/CobRGerada.md
+CobRRevisada.yaml:
+  title: Cobrança Recorrente Revisada
+  descriptionFile: schemas/CobRRevisada.md
+CobRSolicitada.yaml:
+  title: Cobrança Recorrente Solicitada
+  descriptionFile: schemas/CobRSolicitada.md
+CobRStatus.yaml:
+  title: Status da Cobrança Recorrente
+CobRStatusRevisada.yaml:
+  title: Status da Cobrança Recorrente
+CobRTentativas.yaml:
+  title: Histórico de Tentativas da Cobrança Recorrente
+CobRTentativas.yaml#/properties/tentativas:
+  title: Histórico de Tentativas de Cobrança
+  descriptionFile: schemas/CobRTentativas/properties/tentativas.md
+CobRTentativas.yaml#/properties/tentativas/items/properties/atualizacao:
+  title: Histórico de Status da Tentativa
+  descriptionFile: schemas/CobRTentativas/properties/tentativas/items/properties/atualizacao.md
+CobRTentativas.yaml#/properties/tentativas/items/properties/rejeicao:
+  title: Informações sobre a rejeição da tentativa da cobrança
+  descriptionFile: schemas/CobRTentativas/properties/tentativas/items/properties/rejeicao.md
+CobsRConsultadas.yaml:
+  title: Cobranças recorrentes consultadas
+CobsRConsultadas.yaml#/properties/cobsr:
+  title: Lista de cobranças
+DadosDevedorRecorrencia.yaml#/properties/devedor:
+  descriptionFile: schemas/DadosDevedorRecorrencia/properties/devedor.md
+DevolucaoPixAutomatico.yaml:
+  title: Devolução
+ParametrosConsultaCobR.yaml:
+  title: Parâmetros de Consulta de Cobrança
+  descriptionFile: schemas/ParametrosConsultaCobR.md
+ParametrosConsultaCobR.yaml#/properties/recebedor:
+  title: Recebedor
+PixAutomatico.yaml:
+  title: Pix Automático
+PixAutomatico.yaml#/properties/componentesValor:
+  title: Informações sobre o valor do Pix
+  descriptionFile: schemas/PixAutomatico/properties/componentesValor.md
+PixAutomatico.yaml#/properties/devolucoes:
+  title: Devoluções
+PixAutomaticoConsultado.yaml:
+  title: Pix Automático Consultado

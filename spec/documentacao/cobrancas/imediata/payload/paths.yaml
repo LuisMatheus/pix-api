@@ -1,0 +1,11 @@
+pixUrlAccessToken.yaml#/get:
+  summary: Recuperar o payload JSON que representa a cobrança imediata.
+  descriptionFile: paths/pixUrlAccessToken/get.md
+pixUrlAccessToken.yaml#/get/servers/0/variables/endpointOpcional:
+  descriptionFile: paths/pixUrlAccessToken/get/servers/0/variables/endpointOpcional.md
+pixUrlAccessToken.yaml#/get/servers/0/variables/fdqnPSPRecebedor:
+  descriptionFile: paths/pixUrlAccessToken/get/servers/0/variables/fdqnPSPRecebedor.md
+pixUrlAccessToken.yaml#/get/responses/200:
+  descriptionFile: paths/pixUrlAccessToken/get/responses/200.md
+pixUrlAccessToken.yaml#/get/responses/400:
+  descriptionFile: paths/pixUrlAccessToken/get/responses/400.md

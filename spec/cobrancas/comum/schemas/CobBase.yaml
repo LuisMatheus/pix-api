@@ -1,6 +1,4 @@
 type: "object"
-title: "Cobrança Base"
-description: "Atributos comuns a todas entidades de Cobrança"
 properties:
   chave:
     $ref: "../../../base/identificacao/ChavePixCobranca.yaml"
@@ -8,8 +6,6 @@ properties:
     $ref: "../atributos/locais/CobBase.solicitacaoPagador.yaml"
   infoAdicionais:
     type: "array"
-    title: "Informações adicionais"
-    description: "Cada respectiva informação adicional contida na lista (nome e valor) deve ser apresentada ao pagador."
     maximum: 50
     items:
       type: "object"

@@ -1,0 +1,4 @@
+LoteCobVBody.yaml:
+  descriptionFile: requestBodies/LoteCobVBody.md
+LoteCobVBodyRevisado.yaml:
+  descriptionFile: requestBodies/LoteCobVBodyRevisado.md

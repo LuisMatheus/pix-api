@@ -1,0 +1,1 @@
+Informações sobre o objeto da recorrência.

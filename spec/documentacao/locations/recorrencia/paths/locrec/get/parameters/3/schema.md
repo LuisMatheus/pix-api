@@ -1,0 +1,1 @@
+Filtro pelo convênio associado.

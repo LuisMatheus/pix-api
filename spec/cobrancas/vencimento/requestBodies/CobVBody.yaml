@@ -1,4 +1,3 @@
-description: "Dados para geração da cobrança com vencimento."
 required: true
 content:
   "application/json":

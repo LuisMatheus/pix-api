@@ -1,0 +1,21 @@
+ParametrosConsultaPayloadLocation.yaml:
+  title: Parâmetros de consulta de locations
+  descriptionFile: schemas/ParametrosConsultaPayloadLocation.md
+ParametrosConsultaPayloadLocation.yaml#/properties/txIdPresente:
+  descriptionFile: schemas/ParametrosConsultaPayloadLocation/properties/txIdPresente.md
+PayloadLocation.yaml:
+  title: Location do Payload
+  descriptionFile: schemas/PayloadLocation.md
+PayloadLocationCob.yaml:
+  title: Location do Payload
+  descriptionFile: schemas/PayloadLocationCob.md
+PayloadLocationCompleta.yaml:
+  title: Location do Payload Completa
+  descriptionFile: schemas/PayloadLocationCompleta.md
+PayloadLocationConsultadas.yaml:
+  title: Locations Consultadas
+PayloadLocationConsultadas.yaml#/properties/loc:
+  title: Lista de locations cadastradas
+PayloadLocationSolicitada.yaml:
+  title: Location do Payload Solicitada
+  descriptionFile: schemas/PayloadLocationSolicitada.md

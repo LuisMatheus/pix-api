@@ -1,0 +1,1 @@
+Categoria cujo valor e data correspondem ao registro da última correção obtida da Plataforma Pública.

@@ -1,0 +1,1 @@
+Descontos aplicados à cobrança

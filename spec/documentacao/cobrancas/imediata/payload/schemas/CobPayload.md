@@ -1,0 +1,1 @@
+Dados da cobrança imediata acessados pelo payload JSON

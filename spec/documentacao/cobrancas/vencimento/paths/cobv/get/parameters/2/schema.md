@@ -1,0 +1,1 @@
+Filtro pelo CPF do devedor. Não pode ser utilizado ao mesmo tempo que o CNPJ.

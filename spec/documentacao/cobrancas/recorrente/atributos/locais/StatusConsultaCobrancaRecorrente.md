@@ -1,0 +1,1 @@
+Filtro pelo status das cobranças.

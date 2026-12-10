@@ -1,4 +1,3 @@
-title: "Lote de solicitações de alteração ou criação de cobranças com vencimento"
 type: "object"
 required: ["id", "descricao", "criacao", "cobsv"]
 properties:

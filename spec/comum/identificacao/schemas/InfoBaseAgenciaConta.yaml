@@ -1,6 +1,5 @@
 type: "object"
 required: ["agencia", "conta"]
-title: "Informações de Agência e Conta"
 properties:
   agencia:
     $ref: "../atributos/herdados/AgenciaUsuario.yaml"

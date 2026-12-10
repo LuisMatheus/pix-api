@@ -4,17 +4,13 @@ parameters:
     required: true
     schema:
       type: "string"
-      title: "Id da solicitação da recorrência"
 get:
   tags:
     - "SolicRec"
-  summary: "Consultar solicitação de confirmação de recorrência."
   security:
     - OAuth2: [solicrec.read]
-  description: "Consultar solicitação."
   responses:
     "200":
-      description: "Dados da solicitação da recorrência."
       content:
         "application/json":
           schema:
@@ -33,15 +29,12 @@ get:
 patch:
   tags:
     - "SolicRec"
-  summary: "Revisar solicitação de confirmação de recorrência."
   security:
     - OAuth2: [solicrec.write]
-  description: "Revisar solicitação de confirmação de recorrência."
   requestBody:
     $ref: "../requestBodies/SolicRecBodyRevisada.yaml"
   responses:
     "201":
-      description: "Solicitação de recorrência atualizada"
       content:
         "application/json":
           schema:
@@ -50,7 +43,6 @@ patch:
             response1:
               $ref: "../examples/solicRecResponse3.yaml"
     "400":
-      description: "Requisição com formato inválido."
       content:
         application/problem+json:
           schema:

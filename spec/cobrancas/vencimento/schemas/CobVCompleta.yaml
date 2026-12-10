@@ -1,4 +1,3 @@
-title: "Cobrança com vencimento completa"
 required: ["status"]
 allOf:
   - $ref: "CobVGerada.yaml"
@@ -16,7 +15,6 @@ allOf:
     properties:
       pix:
         type: "array"
-        title: "Pix recebidos"
         items:
           allOf:
             - $ref: "../../../pix-recebidos/schemas/PixConsultado.yaml"

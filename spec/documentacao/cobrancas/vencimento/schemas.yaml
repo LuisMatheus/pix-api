@@ -1,0 +1,48 @@
+CobDataDeVencimento.yaml:
+  title: Data de Vencimento
+CobVCompleta.yaml:
+  title: Cobrança com vencimento completa
+CobVCompleta.yaml#/allOf/4/properties/pix:
+  title: Pix recebidos
+CobVGerada.yaml:
+  title: Cobrança com Vencimento Gerada
+  descriptionFile: schemas/CobVGerada.md
+CobVGerada.yaml#/allOf/0/properties/calendario:
+  title: Calendário
+  descriptionFile: schemas/CobVGerada/allOf/0/properties/calendario.md
+CobVGerada.yaml#/allOf/3/properties/location:
+  descriptionFile: schemas/CobVGerada/allOf/3/properties/location.md
+CobVRevisada.yaml:
+  title: Cobrança com vencimento revisada
+  descriptionFile: schemas/CobVRevisada.md
+CobVRevisada.yaml#/allOf/0/properties/calendario:
+  title: Calendário
+  descriptionFile: schemas/CobVRevisada/allOf/0/properties/calendario.md
+CobVSolicitada.yaml:
+  title: Cobrança com vencimento solicitada
+  descriptionFile: schemas/CobVSolicitada.md
+CobVSolicitada.yaml#/allOf/0/properties/calendario:
+  title: Calendário
+  descriptionFile: schemas/CobVSolicitada/allOf/0/properties/calendario.md
+CobVValor.yaml:
+  title: Valor da cobrança com vencimento
+  descriptionFile: schemas/CobVValor.md
+CobVValor.yaml#/properties/multa:
+  title: Multa aplicada
+  descriptionFile: schemas/CobVValor/properties/multa.md
+CobVValor.yaml#/properties/juros:
+  title: Juro aplicado
+  descriptionFile: schemas/CobVValor/properties/juros.md
+CobVValor.yaml#/properties/abatimento:
+  title: Abatimento aplicado
+  descriptionFile: schemas/CobVValor/properties/abatimento.md
+CobVValor.yaml#/properties/desconto:
+  title: Descontos aplicados
+  descriptionFile: schemas/CobVValor/properties/desconto.md
+CobVValor.yaml#/properties/desconto/oneOf/0/properties/descontoDataFixa:
+  title: Lista de Descontos
+  descriptionFile: schemas/CobVValor/properties/desconto/oneOf/0/properties/descontoDataFixa.md
+CobsVConsultadas.yaml:
+  title: Cobranças com vencimento consultadas
+CobsVConsultadas.yaml#/properties/cobs:
+  title: Lista de cobranças

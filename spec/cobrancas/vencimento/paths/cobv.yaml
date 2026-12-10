@@ -15,15 +15,11 @@ get:
       schema:
         allOf:
           - $ref: "../../../base/identificacao/CPF.yaml"
-        title: "CPF"
-        description: "Filtro pelo CPF do devedor. Não pode ser utilizado ao mesmo tempo que o CNPJ."
     - name: "cnpj"
       in: "query"
       schema:
         allOf:
           - $ref: "../../../base/identificacao/CNPJ.yaml"
-        title: "CNPJ"
-        description: "Filtro pelo CNPJ do devedor. Não pode ser utilizado ao mesmo tempo que o CPF."
     - name: "locationPresente"
       in: "query"
       schema:
@@ -32,27 +28,19 @@ get:
       in: "query"
       schema:
         type: "string"
-        title: "Status do registro da cobrança"
-        description: "Filtro pelo status da cobrança."
     - name: "loteCobVId"
       in: "query"
       schema:
         type: "integer"
         format: "int32"
-        title: "Id do lote de cobrança com vencimento"
-        description: "Id do lote de cobrança com vencimento."
     - $ref: "../../../comum/paginacao/parameters/paginaAtual.yaml"
     - $ref: "../../../comum/paginacao/parameters/itensPorPagina.yaml"
   tags:
     - "CobV"
-  summary: "Consultar lista de cobranças com vencimento."
   security:
     - OAuth2: [cobv.read]
-  description: |-
-    Endpoint para consultar cobranças com vencimento através de parâmetros como início, fim, cpf, cnpj e status.
   responses:
     "200":
-      description: "Lista de cobranças com vencimento."
       content:
         "application/json":
           schema:

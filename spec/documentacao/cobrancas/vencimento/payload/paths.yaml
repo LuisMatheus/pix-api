@@ -1,0 +1,15 @@
+cobv-pixUrlAccessToken.yaml#/parameters/1:
+  descriptionFile: paths/cobv-pixUrlAccessToken/parameters/1.md
+cobv-pixUrlAccessToken.yaml#/parameters/2:
+  descriptionFile: paths/cobv-pixUrlAccessToken/parameters/2.md
+cobv-pixUrlAccessToken.yaml#/get:
+  summary: Recuperar o payload JSON que representa a cobrança com vencimento.
+  descriptionFile: paths/cobv-pixUrlAccessToken/get.md
+cobv-pixUrlAccessToken.yaml#/get/servers/0/variables/endpointOpcional:
+  descriptionFile: paths/cobv-pixUrlAccessToken/get/servers/0/variables/endpointOpcional.md
+cobv-pixUrlAccessToken.yaml#/get/servers/0/variables/fdqnPSPRecebedor:
+  descriptionFile: paths/cobv-pixUrlAccessToken/get/servers/0/variables/fdqnPSPRecebedor.md
+cobv-pixUrlAccessToken.yaml#/get/responses/200:
+  descriptionFile: paths/cobv-pixUrlAccessToken/get/responses/200.md
+cobv-pixUrlAccessToken.yaml#/get/responses/400:
+  descriptionFile: paths/cobv-pixUrlAccessToken/get/responses/400.md

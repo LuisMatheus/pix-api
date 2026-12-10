@@ -1,5 +1,4 @@
 type: "object"
-title: "Expiração"
 properties:
   expiracao:
     $ref: "../atributos/locais/CobExpiracao.expiracao.yaml"

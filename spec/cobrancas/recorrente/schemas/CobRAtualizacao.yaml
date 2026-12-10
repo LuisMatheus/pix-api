@@ -1,11 +1,8 @@
 type: "object"
-title: "Histórico de Atualização da Cobrança Recorrente"
 required: ["atualizacao"]
 properties:
   atualizacao:
     type: "array"
-    title: "Histórico de Status"
-    description: "Histórico das mudanças de status das cobranças recorrentes."
     items:
       type: "object"
       required: ["status", "data"]
@@ -16,15 +13,12 @@ properties:
           $ref: "../atributos/herdados/CobRAtualizacao.atualizacao.data.yaml"
   encerramento:
     type: "object"
-    title: "Detalhamento do encerramento da cobrança."
     oneOf:
       - type: "object"
         properties:
           cancelamento:
             type: "object"
-            title: "Informações sobre o cancelamento da cobrança"
             required: ["solicitante", "codigo", "descricao"]
-            description: "Informações sobre o cancelamento da cobrança"
             properties:
               solicitante:
                 $ref: "../atributos/enums/CobRAtualizacao.encerramento.cancelamento.solicitante.yaml"
@@ -36,9 +30,7 @@ properties:
         properties:
           rejeicao:
             type: "object"
-            title: "Informações sobre a rejeição da cobrança"
             required: ["codigo", "descricao"]
-            description: "Informações sobre a rejeição da cobrança"
             properties:
               codigo:
                 $ref: "../atributos/enums/CobRAtualizacao.encerramento.rejeicao.codigo.yaml"

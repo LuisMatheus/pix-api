@@ -1,5 +1,0 @@
-herdados/CriacaoLocation.yaml:
-  description: Data e hora em que a location foi criada. Respeita RFC 3339.
-locais/CabecalhoLocationCriada.yaml:
-  title: Identificador da location criada.
-  description: Identificador da location criada.

@@ -1,0 +1,18 @@
+CobApresentacao.yaml:
+  title: Apresentação
+CobBase.yaml:
+  title: Cobrança Base
+  descriptionFile: schemas/CobBase.md
+CobBase.yaml#/properties/infoAdicionais:
+  title: Informações adicionais
+  descriptionFile: schemas/CobBase/properties/infoAdicionais.md
+CobBaseCopiaCola.yaml:
+  title: Cobrança Base com Copia e Cola
+  descriptionFile: schemas/CobBaseCopiaCola.md
+CobCriacao.yaml:
+  title: Criação
+ParametrosConsultaCob.yaml:
+  title: Parâmetros de Consulta de Cobrança
+  descriptionFile: schemas/ParametrosConsultaCob.md
+ParametrosConsultaCob.yaml#/properties/locationPresente:
+  descriptionFile: schemas/ParametrosConsultaCob/properties/locationPresente.md

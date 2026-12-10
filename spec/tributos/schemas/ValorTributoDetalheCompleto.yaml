@@ -1,5 +1,4 @@
 type: "object"
-title: "Informação completa do valor do tributo"
 required: ["valor", "data"]
 properties:
   valor:

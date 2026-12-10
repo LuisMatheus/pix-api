@@ -1,0 +1,11 @@
+CobVPayload.yaml:
+  title: Payload JSON da cobrança com vencimento
+  descriptionFile: schemas/CobVPayload.md
+CobVPayload.yaml#/allOf/0/properties/calendario:
+  title: Calendário
+  descriptionFile: schemas/CobVPayload/allOf/0/properties/calendario.md
+CobVPayload.yaml#/allOf/1/properties/devedor:
+  descriptionFile: schemas/CobVPayload/allOf/1/properties/devedor.md
+CobVPayloadValor.yaml:
+  title: Valor da cobrança com vencimento calculada retornada pelo payload
+  descriptionFile: schemas/CobVPayloadValor.md

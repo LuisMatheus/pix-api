@@ -1,0 +1,1 @@
+Endpoint para consultar uma cobrança recorrente através de um determinado txid.

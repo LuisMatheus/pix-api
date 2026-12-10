@@ -1,6 +1,5 @@
 type: "object"
 required: ["webhookUrl"]
-title: "Webhook Base"
 properties:
   webhookUrl:
     $ref: "../atributos/locais/WebhookRecCompleto.webhookUrl.yaml"

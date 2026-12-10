@@ -1,0 +1,1 @@
+Recupera a location do payload

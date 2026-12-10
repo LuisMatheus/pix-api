@@ -1,6 +1,4 @@
 type: "object"
-title: "Parâmetros de consulta de lotes de cobrança com vencimento."
-description: "Parâmetros utilizados para a realização de uma consulta de lote de cobranças com vencimento."
 required: ["inicio", "fim", "paginacao"]
 properties:
   inicio:

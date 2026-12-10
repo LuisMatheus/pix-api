@@ -1,6 +1,4 @@
 type: "object"
-title: "Parâmetros de Consulta de Cobrança"
-description: "Parâmetros utilizados para a realização de uma consulta de cobranças."
 required: ["inicio", "fim", "paginacao"]
 properties:
   inicio:
@@ -17,7 +15,6 @@ properties:
     $ref: "../atributos/locais/StatusConsultaCobrancaRecorrente.yaml"
   recebedor:
     type: "object"
-    title: "Recebedor"
     properties:
       convenio:
         $ref: "../../../recorrencias/atributos/locais/Convenio.yaml"

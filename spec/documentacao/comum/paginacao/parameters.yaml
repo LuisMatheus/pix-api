@@ -1,0 +1,6 @@
+itensPorPagina.yaml#/schema:
+  title: Itens por Página
+  descriptionFile: parameters/itensPorPagina/schema.md
+paginaAtual.yaml#/schema:
+  title: Página atual
+  descriptionFile: parameters/paginaAtual/schema.md

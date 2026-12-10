@@ -1,4 +1,3 @@
-description: "Dados para revisão da recorrência."
 content:
   "application/json":
     schema:

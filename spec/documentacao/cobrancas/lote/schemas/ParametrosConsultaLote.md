@@ -1,0 +1,1 @@
+Parâmetros utilizados para a realização de uma consulta de lote de cobranças com vencimento.

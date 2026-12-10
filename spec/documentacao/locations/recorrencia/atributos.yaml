@@ -1,0 +1,4 @@
+enums/PayloadLocationRecSolicitada.tipo.yaml:
+  title: Tipo da cobrança
+herdados/PayloadLocationRecGerada.location.yaml:
+  descriptionFile: atributos/herdados/PayloadLocationRecGerada.location.md

@@ -1,0 +1,1 @@
+Data de criação do registro, no formato `YYYY-MM-DD`.

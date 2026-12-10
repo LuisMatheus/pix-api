@@ -1,0 +1,56 @@
+enums/CobRAtualizacao.atualizacao.status.yaml:
+  title: Status da cobrança
+  descriptionFile: atributos/enums/CobRAtualizacao.atualizacao.status.md
+enums/CobRAtualizacao.encerramento.cancelamento.codigo.yaml:
+  title: Código do cancelamento
+  descriptionFile: atributos/enums/CobRAtualizacao.encerramento.cancelamento.codigo.md
+enums/CobRAtualizacao.encerramento.cancelamento.solicitante.yaml:
+  title: Solicitante do cancelamento
+enums/CobRAtualizacao.encerramento.rejeicao.codigo.yaml:
+  title: Código da rejeição
+  descriptionFile: atributos/enums/CobRAtualizacao.encerramento.rejeicao.codigo.md
+enums/CobRConfiguracao.politicaRetentativa.yaml:
+  title: Política de retentativa da cobrança recorrente
+enums/CobRStatus.status.yaml:
+  title: Status do registro da cobrança
+enums/CobRStatusRevisada.status.yaml:
+  title: Status do registro da cobrança
+enums/CobRTentativas.tentativas.rejeicao.codigo.yaml:
+  title: Código da rejeição da tentativa
+  descriptionFile: atributos/enums/CobRTentativas.tentativas.rejeicao.codigo.md
+enums/CobRTentativas.tentativas.tipo.yaml:
+  title: Tipo da Tentativa
+  descriptionFile: atributos/enums/CobRTentativas.tentativas.tipo.md
+enums/DevolucaoNaturezaPixAutomatico.yaml:
+  title: Natureza da Devolução
+  descriptionFile: atributos/enums/DevolucaoNaturezaPixAutomatico.md
+enums/StatusTentativaCobranca.yaml:
+  title: Status da Tentativa
+  descriptionFile: atributos/enums/StatusTentativaCobranca.md
+herdados/CobRAtualizacao.atualizacao.data.yaml:
+  descriptionFile: atributos/herdados/CobRAtualizacao.atualizacao.data.md
+herdados/CobRBase.calendario.dataDeVencimento.yaml:
+  title: Data de vencimento da cobrança
+  descriptionFile: atributos/herdados/CobRBase.calendario.dataDeVencimento.md
+herdados/CobRTentativas.tentativas.atualizacao.data.yaml:
+  descriptionFile: atributos/herdados/CobRTentativas.tentativas.atualizacao.data.md
+herdados/CobRTentativas.tentativas.dataLiquidacao.yaml:
+  descriptionFile: atributos/herdados/CobRTentativas.tentativas.dataLiquidacao.md
+herdados/CriacaoCobR.yaml:
+  title: Data de criação da cobrança
+  descriptionFile: atributos/herdados/CriacaoCobR.md
+locais/CobRAtualizacao.encerramento.cancelamento.descricao.yaml:
+  title: Descricao do cancelamento
+  descriptionFile: atributos/locais/CobRAtualizacao.encerramento.cancelamento.descricao.md
+locais/CobRAtualizacao.encerramento.rejeicao.descricao.yaml:
+  title: Descricao da rejeição
+  descriptionFile: atributos/locais/CobRAtualizacao.encerramento.rejeicao.descricao.md
+locais/CobRBase.infoAdicional.yaml:
+  title: Informações adicionais da fatura.
+  descriptionFile: atributos/locais/CobRBase.infoAdicional.md
+locais/CobRTentativas.tentativas.rejeicao.descricao.yaml:
+  title: Descricao da rejeição
+  descriptionFile: atributos/locais/CobRTentativas.tentativas.rejeicao.descricao.md
+locais/StatusConsultaCobrancaRecorrente.yaml:
+  title: Status do registro da cobrança
+  descriptionFile: atributos/locais/StatusConsultaCobrancaRecorrente.md

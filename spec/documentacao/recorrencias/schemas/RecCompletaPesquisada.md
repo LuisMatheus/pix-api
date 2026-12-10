@@ -1,0 +1,1 @@
+Atributos de Configuração de Recorrência

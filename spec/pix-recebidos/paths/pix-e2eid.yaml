@@ -7,13 +7,10 @@ parameters:
 get:
   tags:
     - "Pix"
-  summary: "Consultar Pix."
   security:
     - OAuth2: [pix.read]
-  description: "Endpoint para consultar um Pix através de um e2eid."
   responses:
     "200":
-      description: "Dados do Pix efetuado."
       content:
         "application/json":
           schema:

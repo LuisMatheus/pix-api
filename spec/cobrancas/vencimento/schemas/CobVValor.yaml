@@ -1,14 +1,10 @@
 type: "object"
-title: "Valor da cobrança com vencimento"
-description: "Valores monetários."
 properties:
   original:
     $ref: "../../../base/valores/ValorOriginalCobranca.yaml"
   multa:
     type: "object"
     required: ["modalidade", "valorPerc"]
-    title: "Multa aplicada"
-    description: "Multa aplicada à cobrança"
     properties:
       modalidade:
         $ref: "../atributos/locais/CobVValor.multa.modalidade.yaml"
@@ -17,26 +13,20 @@ properties:
   juros:
     type: "object"
     required: ["modalidade", "valorPerc"]
-    title: "Juro aplicado"
-    description: "Juro aplicado à cobrança"
     properties:
       modalidade:
         $ref: "../atributos/locais/CobVValor.juros.modalidade.yaml"
       valorPerc:
         $ref: "../atributos/herdados/CobVValor.juros.valorPerc.yaml"
   abatimento:
-    title: "Abatimento aplicado"
     required: ["modalidade", "valorPerc"]
-    description: "Abatimento aplicado à cobrança"
     properties:
       modalidade:
         $ref: "../atributos/locais/CobVValor.abatimento.modalidade.yaml"
       valorPerc:
         $ref: "../atributos/herdados/CobVValor.abatimento.valorPerc.yaml"
   desconto:
-    title: "Descontos aplicados"
     required: ["modalidade"]
-    description: "Descontos aplicados à cobrança"
     allOf:
       - type: "object"
         properties:
@@ -47,8 +37,6 @@ properties:
       - type: "object"
         properties:
           descontoDataFixa:
-            title: "Lista de Descontos"
-            description: "Descontos absolutos aplicados à cobrança."
             type: "array"
             minItems: 1
             maxItems: 3

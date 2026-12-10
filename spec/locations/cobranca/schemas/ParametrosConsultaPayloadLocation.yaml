@@ -1,6 +1,4 @@
 type: "object"
-title: "Parâmetros de consulta de locations"
-description: "Parâmetros utilizados para a realização de uma consulta de locations."
 required: ["inicio", "fim", "paginacao"]
 properties:
   inicio:
@@ -9,7 +7,6 @@ properties:
     $ref: "../atributos/herdados/FimConsultaLocation.yaml"
   txIdPresente:
     type: "boolean"
-    description: "Filtro pela existência de txid."
   tipoCob:
     $ref: "../atributos/enums/FiltroTipoCobrancaLocation.yaml"
   paginacao:

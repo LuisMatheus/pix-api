@@ -1,0 +1,12 @@
+enums/SolicRecEncerramento.encerramento.rejeicao.motivo.yaml:
+  title: Motivo da rejeição
+  descriptionFile: atributos/enums/SolicRecEncerramento.encerramento.rejeicao.motivo.md
+enums/SolicRecRevisada.status.yaml:
+  title: Status do registro da solicitação de recorrência
+enums/StatusSolicitacaoRecorrencia.yaml:
+  title: Status do registro da solicitação de recorrência
+herdados/SolicRecAtualizacao.atualizacao.data.yaml:
+  descriptionFile: atributos/herdados/SolicRecAtualizacao.atualizacao.data.md
+herdados/SolicRecBase.calendario.dataExpiracaoSolicitacao.yaml:
+  title: Data da expiração da solicitação enviada ao usuário pagador.
+  descriptionFile: atributos/herdados/SolicRecBase.calendario.dataExpiracaoSolicitacao.md

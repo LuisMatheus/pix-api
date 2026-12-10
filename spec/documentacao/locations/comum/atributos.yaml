@@ -1,0 +1,5 @@
+herdados/CriacaoLocation.yaml:
+  descriptionFile: atributos/herdados/CriacaoLocation.md
+locais/CabecalhoLocationCriada.yaml:
+  title: Identificador da location criada.
+  descriptionFile: atributos/locais/CabecalhoLocationCriada.md

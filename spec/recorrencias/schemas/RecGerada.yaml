@@ -1,7 +1,5 @@
 type: "object"
-title: "Recorrência Gerada"
 required: ["recebedor"]
-description: "Atributos de Configuração de Recorrência"
 allOf:
   - type: "object"
     properties:

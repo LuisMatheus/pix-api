@@ -1,0 +1,1 @@
+Filtro pelo CPF do pagador. Não pode ser utilizado ao mesmo tempo que o CNPJ.

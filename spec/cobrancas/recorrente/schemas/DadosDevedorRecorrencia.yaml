@@ -1,7 +1,6 @@
 type: "object"
 properties:
   devedor:
-    description: "O objeto devedor organiza as informações sobre o devedor da recorrência."
     allOf:
       - type: "object"
         properties:

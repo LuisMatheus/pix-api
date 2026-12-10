@@ -1,6 +1,5 @@
 type: "object"
 required: ["tipo", "chave"]
-title: "Informação de Chave DICT"
 properties:
   tipo:
     $ref: "../atributos/enums/InfoBaseChave.tipo.yaml"

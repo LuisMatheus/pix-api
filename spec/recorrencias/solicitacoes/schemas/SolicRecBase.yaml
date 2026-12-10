@@ -1,13 +1,10 @@
 type: "object"
-title: "Solicitação de Recorrência Base"
 required: ["calendario", "pagador", "idRec","destinatario"]
-description: "Dados criados ou alterados da cobrança recorrente via API Pix"
 properties:
   idRec:
     $ref: "../../../base/identificacao/RecId.yaml"
   calendario:
     type: "object"
-    title: "Informações de Calendário da Solicitação da Recorrência"
     required: ["dataExpiracaoSolicitacao"]
     properties:
       dataExpiracaoSolicitacao:

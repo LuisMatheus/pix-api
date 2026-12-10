@@ -1,0 +1,11 @@
+rec-recUrlAccessToken.yaml#/get:
+  summary: Recuperar o payload JSON que representa a configuração da recorrência.
+  descriptionFile: paths/rec-recUrlAccessToken/get.md
+rec-recUrlAccessToken.yaml#/get/servers/0/variables/endpointOpcional:
+  descriptionFile: paths/rec-recUrlAccessToken/get/servers/0/variables/endpointOpcional.md
+rec-recUrlAccessToken.yaml#/get/servers/0/variables/fdqnPSPRecebedor:
+  descriptionFile: paths/rec-recUrlAccessToken/get/servers/0/variables/fdqnPSPRecebedor.md
+rec-recUrlAccessToken.yaml#/get/responses/200:
+  descriptionFile: paths/rec-recUrlAccessToken/get/responses/200.md
+rec-recUrlAccessToken.yaml#/get/responses/400:
+  descriptionFile: paths/rec-recUrlAccessToken/get/responses/400.md

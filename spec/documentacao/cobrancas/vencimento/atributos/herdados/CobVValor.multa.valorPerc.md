@@ -1,0 +1,1 @@
+Multa do documento em valor absoluto ou percentual, conforme "valor.multa.modalidade".

@@ -1,6 +1,5 @@
 type: "object"
 required: ["cpf", "nome"]
-title: "Pessoa Física"
 properties:
   cpf:
     $ref: "../../comum/identificacao/atributos/herdados/CpfDoUsuario.yaml"

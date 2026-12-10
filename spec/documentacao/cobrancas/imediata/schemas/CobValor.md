@@ -1,0 +1,1 @@
+valores monetários referentes à cobrança.

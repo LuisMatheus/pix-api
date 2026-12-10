@@ -1,6 +1,4 @@
 type: "object"
-title: "Parâmetros de Consulta de Cobrança"
-description: "[DEPRECADO] Parâmetros utilizados para a realização de uma consulta de cobranças."
 required: ["inicio", "fim", "paginacao"]
 properties:
   inicio:
@@ -13,7 +11,6 @@ properties:
     $ref: "../atributos/herdados/FiltroCnpjDoDevedor.yaml"
   locationPresente:
     type: "boolean"
-    description: "Filtro pela existência de location vinculada."
   status:
     $ref: "../atributos/locais/StatusConsultaCobranca.yaml"
   paginacao:

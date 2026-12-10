@@ -1,0 +1,7 @@
+CobVNotification.yaml:
+  title: Cobrança com Vencimento Notificada
+  descriptionFile: schemas/CobVNotification.md
+WebhookCobVCompleto.yaml:
+  title: Webhook Base
+WebhookCobVSolicitado.yaml:
+  title: Webhook Base

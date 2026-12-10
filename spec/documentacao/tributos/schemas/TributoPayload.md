@@ -1,0 +1,1 @@
+Informações tributárias atualizadas acessíveis via payload.

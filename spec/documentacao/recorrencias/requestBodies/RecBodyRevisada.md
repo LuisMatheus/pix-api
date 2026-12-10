@@ -1,0 +1,1 @@
+Dados para revisão da recorrência.

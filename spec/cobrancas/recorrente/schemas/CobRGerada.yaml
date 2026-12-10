@@ -1,8 +1,6 @@
 type: "object"
-title: "Cobrança Recorrente Gerada"
 required:
   ["idRec","txid", "status", "valor", "recebedor", "calendario"]
-description: "Dados criados ou alterados da cobrança recorrente via API Pix"
 allOf:
   - type: "object"
     properties:

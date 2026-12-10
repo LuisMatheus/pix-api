@@ -1,0 +1,1 @@
+Dados relacionados à confirmação da ativação da recorrência.

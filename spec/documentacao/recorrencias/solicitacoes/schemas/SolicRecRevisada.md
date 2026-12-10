@@ -1,0 +1,1 @@
+Dados alterados da solicitação da recorrência

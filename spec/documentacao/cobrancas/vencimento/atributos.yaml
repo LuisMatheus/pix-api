@@ -1,0 +1,38 @@
+enums/CobVStatus.yaml:
+  title: Status do registro da cobrança com vencimento.
+  descriptionFile: atributos/enums/CobVStatus.md
+herdados/CobDataDeVencimento.dataDeVencimento.yaml:
+  title: Data de vencimento da cobrança
+  descriptionFile: atributos/herdados/CobDataDeVencimento.dataDeVencimento.md
+herdados/CobVValor.abatimento.valorPerc.yaml:
+  title: Abatimentos
+  descriptionFile: atributos/herdados/CobVValor.abatimento.valorPerc.md
+herdados/CobVValor.desconto.descontoDataFixa.data.yaml:
+  title: Data limite para o desconto absoluto da cobrança
+  descriptionFile: atributos/herdados/CobVValor.desconto.descontoDataFixa.data.md
+herdados/CobVValor.desconto.descontoDataFixa.valorPerc.yaml:
+  title: Valor do desconto absoluto
+  descriptionFile: atributos/herdados/CobVValor.desconto.descontoDataFixa.valorPerc.md
+herdados/CobVValor.desconto.valorPerc.yaml:
+  title: Abatimentos
+  descriptionFile: atributos/herdados/CobVValor.desconto.valorPerc.md
+herdados/CobVValor.juros.valorPerc.yaml:
+  title: Valor
+herdados/CobVValor.multa.valorPerc.yaml:
+  title: Valor da multa absoluta
+  descriptionFile: atributos/herdados/CobVValor.multa.valorPerc.md
+locais/CobDataDeVencimento.validadeAposVencimento.yaml:
+  title: Validade após vencimento
+  descriptionFile: atributos/locais/CobDataDeVencimento.validadeAposVencimento.md
+locais/CobVValor.abatimento.modalidade.yaml:
+  title: Modalidade de abatimentos
+  descriptionFile: atributos/locais/CobVValor.abatimento.modalidade.md
+locais/CobVValor.desconto.modalidade.yaml:
+  title: Modalidade de descontos
+  descriptionFile: atributos/locais/CobVValor.desconto.modalidade.md
+locais/CobVValor.juros.modalidade.yaml:
+  title: Modalidade de juros
+  descriptionFile: atributos/locais/CobVValor.juros.modalidade.md
+locais/CobVValor.multa.modalidade.yaml:
+  title: Modalidade da multa
+  descriptionFile: atributos/locais/CobVValor.multa.modalidade.md

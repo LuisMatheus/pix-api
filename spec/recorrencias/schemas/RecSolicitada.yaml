@@ -1,6 +1,4 @@
 type: "object"
-title: "Recorrência Solicitada"
-description: "Atributos de Configuração de Recorrência"
 allOf:
   - $ref: "RecBase.yaml"
   - type: "object"

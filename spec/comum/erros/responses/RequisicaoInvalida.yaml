@@ -1,4 +1,3 @@
-description: "Problemas na requisição."
 content:
   application/json:
     schema:

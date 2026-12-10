@@ -1,0 +1,1 @@
+Atributos comuns a todas entidades de Cobrança

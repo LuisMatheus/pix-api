@@ -1,0 +1,1 @@
+Parâmetros utilizados para a realização de uma consulta de Pix.

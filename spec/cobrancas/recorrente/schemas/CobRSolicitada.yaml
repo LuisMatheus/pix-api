@@ -1,7 +1,5 @@
 type: "object"
-title: "Cobrança Recorrente Solicitada"
 required: ["idRec", "calendario", "valor", "recebedor"]
-description: "Dados enviados para criação da cobrança recorrente via API Pix"
 allOf:
   - type: "object"
     properties:

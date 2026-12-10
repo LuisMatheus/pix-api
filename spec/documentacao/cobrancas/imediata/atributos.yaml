@@ -1,0 +1,30 @@
+enums/CobStatus.yaml:
+  title: Status do registro da cobrança.
+  descriptionFile: atributos/enums/CobStatus.md
+herdados/Saque.yaml:
+  title: Saque
+  descriptionFile: atributos/herdados/Saque.md
+herdados/Troco.yaml:
+  title: Troco
+  descriptionFile: atributos/herdados/Troco.md
+herdados/ValorSaque.yaml:
+  title: Valor do saque
+  descriptionFile: atributos/herdados/ValorSaque.md
+herdados/ValorTroco.yaml:
+  title: Valor do troco
+  descriptionFile: atributos/herdados/ValorTroco.md
+locais/CobExpiracao.expiracao.yaml:
+  title: Tempo de vida da cobrança, especificado em segundos.
+  descriptionFile: atributos/locais/CobExpiracao.expiracao.md
+locais/ModalidadeAlteracao.yaml:
+  title: Modalidade de alteração
+  descriptionFile: atributos/locais/ModalidadeAlteracao.md
+locais/ModalidadeAlteracaoSaque.yaml:
+  title: Modalidade de alteração do saque
+  descriptionFile: atributos/locais/ModalidadeAlteracaoSaque.md
+locais/ModalidadeAlteracaoTroco.yaml:
+  title: Modalidade de alteração do troco
+  descriptionFile: atributos/locais/ModalidadeAlteracaoTroco.md
+locais/Retirada.yaml:
+  descriptionFile: atributos/locais/Retirada.md
+  title: Informações de retirada

@@ -1,0 +1,1 @@
+Dados enviados para criação da cobrança recorrente via API Pix

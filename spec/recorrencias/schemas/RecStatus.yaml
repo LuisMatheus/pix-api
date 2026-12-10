@@ -1,5 +1,4 @@
 type: "object"
-title: "Status da Recorrência"
 required: ["status"]
 properties:
   status:

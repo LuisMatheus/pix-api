@@ -1,0 +1,1 @@
+Motivo pelo qual a solicitação de recorrência foi rejeitada.

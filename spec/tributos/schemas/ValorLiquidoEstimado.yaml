@@ -1,5 +1,4 @@
 type: "object"
-title: "Valor estimado da cobrança após recolhimento de CBS e IBS."
 properties:
   valorLiquidoEstimado:
     $ref: "../atributos/herdados/ValorLiquidoEstimado.valorLiquidoEstimado.yaml"

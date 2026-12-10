@@ -1,0 +1,1 @@
+Endpoint para criar uma cobrança recorrente.

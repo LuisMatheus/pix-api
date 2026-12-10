@@ -1,0 +1,1 @@
+Endpoint base para que os usuários devedores possam acessar o payload JSON que representa a recorrência.

@@ -1,0 +1,1 @@
+Abatimentos ou outras deduções aplicadas ao documento, em valor absoluto ou percentual do valor original do documento.

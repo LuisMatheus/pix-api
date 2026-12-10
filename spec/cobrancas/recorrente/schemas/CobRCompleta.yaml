@@ -1,8 +1,6 @@
 type: "object"
-title: "Cobrança Recorrente Completa"
 required:
   ["idRec","txid", "status", "valor", "recebedor", "calendario"]
-description: "Dados completos da cobrança recorrente via API Pix"
 allOf:
   - type: "object"
     properties:
@@ -28,7 +26,6 @@ allOf:
     properties:
       pix:
         type: "array"
-        title: "Pix recebidos"
         items:
           allOf:
             - $ref: "PixAutomaticoConsultado.yaml"

@@ -1,15 +1,12 @@
 post:
   tags:
     - "SolicRec"
-  summary: "Criar solicitação de confirmação de recorrência."
   security:
     - OAuth2: [solicrec.write]
-  description: "Criar solicitação de confirmação de recorrência."
   requestBody:
     $ref: "../requestBodies/SolicRecBody.yaml"
   responses:
     "201":
-      description: "Solicitação de recorrência criada"
       content:
         "application/json":
           schema:
@@ -18,7 +15,6 @@ post:
             response1:
               $ref: "../examples/solicRecResponse1.yaml"
     "400":
-      description: "Requisição com formato inválido."
       content:
         application/problem+json:
           schema:

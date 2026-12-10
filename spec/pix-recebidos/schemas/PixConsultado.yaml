@@ -1,5 +1,4 @@
 type: "object"
-title: "Pix Consultado"
 allOf:
   - $ref: "Pix.yaml"
   - type: "object"

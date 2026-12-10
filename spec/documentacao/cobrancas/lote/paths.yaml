@@ -1,0 +1,26 @@
+lotecobv-id.yaml#/parameters/0/schema:
+  title: Identificador do lote de cobranças com vencimento, em formato de texto.
+lotecobv-id.yaml#/put:
+  summary: Criar/Alterar lote de cobranças com vencimento.
+  descriptionFile: paths/lotecobv-id/put.md
+lotecobv-id.yaml#/put/responses/202:
+  descriptionFile: paths/lotecobv-id/put/responses/202.md
+lotecobv-id.yaml#/put/responses/400:
+  descriptionFile: paths/lotecobv-id/put/responses/400.md
+lotecobv-id.yaml#/patch:
+  summary: Utilizado para revisar cobranças específicas dentro de um lote de cobranças com vencimento.
+  descriptionFile: paths/lotecobv-id/patch.md
+lotecobv-id.yaml#/patch/responses/202:
+  descriptionFile: paths/lotecobv-id/patch/responses/202.md
+lotecobv-id.yaml#/patch/responses/400:
+  descriptionFile: paths/lotecobv-id/patch/responses/400.md
+lotecobv-id.yaml#/get:
+  summary: Consultar um lote específico de cobranças com vencimento.
+  descriptionFile: paths/lotecobv-id/get.md
+lotecobv-id.yaml#/get/responses/200:
+  descriptionFile: paths/lotecobv-id/get/responses/200.md
+lotecobv.yaml#/get:
+  summary: Consultar lotes de cobranças com vencimento.
+  descriptionFile: paths/lotecobv/get.md
+lotecobv.yaml#/get/responses/200:
+  descriptionFile: paths/lotecobv/get/responses/200.md

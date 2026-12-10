@@ -1,5 +1,4 @@
 type: "object"
-title: "Violações"
 properties:
   razao:
     $ref: "../atributos/locais/Violacao.razao.yaml"

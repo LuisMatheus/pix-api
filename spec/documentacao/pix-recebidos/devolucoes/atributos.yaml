@@ -1,0 +1,27 @@
+enums/DevolucaoNatureza.yaml:
+  title: Natureza da Devolução
+  descriptionFile: atributos/enums/DevolucaoNatureza.md
+enums/DevolucaoSolicitadaNatureza.yaml:
+  title: Natureza da Devolução Solicitada
+  descriptionFile: atributos/enums/DevolucaoSolicitadaNatureza.md
+enums/DevolucaoStatus.yaml:
+  title: Status
+  descriptionFile: atributos/enums/DevolucaoStatus.md
+herdados/DevolucaoSolicitada.valor.yaml:
+  title: Valor
+  descriptionFile: atributos/herdados/DevolucaoSolicitada.valor.md
+herdados/HorarioDevolucao.liquidacao.yaml:
+  title: Horário de liquidacao
+  descriptionFile: atributos/herdados/HorarioDevolucao.liquidacao.md
+herdados/HorarioDevolucao.solicitacao.yaml:
+  title: Horário de solicitação
+  descriptionFile: atributos/herdados/HorarioDevolucao.solicitacao.md
+herdados/ValorDevolucao.yaml:
+  title: Valor a devolver.
+  descriptionFile: atributos/herdados/ValorDevolucao.md
+locais/DescricaoDevolucao.yaml:
+  title: Mensagem ao pagador relativa à devolução.
+  descriptionFile: atributos/locais/DescricaoDevolucao.md
+locais/MotivoDevolucao.yaml:
+  title: Descrição do status.
+  descriptionFile: atributos/locais/MotivoDevolucao.md

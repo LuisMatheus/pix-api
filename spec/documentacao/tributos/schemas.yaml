@@ -1,0 +1,93 @@
+DocumentoFiscal.yaml:
+  title: Documento Fiscal
+  descriptionFile: schemas/DocumentoFiscal.md
+RegistroCategoriaTributoCompleto.yaml:
+  title: Registro de tributo completo
+  descriptionFile: schemas/RegistroCategoriaTributoCompleto.md
+RegistroCategoriaTributoCompleto.yaml#/properties/segregado:
+  title: Tributo segregado
+  descriptionFile: schemas/RegistroCategoriaTributoCompleto/properties/segregado.md
+RegistroCategoriaTributoCompleto.yaml#/properties/emAberto:
+  title: Tributo em aberto
+  descriptionFile: schemas/RegistroCategoriaTributoCompleto/properties/emAberto.md
+RegistroCategoriaTributoCompleto.yaml#/properties/corrigido:
+  title: Tributo corrigido
+  descriptionFile: schemas/RegistroCategoriaTributoCompleto/properties/corrigido.md
+RegistroCategoriaTributoCompleto.yaml#/properties/informado:
+  title: Tributo informado
+  descriptionFile: schemas/RegistroCategoriaTributoCompleto/properties/informado.md
+RegistroCategoriaTributoCompletoPix.yaml:
+  title: Registro de tributo completo Pix
+  descriptionFile: schemas/RegistroCategoriaTributoCompletoPix.md
+RegistroCategoriaTributoInformadoCompleto.yaml:
+  title: Registro de tributo informado criado
+  descriptionFile: schemas/RegistroCategoriaTributoInformadoCompleto.md
+RegistroCategoriaTributoInformadoCompleto.yaml#/properties/informado:
+  title: Tributo informado
+  descriptionFile: schemas/RegistroCategoriaTributoInformadoCompleto/properties/informado.md
+RegistroCategoriaTributoInformadoSolicitado.yaml:
+  title: Registro de tributo informado
+  descriptionFile: schemas/RegistroCategoriaTributoInformadoSolicitado.md
+RegistroCategoriaTributoInformadoSolicitado.yaml#/properties/informado:
+  title: Tributo informado
+  descriptionFile: schemas/RegistroCategoriaTributoInformadoSolicitado/properties/informado.md
+RegistroCategoriaTributoPayload.yaml:
+  title: Registro de tributo informado e corrigido.
+  descriptionFile: schemas/RegistroCategoriaTributoPayload.md
+RegistroCategoriaTributoPayload.yaml#/properties/informado:
+  title: Tributo informado
+  descriptionFile: schemas/RegistroCategoriaTributoPayload/properties/informado.md
+RegistroCategoriaTributoPayload.yaml#/properties/corrigido:
+  title: Tributo corrigido
+  descriptionFile: schemas/RegistroCategoriaTributoPayload/properties/corrigido.md
+TributoCompleto.yaml:
+  title: Tributos Detalhados
+  descriptionFile: schemas/TributoCompleto.md
+TributoCompleto.yaml#/properties/cbs:
+  title: CBS
+  descriptionFile: schemas/TributoCompleto/properties/cbs.md
+TributoCompleto.yaml#/properties/ibs:
+  title: IBS
+  descriptionFile: schemas/TributoCompleto/properties/ibs.md
+TributoCompletoPix.yaml:
+  title: Tributos Detalhados Pix
+  descriptionFile: schemas/TributoCompletoPix.md
+TributoCompletoPix.yaml#/properties/cbs:
+  title: CBS
+  descriptionFile: schemas/TributoCompletoPix/properties/cbs.md
+TributoCompletoPix.yaml#/properties/ibs:
+  title: IBS
+  descriptionFile: schemas/TributoCompletoPix/properties/ibs.md
+TributoInformadoCompleto.yaml:
+  title: Tributos Informados completos
+  descriptionFile: schemas/TributoInformadoCompleto.md
+TributoInformadoCompleto.yaml#/properties/cbs:
+  title: CBS
+  descriptionFile: schemas/TributoInformadoCompleto/properties/cbs.md
+TributoInformadoCompleto.yaml#/properties/ibs:
+  title: IBS
+  descriptionFile: schemas/TributoInformadoCompleto/properties/ibs.md
+TributoInformadoSolicitado.yaml:
+  title: Tributos Informados solicitados
+  descriptionFile: schemas/TributoInformadoSolicitado.md
+TributoInformadoSolicitado.yaml#/properties/cbs:
+  title: CBS
+  descriptionFile: schemas/TributoInformadoSolicitado/properties/cbs.md
+TributoInformadoSolicitado.yaml#/properties/ibs:
+  title: IBS
+  descriptionFile: schemas/TributoInformadoSolicitado/properties/ibs.md
+TributoPayload.yaml:
+  title: Tributos para acesso via payload
+  descriptionFile: schemas/TributoPayload.md
+TributoPayload.yaml#/properties/cbs:
+  title: CBS
+  descriptionFile: schemas/TributoPayload/properties/cbs.md
+TributoPayload.yaml#/properties/ibs:
+  title: IBS
+  descriptionFile: schemas/TributoPayload/properties/ibs.md
+ValorLiquidoEstimado.yaml:
+  title: Valor estimado da cobrança após recolhimento de CBS e IBS.
+ValorTributoDetalheCompleto.yaml:
+  title: Informação completa do valor do tributo
+ValorTributoDetalheSolicitado.yaml:
+  title: Informação solicitada do valor do tributo

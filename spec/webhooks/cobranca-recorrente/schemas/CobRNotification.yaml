@@ -1,7 +1,5 @@
 type: "object"
-title: "Cobrança Recorrente Notificada"
 required: ["idRec", "txid", "status", "atualizacao"]
-description: "Dados enviados para notificação da cobrança recorrente via API Pix"
 allOf:
   - type: "object"
     properties:
@@ -18,9 +16,7 @@ allOf:
     properties:
       valor:
         type: "object"
-        title: "Valor da cobrança recorrente"
         required: ["original"]
-        description: "Valor da cobrança recorrente. Deve ser preenchido quando houver informação de tributo preenchida."
         properties:
           original:
             $ref: "../../../base/valores/ValorOriginalCobranca.yaml"
@@ -33,7 +29,6 @@ allOf:
     properties:
       pix:
         type: "array"
-        title: "Pix recebidos"
         items:
           allOf:
             - $ref: "../../../cobrancas/recorrente/schemas/PixAutomaticoConsultado.yaml"

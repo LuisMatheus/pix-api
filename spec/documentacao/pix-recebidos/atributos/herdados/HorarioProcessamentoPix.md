@@ -1,0 +1,1 @@
+Horário em que o Pix foi processado no PSP.

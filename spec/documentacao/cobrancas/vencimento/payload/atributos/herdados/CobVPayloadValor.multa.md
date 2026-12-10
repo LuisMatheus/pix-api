@@ -1,0 +1,1 @@
+Multa aplicada à cobrança

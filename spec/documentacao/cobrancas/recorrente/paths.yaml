@@ -1,0 +1,54 @@
+cobr-txid-retentativa-data.yaml#/parameters/1:
+  descriptionFile: paths/cobr-txid-retentativa-data/parameters/1.md
+cobr-txid-retentativa-data.yaml#/post:
+  summary: Solicitar retentativa de cobrança.
+  descriptionFile: paths/cobr-txid-retentativa-data/post.md
+cobr-txid-retentativa-data.yaml#/post/responses/201:
+  descriptionFile: paths/cobr-txid-retentativa-data/post/responses/201.md
+cobr-txid-retentativa-data.yaml#/post/responses/400:
+  descriptionFile: paths/cobr-txid-retentativa-data/post/responses/400.md
+cobr-txid.yaml#/put:
+  summary: Criar cobrança recorrente.
+  descriptionFile: paths/cobr-txid/put.md
+cobr-txid.yaml#/put/responses/201:
+  descriptionFile: paths/cobr-txid/put/responses/201.md
+cobr-txid.yaml#/put/responses/400:
+  descriptionFile: paths/cobr-txid/put/responses/400.md
+cobr-txid.yaml#/patch:
+  summary: Revisar cobrança recorrente.
+cobr-txid.yaml#/patch/responses/200:
+  descriptionFile: paths/cobr-txid/patch/responses/200.md
+cobr-txid.yaml#/patch/responses/400:
+  descriptionFile: paths/cobr-txid/patch/responses/400.md
+cobr-txid.yaml#/get:
+  summary: Consultar cobrança recorrente.
+  descriptionFile: paths/cobr-txid/get.md
+cobr-txid.yaml#/get/responses/200:
+  descriptionFile: paths/cobr-txid/get/responses/200.md
+cobr.yaml#/post:
+  summary: Criar cobrança recorrente.
+  descriptionFile: paths/cobr/post.md
+cobr.yaml#/post/responses/201:
+  descriptionFile: paths/cobr/post/responses/201.md
+cobr.yaml#/post/responses/400:
+  descriptionFile: paths/cobr/post/responses/400.md
+cobr.yaml#/get:
+  summary: Consultar lista de cobranças recorrentes.
+  descriptionFile: paths/cobr/get.md
+cobr.yaml#/get/parameters/2/schema:
+  title: ID Recorrência
+  descriptionFile: paths/cobr/get/parameters/2/schema.md
+cobr.yaml#/get/parameters/3/schema:
+  title: CPF
+  descriptionFile: paths/cobr/get/parameters/3/schema.md
+cobr.yaml#/get/parameters/4/schema:
+  title: CNPJ
+  descriptionFile: paths/cobr/get/parameters/4/schema.md
+cobr.yaml#/get/parameters/5/schema:
+  title: Status do registro da cobrança recorrente.
+  descriptionFile: paths/cobr/get/parameters/5/schema.md
+cobr.yaml#/get/parameters/6/schema:
+  title: Convênio
+  descriptionFile: paths/cobr/get/parameters/6/schema.md
+cobr.yaml#/get/responses/200:
+  descriptionFile: paths/cobr/get/responses/200.md

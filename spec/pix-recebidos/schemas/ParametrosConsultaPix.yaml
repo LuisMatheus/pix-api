@@ -1,6 +1,4 @@
 type: "object"
-title: "Parâmetros de Consulta Pix"
-description: "Parâmetros utilizados para a realização de uma consulta de Pix."
 required: ["inicio", "fim", "paginacao"]
 properties:
   inicio:
@@ -13,13 +11,10 @@ properties:
       - pattern: "[a-zA-Z0-9]{1,35}"
   txIdPresente:
     type: "boolean"
-    description: "Filtro pela existência de txid."
   devolucaoPresente:
     type: "boolean"
-    description: "Filtro pela existência do array de devoluções."
   finalidadeMED:
     type: "boolean"
-    description: "Filtro pela finalidade MED. Quando preenchido com `true` apenas os Pix (PACS008) cuja finalidade seja uma devolução no âmbito do MED serão retornados. Quando preenchido com `false` todos os Pix que não forem MED serão retornados. Na ausência deste filtro, qualquer Pix que atenda aos demais parâmetros de pesquisa será retornado na resposta."
   cpf:
     $ref: "../atributos/herdados/CpfConsultaPix.yaml"
   cnpj:

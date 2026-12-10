@@ -1,6 +1,4 @@
 type: "object"
-title: "Parâmetros de consulta de locations"
-description: "Parâmetros utilizados para a realização de uma consulta de locations."
 required: ["inicio", "fim", "paginacao"]
 properties:
   inicio:
@@ -9,10 +7,8 @@ properties:
     $ref: "../atributos/herdados/FimConsultaLocationRecorrencia.yaml"
   idRecPresente:
     type: "boolean"
-    description: "Filtro pela existência de id da recorrência."
   recebedor:
     type: "object"
-    title: "Recebedor"
     properties:
       convenio:
         $ref: "../../../recorrencias/atributos/locais/Convenio.yaml"

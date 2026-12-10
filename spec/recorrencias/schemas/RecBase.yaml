@@ -1,18 +1,13 @@
-title: "Recorrência Base"
 type: "object"
 required: ["idRec", "calendario","vinculo","retentativa"]
-description: "Atributos de Configuração de Recorrência"
 properties:
   vinculo:
     type: "object"
-    title: "Descrição do Objeto da Recorrência"
     required: ["contrato","devedor"]
-    description: "Informações sobre o objeto da recorrência."
     properties:
       objeto:
         $ref: "../atributos/locais/RecBase.vinculo.objeto.yaml"
       devedor:
-        description: "O objeto devedor organiza as informações sobre o devedor da recorrência."
         oneOf:
           - $ref: "PessoaFisicaRecorrencia.yaml"
           - $ref: "PessoaJuridicaRecorrencia.yaml"
@@ -20,9 +15,7 @@ properties:
         $ref: "../atributos/locais/RecBase.vinculo.contrato.yaml"
   calendario:
     type: "object"
-    title: "Informações sobre calendário da recorrência"
     required: ["dataInicial", "periodicidade"]
-    description: "Informações sobre calendário da recorrência"
     properties:
       dataInicial:
         $ref: "../atributos/herdados/DataInicialRecorrencia.yaml"

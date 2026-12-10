@@ -1,6 +1,4 @@
 type: "object"
-title: "Valor da cobrança imediata"
-description: "valores monetários referentes à cobrança."
 properties:
   original:
     $ref: "../../../base/valores/ValorOriginalCobranca.yaml"

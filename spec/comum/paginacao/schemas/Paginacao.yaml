@@ -1,5 +1,4 @@
 type: "object"
-title: "Paginação"
 required:
   [
     "paginaAtual",

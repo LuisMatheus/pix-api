@@ -1,0 +1,12 @@
+locais/Paginacao.itensPorPagina.yaml:
+  title: Itens por página
+  descriptionFile: atributos/locais/Paginacao.itensPorPagina.md
+locais/Paginacao.paginaAtual.yaml:
+  title: Página atual
+  descriptionFile: atributos/locais/Paginacao.paginaAtual.md
+locais/Paginacao.quantidadeDePaginas.yaml:
+  title: Quantidade de páginas
+  descriptionFile: atributos/locais/Paginacao.quantidadeDePaginas.md
+locais/Paginacao.quantidadeTotalDeItens.yaml:
+  title: Quantidade total de itens
+  descriptionFile: atributos/locais/Paginacao.quantidadeTotalDeItens.md

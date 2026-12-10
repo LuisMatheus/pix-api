@@ -1,0 +1,21 @@
+webhookrec.yaml#/put:
+  summary: Configurar Webhook.
+  descriptionFile: paths/webhookrec/put.md
+webhookrec.yaml#/put/responses/200:
+  descriptionFile: paths/webhookrec/put/responses/200.md
+webhookrec.yaml#/put/responses/400:
+  descriptionFile: paths/webhookrec/put/responses/400.md
+webhookrec.yaml#/put/callbacks/rec/{$request.body#~1webhookUrl}~1rec/post:
+  descriptionFile: paths/webhookrec/put/callbacks/rec/request.body--webhookUrl--rec/post.md
+webhookrec.yaml#/put/callbacks/rec/{$request.body#~1webhookUrl}~1rec/post/responses/200:
+  descriptionFile: paths/webhookrec/put/callbacks/rec/request.body--webhookUrl--rec/post/responses/200.md
+webhookrec.yaml#/get:
+  summary: Exibir informações acerca do Webhook.
+  descriptionFile: paths/webhookrec/get.md
+webhookrec.yaml#/get/responses/200:
+  descriptionFile: paths/webhookrec/get/responses/200.md
+webhookrec.yaml#/delete:
+  summary: Cancelar o Webhook.
+  descriptionFile: paths/webhookrec/delete.md
+webhookrec.yaml#/delete/responses/204:
+  descriptionFile: paths/webhookrec/delete/responses/204.md

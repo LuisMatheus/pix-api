@@ -1,0 +1,1 @@
+Informações tributárias disponibilizadas publicamente.

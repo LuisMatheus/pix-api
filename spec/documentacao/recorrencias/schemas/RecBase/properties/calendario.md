@@ -1,0 +1,1 @@
+Informações sobre calendário da recorrência

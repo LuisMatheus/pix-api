@@ -1,5 +1,4 @@
 type: "object"
-title: "Informação solicitada do valor do tributo"
 required: ["valor"]
 properties:
   valor:

@@ -1,12 +1,10 @@
 type: "object"
-title: "Webhooks de Recorrências Consultados"
 required: ["webhooksrec"]
 properties:
   parametros:
     $ref: "../../comum/schemas/ParametrosConsultaWebhooks.yaml"
   webhooksrec:
     type: "array"
-    title: "Lista de Webhooks de Recorrências consultados"
     items:
       allOf:
         - $ref: "WebhookRecCompleto.yaml"

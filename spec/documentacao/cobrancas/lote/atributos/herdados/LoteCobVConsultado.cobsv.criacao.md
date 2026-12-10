@@ -1,0 +1,1 @@
+Data e hora em que a cobrança foi criada. Respeita RFC 3339.

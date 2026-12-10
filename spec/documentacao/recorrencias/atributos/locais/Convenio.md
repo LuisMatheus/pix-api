@@ -1,0 +1,1 @@
+Convênio entre usuário e participante recebedor.

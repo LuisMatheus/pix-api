@@ -1,6 +1,4 @@
 type: "object"
-title: "Parâmetros de Consulta de Webhooks"
-description: "Parâmetros utilizados para a realização de uma consulta de Webhooks."
 properties:
   inicio:
     $ref: "../atributos/herdados/InicioConsultaWebhooks.yaml"

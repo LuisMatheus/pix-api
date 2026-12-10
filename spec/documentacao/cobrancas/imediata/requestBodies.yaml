@@ -1,0 +1,4 @@
+CobBody.yaml:
+  descriptionFile: requestBodies/CobBody.md
+CobBodyRevisada.yaml:
+  descriptionFile: requestBodies/CobBodyRevisada.md

@@ -1,0 +1,1 @@
+Tipo da conta do usuário recebedor.

@@ -1,0 +1,22 @@
+ParametrosConsultaPix.yaml:
+  title: Parâmetros de Consulta Pix
+  descriptionFile: schemas/ParametrosConsultaPix.md
+ParametrosConsultaPix.yaml#/properties/txIdPresente:
+  descriptionFile: schemas/ParametrosConsultaPix/properties/txIdPresente.md
+ParametrosConsultaPix.yaml#/properties/devolucaoPresente:
+  descriptionFile: schemas/ParametrosConsultaPix/properties/devolucaoPresente.md
+ParametrosConsultaPix.yaml#/properties/finalidadeMED:
+  descriptionFile: schemas/ParametrosConsultaPix/properties/finalidadeMED.md
+Pix.yaml:
+  title: Pix
+Pix.yaml#/properties/componentesValor:
+  title: Informações sobre o valor do Pix
+  descriptionFile: schemas/Pix/properties/componentesValor.md
+Pix.yaml#/properties/devolucoes:
+  title: Devoluções
+PixConsultado.yaml:
+  title: Pix Consultado
+PixConsultados.yaml:
+  title: Pix Consultados
+PixConsultados.yaml#/properties/pix:
+  title: Lista de Pix recebidos

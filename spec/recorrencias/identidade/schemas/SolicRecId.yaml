@@ -1,7 +1,5 @@
 type: "object"
-title: "Id da Solicitação de recorrência"
 required: ["idSolicRec"]
-description: "Dados criados ou alterados da cobrança recorrente via API Pix"
 properties:
   idSolicRec:
     $ref: "../atributos/locais/SolicRecId.idSolicRec.yaml"

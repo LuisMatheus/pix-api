@@ -1,4 +1,3 @@
-description: "Recurso solicitado não foi encontrado."
 content:
   application/problem+json:
     schema:

@@ -1,0 +1,1 @@
+Código da rejeição. Corresponde ao código de rejeição presente no catálogo de mensagens.

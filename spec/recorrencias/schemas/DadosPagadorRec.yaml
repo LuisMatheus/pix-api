@@ -1,5 +1,4 @@
 type: "object"
-title: "Dados do Pagador"
 required: ["ispbParticipante"]
 properties:
   pagador:

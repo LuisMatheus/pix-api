@@ -1,0 +1,15 @@
+herdados/CobVPayloadValor.abatimento.yaml:
+  title: Abatimento aplicado
+  descriptionFile: atributos/herdados/CobVPayloadValor.abatimento.md
+herdados/CobVPayloadValor.desconto.yaml:
+  title: Desconto aplicado
+  descriptionFile: atributos/herdados/CobVPayloadValor.desconto.md
+herdados/CobVPayloadValor.final.yaml:
+  title: Valor final
+  descriptionFile: atributos/herdados/CobVPayloadValor.final.md
+herdados/CobVPayloadValor.juros.yaml:
+  title: Juro aplicado
+  descriptionFile: atributos/herdados/CobVPayloadValor.juros.md
+herdados/CobVPayloadValor.multa.yaml:
+  title: Multa aplicada
+  descriptionFile: atributos/herdados/CobVPayloadValor.multa.md

@@ -1,6 +1,4 @@
 type: "object"
-title: "Parâmetros de Consulta de Recorrências"
-description: "Parâmetros utilizados para a realização de uma consulta de recorrências."
 required: ["inicio", "fim", "paginacao"]
 properties:
   inicio:
@@ -13,12 +11,10 @@ properties:
     $ref: "../../cobrancas/comum/atributos/herdados/FiltroCnpjDoDevedor.yaml"
   locationPresente:
     type: "boolean"
-    description: "Filtro pela existência de location vinculada."
   status:
     $ref: "../atributos/locais/StatusConsultaRecorrencia.yaml"
   recebedor:
     type: "object"
-    title: "Recebedor"
     properties:
       convenio:
         $ref: "../atributos/locais/Convenio.yaml"

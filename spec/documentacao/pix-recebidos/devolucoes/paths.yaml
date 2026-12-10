@@ -1,0 +1,12 @@
+pix-e2eid-devolucao-id.yaml#/put:
+  summary: Solicitar devolução.
+  descriptionFile: paths/pix-e2eid-devolucao-id/put.md
+pix-e2eid-devolucao-id.yaml#/put/responses/201:
+  descriptionFile: paths/pix-e2eid-devolucao-id/put/responses/201.md
+pix-e2eid-devolucao-id.yaml#/put/responses/400:
+  descriptionFile: paths/pix-e2eid-devolucao-id/put/responses/400.md
+pix-e2eid-devolucao-id.yaml#/get:
+  summary: Consultar devolução.
+  descriptionFile: paths/pix-e2eid-devolucao-id/get.md
+pix-e2eid-devolucao-id.yaml#/get/responses/200:
+  descriptionFile: paths/pix-e2eid-devolucao-id/get/responses/200.md

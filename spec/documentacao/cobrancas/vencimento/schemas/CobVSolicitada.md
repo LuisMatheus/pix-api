@@ -1,0 +1,1 @@
+Dados enviados para criação ou alteração da cobrança com vencimento via API Pix

@@ -1,0 +1,1 @@
+Filtro pela existência de id da recorrência.

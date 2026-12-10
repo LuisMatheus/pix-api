@@ -1,0 +1,1 @@
+Consultar lista de recorrências.

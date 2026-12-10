@@ -1,6 +1,4 @@
 type: "object"
-title: "Location do Payload Solicitada"
-description: "Identificador da localização do payload solicitada."
 required: ["tipo"]
 properties:
   tipo:

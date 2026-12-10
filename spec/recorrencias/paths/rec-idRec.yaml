@@ -4,7 +4,6 @@ parameters:
     required: true
     schema:
       type: "string"
-      title: "Id da location cadastrada para servir um payload"
 get:
   tags:
     - "Rec"
@@ -15,14 +14,10 @@ get:
       schema:
         allOf:
           - $ref: "../../base/identificacao/TxId.yaml"
-        title: "TxId da cobrança associada a recorrência."
-  summary: "Consultar recorrência."
   security:
     - OAuth2: [rec.read]
-  description: "Consultar recorrência."
   responses:
     "200":
-      description: "Dados da recorrência."
       content:
         "application/json":
           schema:
@@ -49,15 +44,12 @@ get:
 patch:
   tags:
     - "Rec"
-  summary: "Revisar recorrência."
   security:
     - OAuth2: [rec.write]
-  description: "Revisar recorrência."
   requestBody:
     $ref: "../requestBodies/RecBodyRevisada.yaml"
   responses:
     "200":
-      description: "Recorrência revisada."
       content:
         "application/json":
           schema:
@@ -66,7 +58,6 @@ patch:
             retorno1:
               $ref: "../examples/recResponse1.yaml"
     "400":
-      description: "Requisição com formato inválido."
       content:
         application/problem+json:
           schema:

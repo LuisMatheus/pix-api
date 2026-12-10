@@ -1,7 +1,5 @@
 type: "object"
-title: "Payload da Recorrência"
 required: ["idRec","atualizacao","recebedor"]
-description: "Atributos de Configuração de Recorrência"
 allOf:
   - type: "object"
     properties:

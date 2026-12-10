@@ -167,6 +167,8 @@ test('a montagem aplica os catálogos a bases registradas e a cada uso de atribu
   const write = (file, text) => writeFileSync(join(root, file), text);
   mkdirSync(join(root, 'base'), { recursive: true });
   mkdirSync(join(root, 'cobrancas', 'atributos', 'locais'), { recursive: true });
+  mkdirSync(join(root, 'documentacao', 'base'), { recursive: true });
+  mkdirSync(join(root, 'documentacao', 'cobrancas'), { recursive: true });
   write('openapi.yaml', `openapi: 3.0.0
 paths: {}
 components:
@@ -177,13 +179,11 @@ components:
       $ref: cobranca.yaml
 `);
   write('base/Texto.yaml', 'type: string\npattern: "^[A-Z]+$"\nexample: PIX\n');
-  write('base/documentacao.yaml', `Texto.yaml:
+  write('documentacao/base/atributos.yaml', `Texto.yaml:
   title: Texto
-  description: |
-    Letras maiúsculas.
-
-    Pode ser reutilizado.
+  descriptionFile: Texto.md
 `);
+  write('documentacao/base/Texto.md', 'Letras maiúsculas.\n\nPode ser reutilizado.\n');
   write('cobranca.yaml', `type: object
 properties:
   base:
@@ -197,11 +197,10 @@ properties:
 maxLength: 10
 example: PIX
 `);
-  const update = description => write('cobrancas/atributos/documentacao.yaml', `locais/Codigo.yaml:
-  description: ${description}\n`);
+  write('documentacao/cobrancas/atributos.yaml', 'locais/Codigo.yaml:\n  descriptionFile: Codigo.md\n');
 
   for (const description of ['Código da cobrança.', 'Código atualizado.']) {
-    update(description);
+    write('documentacao/cobrancas/Codigo.md', description);
     const { Texto, Cobranca } = parse(bundle(root)).components.schemas;
     assert.deepEqual(Texto, {
       type: 'string', pattern: '^[A-Z]+$', example: 'PIX', title: 'Texto',
@@ -215,27 +214,91 @@ example: PIX
   }
 });
 
-test('a montagem aponta entradas inválidas nos catálogos de atributos', (t) => {
+test('a montagem aponta entradas inválidas nos catálogos centralizados', (t) => {
   mkdirSync('reports', { recursive: true });
   const root = mkdtempSync(join('reports', 'test-bundle-catalogo-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const write = (file, text) => writeFileSync(join(root, file), text);
   mkdirSync(join(root, 'base'));
+  mkdirSync(join(root, 'documentacao', 'base'), { recursive: true });
   write('openapi.yaml', 'openapi: 3.0.0\npaths: {}\ncomponents: {}\n');
-  write('base/Texto.yaml', 'type: string\n');
+  write('base/Texto.yaml', 'type: object\nexample: { description: Exemplo literal }\n');
 
   for (const [catalog, message] of [
-    ['Ausente.yaml: { title: Ausente }\n', /documentacao\.yaml \[Ausente\.yaml\].*inexistente/],
-    ['Texto.yaml: { title: A }\nTexto.yaml: { title: B }\n', /documentacao\.yaml.*Map keys must be unique[\s\S]*Texto\.yaml/],
-    ['Texto.yaml: { title: A, title: B }\n', /documentacao\.yaml.*Map keys must be unique[\s\S]*Texto\.yaml/],
-    ['Texto.yaml: { pattern: "^[A-Z]+$" }\n', /documentacao\.yaml \[Texto\.yaml\].*pattern/],
-    ['Texto.yaml: { description: 10 }\n', /documentacao\.yaml \[Texto\.yaml\].*description precisa ser texto/],
+    ['Ausente.yaml: { title: Ausente }\n', /atributos\.yaml \[Ausente\.yaml\].*inexistente/],
+    ['Texto.yaml: { title: A }\nTexto.yaml: { title: B }\n', /atributos\.yaml.*Map keys must be unique[\s\S]*Texto\.yaml/],
+    ['Texto.yaml: { title: A, title: B }\n', /atributos\.yaml.*Map keys must be unique[\s\S]*Texto\.yaml/],
+    ['Texto.yaml: { pattern: "^[A-Z]+$" }\n', /atributos\.yaml \[Texto\.yaml\].*pattern/],
+    ['Texto.yaml: { description: Texto inline }\n', /atributos\.yaml \[Texto\.yaml\].*campo não permitido.*description/],
+    ['Texto.yaml: { descriptionFile: 10 }\n', /atributos\.yaml \[Texto\.yaml\].*descriptionFile precisa ser texto/],
+    ['Texto.yaml: { descriptionFile: Ausente.md }\n', /atributos\.yaml \[Texto\.yaml\].*descrição inexistente.*Ausente\.md/],
+    ['Texto.yaml: { descriptionFile: Texto.yaml }\n', /atributos\.yaml \[Texto\.yaml\].*precisa apontar para um arquivo \.md/],
+    ['Texto.yaml: { descriptionFile: ../fora.md }\n', /atributos\.yaml.*referência fora.*\.\.\/fora\.md/],
+    ['Texto.yaml#/ausente: { title: Ausente }\n', /atributos\.yaml \[Texto\.yaml#\/ausente\].*esperado um objeto/],
+    ['Texto.yaml#/example: { title: Exemplo }\n', /atributos\.yaml \[Texto\.yaml#\/example\].*fora de exemplos/],
+    ['Texto.yaml#/~3: { title: Inválido }\n', /atributos\.yaml \[Texto\.yaml#\/~3\].*ponteiro JSON válido/],
   ]) {
-    write('base/documentacao.yaml', catalog);
+    write('documentacao/base/atributos.yaml', catalog);
     assert.throws(() => bundle(root), message);
   }
 
-  write('base/documentacao.yaml', 'Texto.yaml: { title: Catálogo }\n');
+  write('documentacao/base/atributos.yaml', 'Texto.yaml: { title: Catálogo }\n');
   write('base/Texto.yaml', 'type: string\ntitle: Definição\n');
-  assert.throws(() => bundle(root), /documentacao\.yaml \[Texto\.yaml\].*title também está definido no atributo/);
+  assert.throws(() => bundle(root), /atributos\.yaml \[Texto\.yaml\].*title também consta na definição/);
+});
+
+test('a montagem documenta operações, parâmetros, corpos, respostas e schemas por ponteiro', (t) => {
+  mkdirSync('reports', { recursive: true });
+  const root = mkdtempSync(join('reports', 'test-bundle-operacao-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const write = (file, text) => writeFileSync(join(root, file), text);
+  for (const directory of ['cobrancas/paths', 'cobrancas/schemas', 'documentacao/cobrancas']) {
+    mkdirSync(join(root, directory), { recursive: true });
+  }
+  write('openapi.yaml', `openapi: 3.0.0
+paths:
+  /cobranca:
+    $ref: cobrancas/paths/cobranca.yaml
+components:
+  schemas:
+    Chave:
+      $ref: cobrancas/schemas/Tipos.yaml#/Chave
+`);
+  write('cobrancas/schemas/Tipos.yaml', 'Chave:\n  type: string\n');
+  write('documentacao/cobrancas/schemas.yaml', 'Tipos.yaml#/Chave: { title: Chave Pix }\n');
+  write('cobrancas/paths/cobranca.yaml', `post:
+  parameters:
+    - name: chave
+      in: query
+      schema:
+        $ref: ../schemas/Tipos.yaml#/Chave
+  requestBody:
+    content:
+      application/json:
+        schema: { type: object }
+        example: { description: Exemplo literal }
+  responses:
+    '204': {}
+`);
+  write('documentacao/cobrancas/paths.yaml', `cobranca.yaml#/post: { summary: Criar cobrança }
+cobranca.yaml#/post/parameters/0: { descriptionFile: parametro.md }
+cobranca.yaml#/post/requestBody: { descriptionFile: corpo.md }
+cobranca.yaml#/post/requestBody/content/application~1json/schema: { title: Cobrança }
+cobranca.yaml#/post/responses/204: { descriptionFile: criada.md }
+`);
+  write('documentacao/cobrancas/parametro.md', 'Chave do recebedor');
+  write('documentacao/cobrancas/corpo.md', 'Dados da cobrança');
+  write('documentacao/cobrancas/criada.md', 'Cobrança criada');
+  const contract = parse(bundle(root));
+  const operation = contract.paths['/cobranca'].post;
+  assert.equal(contract.components.schemas.Chave.title, 'Chave Pix');
+  assert.equal(operation.summary, 'Criar cobrança');
+  assert.deepEqual(operation.parameters[0], {
+    name: 'chave', in: 'query', description: 'Chave do recebedor', schema: { $ref: '#/components/schemas/Chave' },
+  });
+  assert.equal(operation.requestBody.description, 'Dados da cobrança');
+  assert.deepEqual(operation.requestBody.content['application/json'], {
+    schema: { type: 'object', title: 'Cobrança' }, example: { description: 'Exemplo literal' },
+  });
+  assert.deepEqual(operation.responses['204'], { description: 'Cobrança criada' });
 });

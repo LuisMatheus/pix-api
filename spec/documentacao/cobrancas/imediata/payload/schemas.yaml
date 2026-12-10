@@ -1,0 +1,11 @@
+CobPayload.yaml:
+  title: Payload JSON da cobrança imediata
+  descriptionFile: schemas/CobPayload.md
+CobPayload.yaml#/allOf/0/properties/calendario:
+  title: Calendário
+  descriptionFile: schemas/CobPayload/allOf/0/properties/calendario.md
+CobPayload.yaml#/allOf/1/properties/devedor:
+  descriptionFile: schemas/CobPayload/allOf/1/properties/devedor.md
+CobPayloadValor.yaml:
+  title: Valor da cobrança imediata retornada pelo payload
+  descriptionFile: schemas/CobPayloadValor.md

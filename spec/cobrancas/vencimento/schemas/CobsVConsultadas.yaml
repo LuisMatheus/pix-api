@@ -1,12 +1,10 @@
 type: "object"
-title: "Cobranças com vencimento consultadas"
 required: ["parametros", "cobs"]
 properties:
   parametros:
     $ref: "../../comum/schemas/ParametrosConsultaCob.yaml"
   cobs:
     type: "array"
-    title: "Lista de cobranças"
     items:
       allOf:
         - $ref: "CobVCompleta.yaml"

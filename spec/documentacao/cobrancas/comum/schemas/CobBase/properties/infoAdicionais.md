@@ -1,0 +1,1 @@
+Cada respectiva informação adicional contida na lista (nome e valor) deve ser apresentada ao pagador.

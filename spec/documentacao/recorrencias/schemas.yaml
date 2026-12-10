@@ -1,0 +1,102 @@
+DadosPagadorRec.yaml:
+  title: Dados do Pagador
+ParametrosConsultaRec.yaml:
+  title: Parâmetros de Consulta de Recorrências
+  descriptionFile: schemas/ParametrosConsultaRec.md
+ParametrosConsultaRec.yaml#/properties/locationPresente:
+  descriptionFile: schemas/ParametrosConsultaRec/properties/locationPresente.md
+ParametrosConsultaRec.yaml#/properties/recebedor:
+  title: Recebedor
+PessoaFisicaRecorrencia.yaml:
+  title: Pessoa Física
+PessoaJuridicaRecorrencia.yaml:
+  title: Pessoa Jurídica
+RecAtivacao.yaml:
+  title: Dados relacionados à confirmação da ativação da recorrência.
+RecAtivacao.yaml#/properties/ativacao:
+  title: Dados relacionados à confirmação da ativação da recorrência.
+  descriptionFile: schemas/RecAtivacao/properties/ativacao.md
+RecAtivacao.yaml#/properties/ativacao/properties/dadosJornada:
+  title: Dados de confirmação da jornada e início da recorrência
+RecAtivacao.yaml#/properties/ativacao/properties/dadosJornada/oneOf/0:
+  title: Cobrança imediata vinculada à Jornada 3
+  descriptionFile: schemas/RecAtivacao/properties/ativacao/properties/dadosJornada/oneOf/0.md
+RecAtivacaoSolicitada.yaml:
+  title: Dados relacionados à confirmação da ativação da recorrência.
+RecAtivacaoSolicitada.yaml#/properties/ativacao:
+  title: Dados relacionados à confirmação da ativação da recorrência.
+  descriptionFile: schemas/RecAtivacaoSolicitada/properties/ativacao.md
+RecAtivacaoSolicitada.yaml#/properties/ativacao/properties/dadosJornada:
+  title: Dados de confirmação da jornada e início da recorrência
+RecAtivacaoSolicitada.yaml#/properties/ativacao/properties/dadosJornada/oneOf/0:
+  title: Cobrança imediata vinculada à Jornada 3
+  descriptionFile: schemas/RecAtivacaoSolicitada/properties/ativacao/properties/dadosJornada/oneOf/0.md
+RecAtualizacao.yaml:
+  title: Histórico de atualização da recorrência.
+RecAtualizacao.yaml#/properties/atualizacao:
+  title: Histórico de Status
+  descriptionFile: schemas/RecAtualizacao/properties/atualizacao.md
+RecBase.yaml:
+  title: Recorrência Base
+  descriptionFile: schemas/RecBase.md
+RecBase.yaml#/properties/vinculo:
+  title: Descrição do Objeto da Recorrência
+  descriptionFile: schemas/RecBase/properties/vinculo.md
+RecBase.yaml#/properties/vinculo/properties/devedor:
+  descriptionFile: schemas/RecBase/properties/vinculo/properties/devedor.md
+RecBase.yaml#/properties/calendario:
+  title: Informações sobre calendário da recorrência
+  descriptionFile: schemas/RecBase/properties/calendario.md
+RecCompleta.yaml:
+  title: Recorrência Completa
+  descriptionFile: schemas/RecCompleta.md
+RecCompleta.yaml#/allOf/9/properties/solicitacao:
+  title: Solicitações vinculadas
+  descriptionFile: schemas/RecCompleta/allOf/9/properties/solicitacao.md
+RecCompleta.yaml#/allOf/11/properties/dadosQR:
+  title: Informações do QR Composto.
+  descriptionFile: schemas/RecCompleta/allOf/11/properties/dadosQR.md
+RecCompletaPesquisada.yaml:
+  title: Recorrência Completa Pesquisada
+  descriptionFile: schemas/RecCompletaPesquisada.md
+RecCompletaPesquisada.yaml#/allOf/9/properties/solicitacao:
+  title: Solicitações vinculadas
+  descriptionFile: schemas/RecCompletaPesquisada/allOf/9/properties/solicitacao.md
+RecConfiguracao.yaml:
+  title: Configuração da Recorrência
+RecEncerramento.yaml:
+  title: Detalhamento do encerramento da recorrência.
+RecEncerramento.yaml#/properties/encerramento:
+  title: Detalhamento do encerramento da recorrência.
+RecEncerramento.yaml#/properties/encerramento/oneOf/0/properties/rejeicao:
+  title: Informações sobre a rejeição da recorrência
+  descriptionFile: schemas/RecEncerramento/properties/encerramento/oneOf/0/properties/rejeicao.md
+RecEncerramento.yaml#/properties/encerramento/oneOf/1/properties/cancelamento:
+  title: Informações sobre o cancelamento da recorrência
+  descriptionFile: schemas/RecEncerramento/properties/encerramento/oneOf/1/properties/cancelamento.md
+RecGerada.yaml:
+  title: Recorrência Gerada
+  descriptionFile: schemas/RecGerada.md
+RecRevisada.yaml:
+  title: Recorrência Revisada
+  descriptionFile: schemas/RecRevisada.md
+RecRevisada.yaml#/allOf/0:
+  title: Status da Recorrência
+RecRevisada.yaml#/allOf/1/properties/vinculo/properties/devedor:
+  descriptionFile: schemas/RecRevisada/allOf/1/properties/vinculo/properties/devedor.md
+RecRevisada.yaml#/allOf/1/properties/vinculo/properties/devedor/oneOf/0:
+  title: Pessoa Física
+RecRevisada.yaml#/allOf/1/properties/vinculo/properties/devedor/oneOf/1:
+  title: Pessoa Jurídica
+RecRevisada.yaml#/allOf/3/properties/calendario:
+  title: Informações sobre calendário da recorrência
+  descriptionFile: schemas/RecRevisada/allOf/3/properties/calendario.md
+RecSolicitada.yaml:
+  title: Recorrência Solicitada
+  descriptionFile: schemas/RecSolicitada.md
+RecStatus.yaml:
+  title: Status da Recorrência
+RecsConsultadas.yaml:
+  title: Recorrencias consultadas
+RecsConsultadas.yaml#/properties/recs:
+  title: Lista de recorrências

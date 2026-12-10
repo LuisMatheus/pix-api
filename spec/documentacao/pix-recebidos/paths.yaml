@@ -1,0 +1,16 @@
+pix-e2eid.yaml#/get:
+  summary: Consultar Pix.
+  descriptionFile: paths/pix-e2eid/get.md
+pix-e2eid.yaml#/get/responses/200:
+  descriptionFile: paths/pix-e2eid/get/responses/200.md
+pix.yaml#/get:
+  summary: Consultar Pix recebidos.
+  descriptionFile: paths/pix/get.md
+pix.yaml#/get/parameters/6/schema:
+  title: CPF
+  descriptionFile: paths/pix/get/parameters/6/schema.md
+pix.yaml#/get/parameters/7/schema:
+  title: CNPJ
+  descriptionFile: paths/pix/get/parameters/7/schema.md
+pix.yaml#/get/responses/200:
+  descriptionFile: paths/pix/get/responses/200.md

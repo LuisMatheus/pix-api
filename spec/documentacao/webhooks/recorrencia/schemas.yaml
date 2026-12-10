@@ -1,0 +1,13 @@
+RecNotification.yaml:
+  title: Recorrência Notificada
+  descriptionFile: schemas/RecNotification.md
+WebhookRecBase.yaml:
+  title: Webhook Base
+WebhookRecCompleto.yaml:
+  title: Webhook Base
+WebhookRecSolicitado.yaml:
+  title: Webhook Solicitado
+WebhooksRecConsultados.yaml:
+  title: Webhooks de Recorrências Consultados
+WebhooksRecConsultados.yaml#/properties/webhooksrec:
+  title: Lista de Webhooks de Recorrências consultados

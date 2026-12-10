@@ -1,0 +1,1 @@
+Número, identificador, ou código que representa o objeto da autorização (contrato, pedido etc.).

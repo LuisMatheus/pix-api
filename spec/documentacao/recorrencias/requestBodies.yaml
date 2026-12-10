@@ -1,0 +1,4 @@
+RecBody.yaml:
+  descriptionFile: requestBodies/RecBody.md
+RecBodyRevisada.yaml:
+  descriptionFile: requestBodies/RecBodyRevisada.md

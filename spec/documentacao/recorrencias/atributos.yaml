@@ -1,0 +1,67 @@
+enums/RecAtivacao.ativacao.tipoJornada.yaml:
+  title: Jornada de ativação
+  descriptionFile: atributos/enums/RecAtivacao.ativacao.tipoJornada.md
+enums/RecAtualizacao.atualizacao.status.yaml:
+  title: Status da recorrência
+  descriptionFile: atributos/enums/RecAtualizacao.atualizacao.status.md
+enums/RecBase.calendario.periodicidade.yaml:
+  title: Periodicidade das cobranças recorrentes.
+enums/RecCompleta.dadosQR.jornada.yaml:
+  title: Jornada de ativação
+enums/RecConfiguracao.politicaRetentativa.yaml:
+  title: Política de retentativa pós vencimento da recorrência
+enums/RecEncerramento.encerramento.cancelamento.codigo.yaml:
+  title: Código do cancelamento
+  descriptionFile: atributos/enums/RecEncerramento.encerramento.cancelamento.codigo.md
+enums/RecEncerramento.encerramento.cancelamento.solicitante.yaml:
+  title: Solicitante do cancelamento
+enums/RecEncerramento.encerramento.rejeicao.codigo.yaml:
+  title: Código da rejeição
+  descriptionFile: atributos/enums/RecEncerramento.encerramento.rejeicao.codigo.md
+enums/RecRevisada.status.yaml:
+  title: Status do registro da recorrência
+enums/RecStatus.status.yaml:
+  title: Status do registro da recorrência
+herdados/DadosPagadorRec.pagador.codMun.yaml:
+  descriptionFile: atributos/herdados/DadosPagadorRec.pagador.codMun.md
+herdados/DadosPagadorRec.pagador.ispbParticipante.yaml:
+  title: ISPB do PSP pagador.
+  descriptionFile: atributos/herdados/DadosPagadorRec.pagador.ispbParticipante.md
+herdados/DataInicialRecorrencia.yaml:
+  title: Data estimada de primeiro pagamento.
+  descriptionFile: atributos/herdados/DataInicialRecorrencia.md
+herdados/RecAtualizacao.atualizacao.data.yaml:
+  descriptionFile: atributos/herdados/RecAtualizacao.atualizacao.data.md
+herdados/RecBase.calendario.dataFinal.yaml:
+  title: Data final da vigência.
+  descriptionFile: atributos/herdados/RecBase.calendario.dataFinal.md
+herdados/RecBase.valor.valorMinimoRecebedor.yaml:
+  title: Valor mínimo da recorrência
+  descriptionFile: atributos/herdados/RecBase.valor.valorMinimoRecebedor.md
+herdados/RecBase.valor.valorRec.yaml:
+  title: Valor da recorrência
+  descriptionFile: atributos/herdados/RecBase.valor.valorRec.md
+locais/Convenio.yaml:
+  title: Convênio
+  descriptionFile: atributos/locais/Convenio.md
+locais/NomeUsuarioRecorrencia.yaml:
+  title: Nome
+  descriptionFile: atributos/locais/NomeUsuarioRecorrencia.md
+locais/RecBase.vinculo.contrato.yaml:
+  title: Objeto da autorização
+  descriptionFile: atributos/locais/RecBase.vinculo.contrato.md
+locais/RecBase.vinculo.objeto.yaml:
+  title: Identificador do objeto de vínculo
+  descriptionFile: atributos/locais/RecBase.vinculo.objeto.md
+locais/RecCompleta.dadosQR.pixCopiaECola.yaml:
+  title: Pix Copia e Cola correspondente à Recorrência.
+  descriptionFile: atributos/locais/RecCompleta.dadosQR.pixCopiaECola.md
+locais/RecEncerramento.encerramento.cancelamento.descricao.yaml:
+  title: Descricao do cancelamento
+  descriptionFile: atributos/locais/RecEncerramento.encerramento.cancelamento.descricao.md
+locais/RecEncerramento.encerramento.rejeicao.descricao.yaml:
+  title: Descricao da rejeição
+  descriptionFile: atributos/locais/RecEncerramento.encerramento.rejeicao.descricao.md
+locais/StatusConsultaRecorrencia.yaml:
+  title: Status do registro da recorrência
+  descriptionFile: atributos/locais/StatusConsultaRecorrencia.md

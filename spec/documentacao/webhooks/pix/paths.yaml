@@ -1,0 +1,26 @@
+webhook-chave.yaml#/put:
+  summary: Configurar o Webhook Pix.
+  descriptionFile: paths/webhook-chave/put.md
+webhook-chave.yaml#/put/responses/200:
+  descriptionFile: paths/webhook-chave/put/responses/200.md
+webhook-chave.yaml#/put/responses/400:
+  descriptionFile: paths/webhook-chave/put/responses/400.md
+webhook-chave.yaml#/put/callbacks/listaPix/{$request.body#~1webhookUrl}~1pix/post:
+  descriptionFile: paths/webhook-chave/put/callbacks/listaPix/request.body--webhookUrl--pix/post.md
+webhook-chave.yaml#/put/callbacks/listaPix/{$request.body#~1webhookUrl}~1pix/post/responses/200:
+  descriptionFile: paths/webhook-chave/put/callbacks/listaPix/request.body--webhookUrl--pix/post/responses/200.md
+webhook-chave.yaml#/get:
+  summary: Exibir informações acerca do Webhook Pix.
+  descriptionFile: paths/webhook-chave/get.md
+webhook-chave.yaml#/get/responses/200:
+  descriptionFile: paths/webhook-chave/get/responses/200.md
+webhook-chave.yaml#/delete:
+  summary: Cancelar o webhook Pix.
+  descriptionFile: paths/webhook-chave/delete.md
+webhook-chave.yaml#/delete/responses/204:
+  descriptionFile: paths/webhook-chave/delete/responses/204.md
+webhook.yaml#/get:
+  summary: Consultar webhooks cadastrados.
+  descriptionFile: paths/webhook/get.md
+webhook.yaml#/get/responses/200:
+  descriptionFile: paths/webhook/get/responses/200.md

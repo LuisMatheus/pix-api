@@ -1,6 +1,4 @@
 type: "object"
-title: "Location do Payload"
-description: "Identificador da localização do payload."
 required: ["id", "location", "tipoCob", "criacao"]
 properties:
   id:

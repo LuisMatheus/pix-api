@@ -1,0 +1,1 @@
+Status da tentativa da cobrança.

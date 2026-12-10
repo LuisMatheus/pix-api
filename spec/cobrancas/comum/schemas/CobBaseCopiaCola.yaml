@@ -1,6 +1,4 @@
 type: "object"
-title: "Cobrança Base com Copia e Cola"
-description: "Atributos comuns a todas entidades de Cobrança que possuem informação de Copia e Cola"
 allOf:
   - type: "object"
     properties:

@@ -1,0 +1,1 @@
+Tipo da tentativa da cobrança.

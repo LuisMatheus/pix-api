@@ -1,0 +1,62 @@
+bancario/PrestadorDoServicoDeSaque.yaml:
+  title: Facilitador de Serviço de Saque
+  descriptionFile: atributos/bancario/PrestadorDoServicoDeSaque.md
+consulta/Fim.yaml:
+  title: Data de fim
+  descriptionFile: atributos/consulta/Fim.md
+consulta/Inicio.yaml:
+  title: Data de início
+  descriptionFile: atributos/consulta/Inicio.md
+datas/DataCriacao.yaml:
+  title: Data de Criação
+  descriptionFile: atributos/datas/DataCriacao.md
+datas/DataHoraCriacao.yaml:
+  title: Data de Criação
+  descriptionFile: atributos/datas/DataHoraCriacao.md
+enums/ModalidadeAgenteSaque.yaml:
+  title: Modalidade do Agente
+  descriptionFile: atributos/enums/ModalidadeAgenteSaque.md
+enums/ModalidadeAgenteTroco.yaml:
+  title: Modalidade do Agente
+  descriptionFile: atributos/enums/ModalidadeAgenteTroco.md
+identificacao/ChavePix.yaml:
+  title: Chave DICT do recebedor
+identificacao/ChavePixCobranca.yaml:
+  descriptionFile: atributos/identificacao/ChavePixCobranca.md
+identificacao/CodigoMunicipio.yaml:
+  title: Código do município
+identificacao/DevolucaoId.yaml:
+  title: Id da Devolução
+  descriptionFile: atributos/identificacao/DevolucaoId.md
+identificacao/EmailUsuario.yaml:
+  title: Email
+  descriptionFile: atributos/identificacao/EmailUsuario.md
+identificacao/EndToEndId.yaml:
+  title: Id fim a fim da transação
+  descriptionFile: atributos/identificacao/EndToEndId.md
+identificacao/NomeUsuario.yaml:
+  title: Nome
+  descriptionFile: atributos/identificacao/NomeUsuario.md
+identificacao/RecId.yaml:
+  title: ID Recorrência
+  descriptionFile: atributos/identificacao/RecId.md
+identificacao/Revisao.yaml:
+  title: Revisão
+  descriptionFile: atributos/identificacao/Revisao.md
+identificacao/RtrId.yaml:
+  title: RtrId
+  descriptionFile: atributos/identificacao/RtrId.md
+identificacao/TxId.yaml:
+  title: Id da Transação
+  descriptionFile: atributos/identificacao/TxId.md
+locations/LocalizacaoPayload.yaml:
+  title: Localização do payload
+locations/PayloadLocationId.yaml:
+  title: Id da location
+  descriptionFile: atributos/locations/PayloadLocationId.md
+locations/PayloadLocationRecId.yaml:
+  title: Id da location
+  descriptionFile: atributos/locations/PayloadLocationRecId.md
+valores/ValorOriginalCobranca.yaml:
+  title: Valor
+  descriptionFile: atributos/valores/ValorOriginalCobranca.md

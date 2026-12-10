@@ -1,6 +1,4 @@
 type: "object"
-title: "Cobrança com Vencimento Gerada"
-description: "Dados criados ou alterados da cobrança com vencimento via API Pix"
 required:
   [
     "location",
@@ -18,8 +16,6 @@ allOf:
     properties:
       calendario:
         required: ["validadeAposVencimento"]
-        title: "Calendário"
-        description: "Os campos aninhados sob o identificador calendário organizam informações a respeito de controle de tempo da cobrança."
         allOf:
           - $ref: "../../comum/schemas/CobCriacao.yaml"
           - $ref: "CobDataDeVencimento.yaml"
@@ -32,7 +28,7 @@ allOf:
   - type: "object"
     properties:
       location:
-        description: Localização do payload da cobrança com vencimento.
+        {}
       loc:
         required: ["id", "txid", "tipoCob", "criacao"]
         allOf:

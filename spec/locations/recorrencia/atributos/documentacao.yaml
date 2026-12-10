@@ -1,4 +1,0 @@
-enums/PayloadLocationRecSolicitada.tipo.yaml:
-  title: Tipo da cobrança
-herdados/PayloadLocationRecGerada.location.yaml:
-  description: Localização do Payload a ser informada na criação da recorrência.

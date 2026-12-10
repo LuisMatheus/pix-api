@@ -1,10 +1,7 @@
 type: "object"
-title: "Histórico de Tentativas da Cobrança Recorrente"
 properties:
   tentativas:
     type: "array"
-    title: "Histórico de Tentativas de Cobrança"
-    description: "Histórico de Tentativas de Cobrança"
     items:
       type: "object"
       required: ["dataLiquidacao", "tipo", "endToEndId", "status","atualizacao"]
@@ -19,8 +16,6 @@ properties:
           $ref: "../../../base/identificacao/EndToEndId.yaml"
         atualizacao:
           type: "array"
-          title: "Histórico de Status da Tentativa"
-          description: "Histórico das mudanças de status da tentativa de cobrança."
           items:
             type: "object"
             required: ["status", "data"]
@@ -31,9 +26,7 @@ properties:
                 $ref: "../atributos/herdados/CobRTentativas.tentativas.atualizacao.data.yaml"
         rejeicao:
           type: "object"
-          title: "Informações sobre a rejeição da tentativa da cobrança"
           required: ["codigo", "descricao"]
-          description: "Informações sobre a rejeição da tentativa da cobrança"
           properties:
             codigo:
               $ref: "../atributos/enums/CobRTentativas.tentativas.rejeicao.codigo.yaml"

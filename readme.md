@@ -24,13 +24,12 @@ O laboratório e seus testes estão no repositório [pix-psp](https://github.com
 
 As fontes do contrato ficam em `spec/`. Edite os módulos e gere o `openapi.yaml` da raiz antes de abrir o pull request. O arquivo da raiz é versionado para manter o endereço público do contrato e permitir a revisão do conteúdo publicado.
 
-O comando `npm run bundle` insere os fragmentos na ordem de `spec/openapi.yaml`, converte as referências entre arquivos em ponteiros internos e acrescenta os textos dos catálogos de atributos.
+O comando `npm run bundle` insere os fragmentos na ordem de `spec/openapi.yaml`, converte as referências entre arquivos em ponteiros internos e reúne cada definição com seus textos em `spec/documentacao/`.
 
 ```text
 spec/
   openapi.yaml
   base/
-    documentacao.yaml
     bancario/
     consulta/
     datas/
@@ -45,7 +44,6 @@ spec/
     recorrente/
     lote/
       atributos/
-        documentacao.yaml
         enums/
         herdados/
         locais/
@@ -62,6 +60,13 @@ spec/
   tributos/
   comum/
   documentacao/
+    base/atributos.yaml
+    cobrancas/imediata/
+      atributos.yaml
+      paths.yaml
+      paths/cob/get.md
+      requestBodies.yaml
+      schemas.yaml
 ```
 
 Abra `spec/openapi.yaml` no VS Code e siga os `$ref` relativos para navegar até cada arquivo. A rota `/cobv/{txid}` fica em `spec/cobrancas/vencimento/paths/cobv-txid.yaml`. Modelos de cobrança como `CobSolicitada` e `CobVSolicitada` reutilizam `CobBase` de `cobrancas/comum/` com `allOf`. Os callbacks ficam ao lado das operações que os registram.
@@ -72,7 +77,11 @@ Guarde cada tipo compartilhado em um arquivo de `spec/base/<assunto>/`. Enums co
 
 Dentro de cada domínio, use `atributos/locais/` para definições próprias, `atributos/herdados/` para especializações de outros tipos e `atributos/enums/` para enums locais. Procure manter até três definições por cadeia de herança. Em lotes, `InicioConsultaLote` reutiliza `Inicio`, que reutiliza `DataHora`. [InicioConsultaLote.yaml](spec/cobrancas/lote/atributos/herdados/InicioConsultaLote.yaml)
 
-Edite regras como `type`, `pattern`, `default` e `required` nos arquivos de definição. Os exemplos continuam nos arquivos que já os declaram. Edite `title` e `description` no `documentacao.yaml` da pasta `atributos/` do domínio ou no catálogo de `spec/base/`. Cada entrada usa o caminho do atributo a partir do catálogo, como `locais/ModalidadeAlteracaoSaque.yaml`. O bundle reúne as regras e o texto no mesmo contrato. [Definição da modalidade de alteração do saque](spec/cobrancas/imediata/atributos/locais/ModalidadeAlteracaoSaque.yaml) · [Catálogo da cobrança imediata](spec/cobrancas/imediata/atributos/documentacao.yaml)
+Edite regras como `type`, `pattern`, `default` e `required` nos arquivos de definição. Os exemplos continuam nos arquivos que já os declaram. Edite `title` e `summary` nos catálogos de `spec/documentacao/`. Cada descrição tem um arquivo Markdown próprio, indicado por `descriptionFile` com um caminho relativo ao catálogo. O bundle lê o conteúdo do arquivo e preenche `description` no contrato. [Catálogo das operações de cobrança imediata](spec/documentacao/cobrancas/imediata/paths.yaml) · [Descrição de GET /cob](spec/documentacao/cobrancas/imediata/paths/cob/get.md)
+
+O catálogo `documentacao/cobrancas/imediata/paths.yaml` corresponde a `cobrancas/imediata/paths/`, e `documentacao/base/atributos.yaml` corresponde a `base/`. Use `atributos.yaml`, `schemas.yaml`, `paths.yaml`, `parameters.yaml`, `requestBodies.yaml` ou `responses.yaml` conforme a pasta da definição. Guarde os arquivos Markdown na pasta com o mesmo nome do catálogo, seguindo o caminho da definição e do objeto documentado. [Catálogo dos atributos de cobrança imediata](spec/documentacao/cobrancas/imediata/atributos.yaml)
+
+A chave de uma entrada começa com o caminho do arquivo dentro da pasta correspondente. Use `locais/ModalidadeAlteracaoSaque.yaml` para documentar a definição inteira. Para documentar um objeto interno, acrescente `#` e um ponteiro JSON. A chave `cob.yaml#/post/responses/201` aponta para a resposta `201` do `POST /cob`. Parâmetros em listas usam índices a partir de zero, e `/` ou `~` dentro de um nome são escritos como `~1` ou `~0`, respectivamente. Ao reordenar uma lista, atualize os índices do catálogo correspondente.
 
 Modelos, rotas e corpos de requisição compõem seus campos por `$ref` relativos. O bundle insere as definições sem registro no ponto de uso. Registre em `spec/openapi.yaml` os tipos que têm entrada própria em `components.schemas`. [ParametrosConsultaLote.yaml](spec/cobrancas/lote/schemas/ParametrosConsultaLote.yaml)
 

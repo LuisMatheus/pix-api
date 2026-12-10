@@ -1,0 +1,4 @@
+enums/TipoCobrancaLocation.yaml:
+  title: Tipo da cobrança
+herdados/LocalizacaoPayloadCobranca.yaml:
+  descriptionFile: atributos/herdados/LocalizacaoPayloadCobranca.md

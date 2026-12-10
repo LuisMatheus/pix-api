@@ -1,17 +1,11 @@
 type: "object"
-title: "Tributos para acesso via payload"
-description: "Informações tributárias atualizadas acessíveis via payload."
 required: ["cbs", "ibs"]
 properties:
   documentoFiscal:
     $ref: "DocumentoFiscal.yaml"
   cbs:
-    title: "CBS"
-    description: "CBS (Contribuição sobre Bens e Serviços): Tributo federal incidente sobre operações de bens e serviços, cujo valor absoluto será informado para fins de split tributário."
     allOf:
       - $ref: "RegistroCategoriaTributoPayload.yaml"
   ibs:
-    title: "IBS"
-    description: "IBS (Imposto sobre Bens e Serviços): Tributo estadual/municipal incidente sobre operações de bens e serviços, cujo valor absoluto será informado para fins de split tributário."
     allOf:
       - $ref: "RegistroCategoriaTributoPayload.yaml"

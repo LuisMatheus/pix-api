@@ -1,0 +1,12 @@
+CobRNotification.yaml:
+  title: Cobrança Recorrente Notificada
+  descriptionFile: schemas/CobRNotification.md
+CobRNotification.yaml#/allOf/5/properties/valor:
+  title: Valor da cobrança recorrente
+  descriptionFile: schemas/CobRNotification/allOf/5/properties/valor.md
+CobRNotification.yaml#/allOf/8/properties/pix:
+  title: Pix recebidos
+WebhookCobRCompleto.yaml:
+  title: Webhook Base
+WebhookCobRSolicitado.yaml:
+  title: Webhook Base

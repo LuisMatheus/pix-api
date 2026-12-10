@@ -1,6 +1,5 @@
 type: "object"
 required: ["cnpj", "nome"]
-title: "Pessoa Jurídica"
 properties:
   cnpj:
     $ref: "../../comum/identificacao/atributos/herdados/CnpjDoUsuario.yaml"

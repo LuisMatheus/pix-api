@@ -1,0 +1,37 @@
+CobCompleta.yaml:
+  title: Cobrança imediata completa
+CobCompleta.yaml#/allOf/4/properties/pix:
+  title: Pix recebidos
+CobExpiracao.yaml:
+  title: Expiração
+CobGerada.yaml:
+  title: Cobrança Imediata Gerada
+  descriptionFile: schemas/CobGerada.md
+CobGerada.yaml#/allOf/0/properties/calendario:
+  title: Calendário
+  descriptionFile: schemas/CobGerada/allOf/0/properties/calendario.md
+CobGerada.yaml#/allOf/1/properties/devedor:
+  descriptionFile: schemas/CobGerada/allOf/1/properties/devedor.md
+CobRevisada.yaml:
+  title: Cobrança imediata revisada
+  descriptionFile: schemas/CobRevisada.md
+CobRevisada.yaml#/allOf/0/properties/calendario:
+  title: Calendário
+  descriptionFile: schemas/CobRevisada/allOf/0/properties/calendario.md
+CobRevisada.yaml#/allOf/1/properties/devedor:
+  descriptionFile: schemas/CobRevisada/allOf/1/properties/devedor.md
+CobSolicitada.yaml:
+  title: Cobrança imediata solicitada
+  descriptionFile: schemas/CobSolicitada.md
+CobSolicitada.yaml#/allOf/0/properties/calendario:
+  title: Calendário
+  descriptionFile: schemas/CobSolicitada/allOf/0/properties/calendario.md
+CobSolicitada.yaml#/allOf/1/properties/devedor:
+  descriptionFile: schemas/CobSolicitada/allOf/1/properties/devedor.md
+CobValor.yaml:
+  title: Valor da cobrança imediata
+  descriptionFile: schemas/CobValor.md
+CobsConsultadas.yaml:
+  title: Cobranças imediatas consultadas
+CobsConsultadas.yaml#/properties/cobs:
+  title: Lista de cobranças

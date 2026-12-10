@@ -1,0 +1,21 @@
+webhookcobr.yaml#/put:
+  summary: Configurar Webhook.
+  descriptionFile: paths/webhookcobr/put.md
+webhookcobr.yaml#/put/responses/200:
+  descriptionFile: paths/webhookcobr/put/responses/200.md
+webhookcobr.yaml#/put/responses/400:
+  descriptionFile: paths/webhookcobr/put/responses/400.md
+webhookcobr.yaml#/put/callbacks/cobr/{$request.body#~1webhookUrl}~1cobr/post:
+  descriptionFile: paths/webhookcobr/put/callbacks/cobr/request.body--webhookUrl--cobr/post.md
+webhookcobr.yaml#/put/callbacks/cobr/{$request.body#~1webhookUrl}~1cobr/post/responses/200:
+  descriptionFile: paths/webhookcobr/put/callbacks/cobr/request.body--webhookUrl--cobr/post/responses/200.md
+webhookcobr.yaml#/get:
+  summary: Exibir informações acerca do Webhook.
+  descriptionFile: paths/webhookcobr/get.md
+webhookcobr.yaml#/get/responses/200:
+  descriptionFile: paths/webhookcobr/get/responses/200.md
+webhookcobr.yaml#/delete:
+  summary: Cancelar o Webhook.
+  descriptionFile: paths/webhookcobr/delete.md
+webhookcobr.yaml#/delete/responses/204:
+  descriptionFile: paths/webhookcobr/delete/responses/204.md

@@ -1,0 +1,1 @@
+Data e hora em que a location foi criada. Respeita RFC 3339.

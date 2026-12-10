@@ -1,9 +1,6 @@
 type: "object"
-title: "Recorrência Revisada"
-description: "Atributos de Revisão da Configuração de Recorrência"
 allOf:
   - type: "object"
-    title: "Status da Recorrência"
     properties:
       status:
         $ref: "../atributos/enums/RecRevisada.status.yaml"
@@ -13,17 +10,14 @@ allOf:
         type: "object"
         properties:
           devedor:
-            description: "O objeto devedor organiza as informações sobre o devedor da recorrência."
             oneOf:
               -  type: "object"
                  required: ["nome"]
-                 title: "Pessoa Física"
                  properties:
                   nome:
                     $ref: "../atributos/locais/NomeUsuarioRecorrencia.yaml"
               -  type: "object"
                  required: ["nome"]
-                 title: "Pessoa Jurídica"
                  properties:
                   nome:
                     $ref: "../atributos/locais/NomeUsuarioRecorrencia.yaml"
@@ -36,8 +30,6 @@ allOf:
     properties:
       calendario:
         type: "object"
-        title: "Informações sobre calendário da recorrência"
-        description: "Informações sobre calendário da recorrência"
         properties:
           dataInicial:
             $ref: "../atributos/herdados/DataInicialRecorrencia.yaml"

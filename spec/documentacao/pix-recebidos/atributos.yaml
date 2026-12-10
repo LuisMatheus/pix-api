@@ -1,0 +1,38 @@
+herdados/CnpjConsultaPix.yaml:
+  descriptionFile: atributos/herdados/CnpjConsultaPix.md
+herdados/CpfConsultaPix.yaml:
+  descriptionFile: atributos/herdados/CpfConsultaPix.md
+herdados/HorarioProcessamentoPix.yaml:
+  title: Horário
+  descriptionFile: atributos/herdados/HorarioProcessamentoPix.md
+herdados/Pix.chave.yaml:
+  descriptionFile: atributos/herdados/Pix.chave.md
+herdados/PixValorAbatimento.abatimento.valor.yaml:
+  title: Valor relativo a abatimento.
+  descriptionFile: atributos/herdados/PixValorAbatimento.abatimento.valor.md
+herdados/PixValorDesconto.desconto.valor.yaml:
+  title: Valor relativo a desconto.
+  descriptionFile: atributos/herdados/PixValorDesconto.desconto.valor.md
+herdados/PixValorJuros.juros.valor.yaml:
+  title: Valor relativo aos juros.
+  descriptionFile: atributos/herdados/PixValorJuros.juros.valor.md
+herdados/PixValorMulta.multa.valor.yaml:
+  title: Valor relativo a multa.
+  descriptionFile: atributos/herdados/PixValorMulta.multa.valor.md
+herdados/PixValorOriginal.original.valor.yaml:
+  title: Valor original
+  descriptionFile: atributos/herdados/PixValorOriginal.original.valor.md
+herdados/PixValorSaque.saque.valor.yaml:
+  title: Valor do Saque Pix
+  descriptionFile: atributos/herdados/PixValorSaque.saque.valor.md
+herdados/PixValorTroco.troco.valor.yaml:
+  title: Valor do Troco Pix
+  descriptionFile: atributos/herdados/PixValorTroco.troco.valor.md
+herdados/ValorLiquidoPix.yaml:
+  title: Valor Líquido do Pix.
+  descriptionFile: atributos/herdados/ValorLiquidoPix.md
+herdados/ValorPix.yaml:
+  title: Valor do Pix.
+  descriptionFile: atributos/herdados/ValorPix.md
+locais/InformacaoPagadorPix.yaml:
+  title: Informação livre do pagador

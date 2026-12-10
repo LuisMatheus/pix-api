@@ -1,17 +1,11 @@
 type: "object"
-title: "Tributos Informados completos"
-description: "Informações tributárias detalhadas de todas as categorias de tributos disponíveis."
 required: ["cbs", "ibs"]
 properties:
   documentoFiscal:
     $ref: "DocumentoFiscal.yaml"
   cbs:
-    title: "CBS"
-    description: "CBS (Contribuição sobre Bens e Serviços): Tributo federal incidente sobre operações de bens e serviços, cujo valor absoluto será informado para fins de split tributário."
     allOf:
       - $ref: "RegistroCategoriaTributoInformadoCompleto.yaml"
   ibs:
-    title: "IBS"
-    description: "IBS (Imposto sobre Bens e Serviços): Tributo estadual/municipal incidente sobre operações de bens e serviços, cujo valor absoluto será informado para fins de split tributário."
     allOf:
       - $ref: "RegistroCategoriaTributoInformadoCompleto.yaml"

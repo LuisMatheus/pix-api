@@ -1,5 +1,4 @@
 type: "object"
-title: "Configuração da Recorrência"
 required: ["politicaRetentativa"]
 properties:
   politicaRetentativa:
