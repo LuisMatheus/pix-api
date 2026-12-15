@@ -1,1 +1,0 @@
-Horário no qual a devolução foi liquidada no PSP.

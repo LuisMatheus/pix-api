@@ -1,1 +1,0 @@
-Dados criados ou alterados da cobrança recorrente via API Pix

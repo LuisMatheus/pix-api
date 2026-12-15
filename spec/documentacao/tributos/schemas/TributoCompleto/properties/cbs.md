@@ -1,1 +1,0 @@
-CBS (Contribuição sobre Bens e Serviços): Tributo federal incidente sobre operações de bens e serviços, cujo valor absoluto será informado para fins de split tributário.

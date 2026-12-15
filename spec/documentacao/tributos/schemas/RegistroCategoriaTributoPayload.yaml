@@ -1,0 +1,8 @@
+title: Registro de tributo informado e corrigido.
+description: Informações tributárias disponibilizadas publicamente.
+"#/properties/informado":
+  title: Tributo informado
+  description: Categoria de tributo informado.
+"#/properties/corrigido":
+  title: Tributo corrigido
+  description: Categoria de tributo corrigido.

@@ -1,1 +1,0 @@
-Histórico das mudanças de status das cobranças recorrentes.

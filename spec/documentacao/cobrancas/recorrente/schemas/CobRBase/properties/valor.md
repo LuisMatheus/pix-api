@@ -1,1 +1,0 @@
-Valor da cobrança recorrente

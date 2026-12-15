@@ -1,1 +1,0 @@
-Dados da cobrança com vencimento acessados pelo payload JSON

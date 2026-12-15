@@ -1,1 +1,0 @@
-Endpoint para criar uma cobrança com vencimento.

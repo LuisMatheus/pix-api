@@ -1,1 +1,0 @@
-Endpoint para consultar um lote de cobranças com vencimento.

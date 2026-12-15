@@ -1,1 +1,0 @@
-Endpoint para consultar uma cobrança com vencimento através de um determinado txid.

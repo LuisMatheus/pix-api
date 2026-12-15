@@ -1,1 +1,0 @@
-Requisição de participante autenticado que viola alguma regra de autorização.

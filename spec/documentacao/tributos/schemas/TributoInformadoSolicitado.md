@@ -1,1 +1,0 @@
-Informações tributárias informadas pelo usuário recebedor no momento da criação ou revisão da cobrança, quando aplicável.

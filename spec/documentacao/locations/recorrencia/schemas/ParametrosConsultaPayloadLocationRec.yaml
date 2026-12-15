@@ -1,0 +1,6 @@
+title: Parâmetros de consulta de locations
+description: Parâmetros utilizados para a realização de uma consulta de locations.
+"#/properties/idRecPresente":
+  description: Filtro pela existência de id da recorrência.
+"#/properties/recebedor":
+  title: Recebedor

@@ -1,1 +1,0 @@
-Descricao da causa do cancelamento

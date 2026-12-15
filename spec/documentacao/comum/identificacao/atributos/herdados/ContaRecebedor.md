@@ -1,1 +1,0 @@
-Número da conta do usuário recebedor.

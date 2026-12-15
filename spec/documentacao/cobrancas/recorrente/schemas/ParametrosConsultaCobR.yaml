@@ -1,0 +1,4 @@
+title: Parâmetros de Consulta de Cobrança
+description: Parâmetros utilizados para a realização de uma consulta de cobranças.
+"#/properties/recebedor":
+  title: Recebedor

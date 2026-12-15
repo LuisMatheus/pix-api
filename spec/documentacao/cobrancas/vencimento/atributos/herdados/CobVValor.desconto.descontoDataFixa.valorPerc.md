@@ -1,1 +1,0 @@
-Desconto em valor absoluto ou percentual por dia, útil ou corrido, conforme valor.desconto.modalidade

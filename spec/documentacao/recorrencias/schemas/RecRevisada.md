@@ -1,1 +1,0 @@
-Atributos de Revisão da Configuração de Recorrência

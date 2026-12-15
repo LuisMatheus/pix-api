@@ -1,1 +1,0 @@
-Atributos de cobrança recorrente

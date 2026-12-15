@@ -1,0 +1,5 @@
+title: Cobrança Base
+description: Atributos comuns a todas entidades de Cobrança
+"#/properties/infoAdicionais":
+  title: Informações adicionais
+  description: Cada respectiva informação adicional contida na lista (nome e valor) deve ser apresentada ao pagador.

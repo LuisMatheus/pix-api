@@ -1,0 +1,8 @@
+title: Tributos Detalhados
+description: Informações completas sobre tributos.
+"#/properties/cbs":
+  title: CBS
+  description: "CBS (Contribuição sobre Bens e Serviços): Tributo federal incidente sobre operações de bens e serviços, cujo valor absoluto será informado para fins de split tributário."
+"#/properties/ibs":
+  title: IBS
+  description: "IBS (Imposto sobre Bens e Serviços): Tributo estadual/municipal incidente sobre operações de bens e serviços, cujo valor absoluto será informado para fins de split tributário."

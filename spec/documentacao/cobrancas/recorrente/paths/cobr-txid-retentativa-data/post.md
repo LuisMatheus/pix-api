@@ -1,1 +1,0 @@
-Endpoint para solicitar retentativa de uma cobrança recorrente.

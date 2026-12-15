@@ -1,1 +1,0 @@
-Valor da cobrança recorrente. Deve ser preenchido quando houver informação de tributo preenchida.

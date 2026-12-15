@@ -1,1 +1,0 @@
-URI de referência que identifica o tipo de problema. De acordo com a RFC 7807.

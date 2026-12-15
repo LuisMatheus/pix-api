@@ -1,1 +1,0 @@
-Valor final da cobrança.

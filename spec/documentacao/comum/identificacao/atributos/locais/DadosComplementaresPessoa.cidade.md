@@ -1,1 +1,0 @@
-Cidade do usuário.

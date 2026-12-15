@@ -1,0 +1,13 @@
+title: Recorrência Revisada
+description: Atributos de Revisão da Configuração de Recorrência
+"#/allOf/0":
+  title: Status da Recorrência
+"#/allOf/1/properties/vinculo/properties/devedor":
+  description: O objeto devedor organiza as informações sobre o devedor da recorrência.
+"#/allOf/1/properties/vinculo/properties/devedor/oneOf/0":
+  title: Pessoa Física
+"#/allOf/1/properties/vinculo/properties/devedor/oneOf/1":
+  title: Pessoa Jurídica
+"#/allOf/3/properties/calendario":
+  title: Informações sobre calendário da recorrência
+  description: Informações sobre calendário da recorrência

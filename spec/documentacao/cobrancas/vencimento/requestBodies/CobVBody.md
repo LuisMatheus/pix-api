@@ -1,1 +1,0 @@
-Dados para geração da cobrança com vencimento.

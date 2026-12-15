@@ -1,1 +1,0 @@
-Categoria de tributo corrigido.

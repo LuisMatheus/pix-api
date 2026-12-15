@@ -1,1 +1,0 @@
-Quantidade máxima de registros retornados em cada página. Apenas a última página pode conter uma quantidade menor de registros.

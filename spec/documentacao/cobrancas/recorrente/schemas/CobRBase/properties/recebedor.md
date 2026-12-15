@@ -1,1 +1,0 @@
-O objeto recebedor organiza as informações sobre o recebedor da cobrança.

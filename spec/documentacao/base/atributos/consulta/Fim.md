@@ -1,1 +1,0 @@
-Data e hora final do intervalo da consulta, inclusive. O filtro considera registros criados nesse instante ou antes dele. Formato RFC 3339.

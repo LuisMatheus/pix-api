@@ -1,0 +1,25 @@
+"#/put":
+  summary: Configurar Webhook.
+  description: |
+    Endpoint para configuração do serviço de notificações acerca de cobranças recorrentes. Somente cobranças recorrentes associadas ao usuário recebedor serão notificadas.
+"#/put/responses/200":
+  description: Webhook para notificações.
+"#/put/responses/400":
+  description: Requisição com formato inválido.
+"#/put/callbacks/cobr/{$request.body#~1webhookUrl}~1cobv/post":
+  description: ""
+"#/put/callbacks/cobr/{$request.body#~1webhookUrl}~1cobv/post/responses/200":
+  description: Notificação recebida com sucesso
+"#/get":
+  summary: Exibir informações acerca do Webhook.
+  description: |
+    Endpoint para recuperação de informações sobre o Webhook.
+"#/get/responses/200":
+  description: Dados do webhook.
+"#/delete":
+  summary: Cancelar o Webhook.
+  description: |
+    Endpoint para cancelamento do webhook. Não é a única forma pela qual um webhook pode ser
+    removido.
+"#/delete/responses/204":
+  description: Webhook para notificações foi cancelado.

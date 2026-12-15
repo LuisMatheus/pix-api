@@ -1,1 +1,0 @@
-Endpoint para consultar uma devolução através de um End To End ID do Pix e do ID da devolução

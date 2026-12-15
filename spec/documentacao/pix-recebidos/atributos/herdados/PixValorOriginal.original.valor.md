@@ -1,1 +1,0 @@
-Valor original do Pix.

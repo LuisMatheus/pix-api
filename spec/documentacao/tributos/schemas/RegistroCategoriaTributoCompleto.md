@@ -1,1 +1,0 @@
-Detalhamento dos valores completos do tributo, segregados por categoria.

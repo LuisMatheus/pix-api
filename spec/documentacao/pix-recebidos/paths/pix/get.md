@@ -1,1 +1,0 @@
-Endpoint para consultar Pix recebidos

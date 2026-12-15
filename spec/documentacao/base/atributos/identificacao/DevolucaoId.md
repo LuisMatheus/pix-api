@@ -1,1 +1,0 @@
-Id gerado pelo cliente para representar unicamente uma devolução.

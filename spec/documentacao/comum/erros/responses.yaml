@@ -1,8 +1,0 @@
-AcessoNegado.yaml:
-  descriptionFile: responses/AcessoNegado.md
-NaoEncontrado.yaml:
-  descriptionFile: responses/NaoEncontrado.md
-RequisicaoInvalida.yaml:
-  descriptionFile: responses/RequisicaoInvalida.md
-ServicoIndisponivel.yaml:
-  descriptionFile: responses/ServicoIndisponivel.md

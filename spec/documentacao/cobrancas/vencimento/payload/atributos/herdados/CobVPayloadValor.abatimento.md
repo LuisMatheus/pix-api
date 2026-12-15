@@ -1,1 +1,0 @@
-Abatimento aplicado à cobrança

@@ -1,0 +1,17 @@
+title: Valor da cobrança com vencimento
+description: Valores monetários.
+"#/properties/multa":
+  title: Multa aplicada
+  description: Multa aplicada à cobrança
+"#/properties/juros":
+  title: Juro aplicado
+  description: Juro aplicado à cobrança
+"#/properties/abatimento":
+  title: Abatimento aplicado
+  description: Abatimento aplicado à cobrança
+"#/properties/desconto":
+  title: Descontos aplicados
+  description: Descontos aplicados à cobrança
+"#/properties/desconto/oneOf/0/properties/descontoDataFixa":
+  title: Lista de Descontos
+  description: Descontos absolutos aplicados à cobrança.

@@ -1,1 +1,0 @@
-Informações sobre a rejeição da tentativa da cobrança

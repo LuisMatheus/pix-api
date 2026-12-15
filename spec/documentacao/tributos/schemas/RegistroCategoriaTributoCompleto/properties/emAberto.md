@@ -1,1 +1,0 @@
-Categoria cujo valor e data correspondem ao registro do último valor em aberto obtido da Plataforma Pública.

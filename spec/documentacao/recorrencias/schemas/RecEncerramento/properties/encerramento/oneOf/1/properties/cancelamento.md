@@ -1,1 +1,0 @@
-Informações sobre o cancelamento da recorrência

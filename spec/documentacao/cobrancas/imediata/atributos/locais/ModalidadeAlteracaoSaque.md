@@ -1,1 +1,0 @@
-Modalidade de alteração de valor do saque. Quando não preenchido o valor assumido é o 0 (zero).

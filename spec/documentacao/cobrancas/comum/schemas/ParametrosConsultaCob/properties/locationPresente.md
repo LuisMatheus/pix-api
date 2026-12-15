@@ -1,1 +1,0 @@
-Filtro pela existência de location vinculada.

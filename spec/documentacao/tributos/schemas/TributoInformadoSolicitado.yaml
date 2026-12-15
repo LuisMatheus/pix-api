@@ -1,0 +1,8 @@
+title: Tributos Informados solicitados
+description: Informações tributárias informadas pelo usuário recebedor no momento da criação ou revisão da cobrança, quando aplicável.
+"#/properties/cbs":
+  title: CBS
+  description: "CBS (Contribuição sobre Bens e Serviços): Tributo federal incidente sobre operações de bens e serviços, cujo valor absoluto será informado para fins de split tributário."
+"#/properties/ibs":
+  title: IBS
+  description: "IBS (Imposto sobre Bens e Serviços): Tributo estadual/municipal incidente sobre operações de bens e serviços, cujo valor absoluto será informado para fins de split tributário."

@@ -1,1 +1,0 @@
-EndToEndIdentification que transita na PACS002, PACS004 e PACS008

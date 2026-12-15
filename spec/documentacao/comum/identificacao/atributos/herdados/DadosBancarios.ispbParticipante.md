@@ -1,1 +1,0 @@
-ISPB do usuário pagador.

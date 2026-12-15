@@ -1,1 +1,0 @@
-Página a ser retornada pela consulta. Se não for informada, o PSP assumirá que será 0.

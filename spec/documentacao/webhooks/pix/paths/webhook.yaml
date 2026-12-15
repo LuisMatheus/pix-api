@@ -1,0 +1,5 @@
+"#/get":
+  summary: Consultar webhooks cadastrados.
+  description: Endpoint para consultar Webhooks cadastrados
+"#/get/responses/200":
+  description: lista dos locations cadastrados de acordo com o critério de busca.

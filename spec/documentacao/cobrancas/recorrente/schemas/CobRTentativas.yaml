@@ -1,0 +1,10 @@
+title: Histórico de Tentativas da Cobrança Recorrente
+"#/properties/tentativas":
+  title: Histórico de Tentativas de Cobrança
+  description: Histórico de Tentativas de Cobrança
+"#/properties/tentativas/items/properties/atualizacao":
+  title: Histórico de Status da Tentativa
+  description: Histórico das mudanças de status da tentativa de cobrança.
+"#/properties/tentativas/items/properties/rejeicao":
+  title: Informações sobre a rejeição da tentativa da cobrança
+  description: Informações sobre a rejeição da tentativa da cobrança

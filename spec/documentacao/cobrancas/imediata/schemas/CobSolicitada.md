@@ -1,1 +1,0 @@
-Dados enviados para criação ou alteração da cobrança imediata via API Pix

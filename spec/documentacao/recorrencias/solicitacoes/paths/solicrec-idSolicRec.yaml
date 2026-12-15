@@ -1,0 +1,14 @@
+"#/parameters/0/schema":
+  title: Id da solicitação da recorrência
+"#/get":
+  summary: Consultar solicitação de confirmação de recorrência.
+  description: Consultar solicitação.
+"#/get/responses/200":
+  description: Dados da solicitação da recorrência.
+"#/patch":
+  summary: Revisar solicitação de confirmação de recorrência.
+  description: Revisar solicitação de confirmação de recorrência.
+"#/patch/responses/201":
+  description: Solicitação de recorrência atualizada
+"#/patch/responses/400":
+  description: Requisição com formato inválido.

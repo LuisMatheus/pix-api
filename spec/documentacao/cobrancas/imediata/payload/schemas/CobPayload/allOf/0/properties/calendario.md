@@ -1,1 +1,0 @@
-Os campos aninhados sob o identificador calendário organizam informações a respeito de controle de tempo da cobrança.

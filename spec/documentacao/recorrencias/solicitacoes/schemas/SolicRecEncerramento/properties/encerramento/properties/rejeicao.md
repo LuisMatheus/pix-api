@@ -1,1 +1,0 @@
-Informações sobre a rejeição da solicitação de recorrência

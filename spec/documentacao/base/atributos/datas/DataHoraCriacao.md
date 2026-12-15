@@ -1,1 +1,0 @@
-Data e hora de criação do registro, no formato RFC 3339.

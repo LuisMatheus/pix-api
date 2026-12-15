@@ -32,80 +32,61 @@ function specFile(root, source, ref) {
   return target;
 }
 
-function documentationFields(value, definition, file, entry) {
-  if (!isMap(value) || !value.items.length) {
-    throw new Error(`${entry}: esperado um mapa com title, summary ou descriptionFile.`);
-  }
+function documentationFields(pairs, definition, entry) {
   const fields = {};
-  for (const { key, value: text } of value.items) {
+  for (const { key, value } of pairs) {
     const name = key?.value;
-    if (!['title', 'summary', 'descriptionFile'].includes(name)) {
-      throw new Error(`${entry}: campo não permitido no catálogo: ${name}.`);
+    if (!['title', 'summary', 'description'].includes(name)) {
+      throw new Error(`${entry}: campo não permitido na documentação: ${name}.`);
     }
-    if (!isScalar(text) || typeof text.value !== 'string') {
-      throw new Error(`${entry}: ${name} precisa ser texto.`);
-    }
-    const field = name === 'descriptionFile' ? 'description' : name;
-    if (definition.has(field)) throw new Error(`${entry}: ${field} também consta na definição.`);
-    if (name === 'descriptionFile') {
-      if (!text.value.endsWith('.md')) throw new Error(`${entry}: descriptionFile precisa apontar para um arquivo .md.`);
-      const markdown = specFile(dirname(file), file, text.value);
-      if (!statSync(markdown, { throwIfNoEntry: false })?.isFile()) {
-        throw new Error(`${entry}: arquivo de descrição inexistente: ${text.value}.`);
-      }
-      fields.description = readFileSync(markdown, 'utf8');
-    } else {
-      fields[field] = text.value;
-    }
+    if (definition.has(name)) throw new Error(`${entry}: ${name} também consta na definição.`);
+    if (!isScalar(value) || typeof value.value !== 'string') throw new Error(`${entry}: ${name} precisa ser texto.`);
+    fields[name] = value.value;
   }
   return fields;
 }
 
 function documentedModules(root) {
   const sources = new Map();
-  const entries = new Set();
   const docs = resolve(root, 'documentacao');
-  const catalogs = globSync('**/*.yaml', { cwd: docs });
-  for (const path of catalogs.sort()) {
+  for (const path of globSync('**/*.yaml', { cwd: docs }).sort()) {
     const file = resolve(docs, path);
-    const directory = resolve(root, path === 'base/atributos.yaml' ? 'base' : path.slice(0, -'.yaml'.length));
     const { contents } = readYaml(file).document;
-    if (!isMap(contents)) throw new Error(`${file}: esperado um mapa de caminhos de definições.`);
-
+    if (!isMap(contents)) throw new Error(`${file}: esperado um mapa de documentação.`);
+    const target = resolve(root, path);
+    if (!statSync(target, { throwIfNoEntry: false })?.isFile()) throw new Error(`${file}: definição inexistente: ${target}.`);
+    if (!contents.items.length) continue;
+    const source = readYaml(target);
+    const rootFields = [];
+    const entries = new Map([['', rootFields]]);
     for (const { key, value } of contents.items) {
-      const name = key?.value;
-      const entry = `${file} [${name}]`;
-      if (typeof name !== 'string') throw new Error(`${entry}: o caminho da definição precisa ser texto.`);
-      const hash = name.indexOf('#');
-      const filename = hash === -1 ? name : name.slice(0, hash);
-      const fragment = hash === -1 ? '' : name.slice(hash + 1);
-      if (!filename.endsWith('.yaml') || /[?:\\]/.test(filename)
-          || filename.split('/').some(part => !part || part === '.' || part === '..')) {
-        throw new Error(`${entry}: informe o caminho relativo de uma definição YAML.`);
+      const pointer = key?.value;
+      if (typeof pointer !== 'string' || !pointer.startsWith('#')) {
+        rootFields.push({ key, value });
+        continue;
       }
-      const target = resolve(directory, filename);
-      if (hash !== -1 && (!fragment.startsWith('/') || /~(?![01])/.test(fragment))) {
+      const entry = `${file} [${pointer}]`;
+      if (!pointer.startsWith('#/') || /~(?![01])/.test(pointer)) {
         throw new Error(`${entry}: informe um ponteiro JSON válido.`);
       }
-      const id = target + '#' + fragment;
-      if (entries.has(id)) throw new Error(`${entry}: localização documentada em mais de um catálogo.`);
-      entries.add(id);
-
-      if (!sources.has(target)) {
-        if (!statSync(target, { throwIfNoEntry: false })?.isFile()) throw new Error(`${entry}: definição inexistente.`);
-        sources.set(target, { ...readYaml(target), edits: [] });
+      if (!isMap(value) || !value.items.length) {
+        throw new Error(`${entry}: esperado um mapa com title, summary ou description.`);
       }
-      const source = sources.get(target);
+      entries.set(pointer.slice(1), value.items);
+    }
+
+    const edits = [];
+    for (const [fragment, pairs] of entries) {
+      if (!pairs.length) continue;
+      const entry = `${file} [#${fragment}]`;
       const definition = documentationTarget(source.document.contents, pointerPath(fragment));
       if (!isMap(definition) || definition.has('$ref')) {
         throw new Error(`${entry}: esperado um objeto da definição fora de exemplos e sem $ref.`);
       }
-      const fields = documentationFields(value, definition, file, entry);
-      source.edits.push(documentationEdit(source.text, definition, fields));
+      const fields = documentationFields(pairs, definition, entry);
+      edits.push(documentationEdit(source.text, definition, fields));
     }
-  }
-  for (const [file, source] of sources) {
-    sources.set(file, readYaml(file, replaceRanges(source.text, source.edits)));
+    sources.set(target, readYaml(target, replaceRanges(source.text, edits)));
   }
   return sources;
 }
@@ -287,8 +268,8 @@ function materializarExemplos(text) {
 
 export function bundle(root = specRoot) {
   const entry = resolve(root, 'openapi.yaml');
-  const { text, document } = readYaml(entry);
   const documented = documentedModules(root);
+  const { text, document } = documented.get(entry) ?? readYaml(entry);
   const modules = publicEntries(document).map(({ pointer, key, value }) => {
     const ref = isMap(value) && value.items.length === 1 && value.get('$ref', true);
     if (value?.flow || !isScalar(ref) || typeof ref.value !== 'string') {

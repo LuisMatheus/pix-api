@@ -1,0 +1,4 @@
+title: Solicitação de Recorrência Base
+description: Dados criados ou alterados da cobrança recorrente via API Pix
+"#/properties/calendario":
+  title: Informações de Calendário da Solicitação da Recorrência

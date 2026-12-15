@@ -1,0 +1,13 @@
+"#/post":
+  summary: Criar location do payload.
+  description: Criar location do payload
+"#/post/responses/201":
+  description: Dados da location do Payload.
+"#/get":
+  summary: Consultar locations cadastradas.
+  description: Endpoint para consultar locations cadastradas
+"#/get/parameters/3/schema":
+  title: Convênio
+  description: Filtro pelo convênio associado.
+"#/get/responses/200":
+  description: lista dos locations cadastrados de acordo com o critério de busca.

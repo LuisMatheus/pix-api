@@ -1,1 +1,0 @@
-Revisar solicitação de confirmação de recorrência.

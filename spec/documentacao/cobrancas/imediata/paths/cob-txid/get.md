@@ -1,1 +1,0 @@
-Endpoint para consultar uma cobrança através de um determinado txid.

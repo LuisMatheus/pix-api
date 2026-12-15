@@ -1,8 +1,0 @@
-WebhookCompleto.yaml:
-  title: Webhook
-WebhookSolicitado.yaml:
-  title: Webhook
-WebhooksConsultados.yaml:
-  title: Webhooks Consultados
-WebhooksConsultados.yaml#/properties/webhooks:
-  title: Lista de Webhooks consultados

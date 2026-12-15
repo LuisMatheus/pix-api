@@ -1,1 +1,0 @@
-Filtro pelo status da cobrança recorrente.

@@ -1,0 +1,12 @@
+"#/post":
+  summary: Criar location do payload.
+  description: Criar location do payload
+"#/post/responses/201":
+  description: Dados da location do Payload.
+"#/post/responses/400":
+  description: Requisição com formato inválido.
+"#/get":
+  summary: Consultar locations cadastradas.
+  description: Endpoint para consultar locations cadastradas
+"#/get/responses/200":
+  description: lista dos locations cadastrados de acordo com o critério de busca.

@@ -1,1 +1,0 @@
-Quantidade de registros retornado na página.

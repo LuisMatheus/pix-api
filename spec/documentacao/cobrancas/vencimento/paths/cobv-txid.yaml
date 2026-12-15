@@ -1,0 +1,18 @@
+"#/put":
+  summary: Criar cobrança com vencimento.
+  description: Endpoint para criar uma cobrança com vencimento.
+"#/put/responses/201":
+  description: Cobrança com vencimento criada
+"#/put/responses/400":
+  description: Requisição com formato inválido.
+"#/patch":
+  summary: Revisar cobrança com vencimento.
+"#/patch/responses/200":
+  description: Cobrança com vencimento revisada. A revisão deve ser incrementada em 1.
+"#/patch/responses/400":
+  description: Requisição com formato inválido.
+"#/get":
+  summary: Consultar cobrança com vencimento.
+  description: Endpoint para consultar uma cobrança com vencimento através de um determinado txid.
+"#/get/responses/200":
+  description: Dados da cobrança com vencimento.

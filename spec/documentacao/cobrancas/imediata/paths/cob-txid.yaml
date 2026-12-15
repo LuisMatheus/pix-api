@@ -1,0 +1,18 @@
+"#/put":
+  summary: Criar cobrança imediata.
+  description: Endpoint para criar uma cobrança imediata.
+"#/put/responses/201":
+  description: Cobrança imediata criada
+"#/put/responses/400":
+  description: Requisição com formato inválido.
+"#/patch":
+  summary: Revisar cobrança imediata.
+"#/patch/responses/200":
+  description: Cobrança imediata revisada. A revisão deve ser incrementada em 1.
+"#/patch/responses/400":
+  description: Requisição com formato inválido.
+"#/get":
+  summary: Consultar cobrança imediata.
+  description: Endpoint para consultar uma cobrança através de um determinado txid.
+"#/get/responses/200":
+  description: Dados da cobrança imediata.

@@ -1,1 +1,0 @@
-Valor original da cobrança.

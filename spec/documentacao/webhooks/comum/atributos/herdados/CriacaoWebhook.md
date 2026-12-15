@@ -1,1 +1,0 @@
-Data e hora em que o webhook foi cadastrado. Respeita RFC 3339.

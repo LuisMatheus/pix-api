@@ -1,1 +1,0 @@
-Prefixo opcional do PSP, por exemplo qr/v2, sem barras nas extremidades.

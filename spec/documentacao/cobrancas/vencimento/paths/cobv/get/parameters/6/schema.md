@@ -1,1 +1,0 @@
-Id do lote de cobrança com vencimento.

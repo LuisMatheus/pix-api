@@ -1,1 +1,0 @@
-Dados para notificação dos Pix.

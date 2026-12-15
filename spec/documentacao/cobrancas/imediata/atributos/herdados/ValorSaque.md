@@ -1,1 +1,0 @@
-Valor do saque efetuado

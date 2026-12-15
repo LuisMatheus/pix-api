@@ -1,0 +1,5 @@
+"#/get":
+  summary: Consultar lotes de cobranças com vencimento.
+  description: Endpoint para consultar lista de lotes de cobranças com vencimento.
+"#/get/responses/200":
+  description: Lotes de cobranças com vencimento.

@@ -1,0 +1,21 @@
+"#/post":
+  summary: Criar cobrança imediata.
+  description: Endpoint para criar uma cobrança imediata, neste caso, o txid deve ser definido pelo PSP.
+"#/post/responses/201":
+  description: Cobrança imediata criada
+"#/post/responses/400":
+  description: Requisição com formato inválido.
+"#/get":
+  summary: Consultar lista de cobranças imediatas.
+  description: Endpoint para consultar cobranças imediatas através de parâmetros como início, fim, cpf, cnpj e status.
+"#/get/parameters/2/schema":
+  title: CPF
+  description: Filtro pelo CPF do devedor. Não pode ser utilizado ao mesmo tempo que o CNPJ.
+"#/get/parameters/3/schema":
+  title: CNPJ
+  description: Filtro pelo CNPJ do devedor. Não pode ser utilizado ao mesmo tempo que o CPF.
+"#/get/parameters/5/schema":
+  title: Status do registro da cobrança
+  description: Filtro pelo status da cobrança.
+"#/get/responses/200":
+  description: Lista de cobranças imediatas.

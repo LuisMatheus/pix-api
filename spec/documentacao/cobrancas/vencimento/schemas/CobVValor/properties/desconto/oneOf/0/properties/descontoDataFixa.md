@@ -1,1 +1,0 @@
-Descontos absolutos aplicados à cobrança.

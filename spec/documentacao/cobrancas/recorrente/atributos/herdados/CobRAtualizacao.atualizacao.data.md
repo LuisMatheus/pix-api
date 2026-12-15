@@ -1,1 +1,0 @@
-Data e hora do registro de status atualizado. Respeita RFC 3339.

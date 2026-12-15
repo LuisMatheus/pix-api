@@ -1,1 +1,0 @@
-Dados enviados para notificação da cobrança com vencimento via API Pix

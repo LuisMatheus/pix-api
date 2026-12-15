@@ -1,1 +1,0 @@
-Atributos comuns a todas entidades de Cobrança que possuem informação de Copia e Cola

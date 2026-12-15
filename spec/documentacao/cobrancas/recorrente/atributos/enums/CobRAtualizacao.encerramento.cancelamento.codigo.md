@@ -1,1 +1,0 @@
-Código do cancelamento. Corresponde ao código de cancelamento presente no catálogo de mensagens.

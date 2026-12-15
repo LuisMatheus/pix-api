@@ -1,0 +1,12 @@
+title: Histórico de Atualização da Cobrança Recorrente
+"#/properties/atualizacao":
+  title: Histórico de Status
+  description: Histórico das mudanças de status das cobranças recorrentes.
+"#/properties/encerramento":
+  title: Detalhamento do encerramento da cobrança.
+"#/properties/encerramento/oneOf/0/properties/cancelamento":
+  title: Informações sobre o cancelamento da cobrança
+  description: Informações sobre o cancelamento da cobrança
+"#/properties/encerramento/oneOf/1/properties/rejeicao":
+  title: Informações sobre a rejeição da cobrança
+  description: Informações sobre a rejeição da cobrança
