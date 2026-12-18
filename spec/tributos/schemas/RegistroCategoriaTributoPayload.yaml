@@ -1,9 +1,15 @@
 type: "object"
+title: '' # @documentacao
+description: '' # @documentacao
 required: ["informado"]
 properties:
   informado:
+    title: '' # @documentacao
+    description: '' # @documentacao
     allOf:
       - $ref: "ValorTributoDetalheCompleto.yaml"
   corrigido:
+    title: '' # @documentacao
+    description: '' # @documentacao
     allOf:
       - $ref: "ValorTributoDetalheCompleto.yaml"

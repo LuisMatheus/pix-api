@@ -1,4 +1,6 @@
 type: "object"
+title: '' # @documentacao
+description: '' # @documentacao
 required: ["inicio", "fim", "paginacao"]
 properties:
   inicio:
@@ -7,6 +9,7 @@ properties:
     $ref: "../atributos/herdados/FimConsultaLocation.yaml"
   txIdPresente:
     type: "boolean"
+    description: '' # @documentacao
   tipoCob:
     $ref: "../atributos/enums/FiltroTipoCobrancaLocation.yaml"
   paginacao:

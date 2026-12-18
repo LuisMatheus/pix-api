@@ -1,13 +1,18 @@
+title: '' # @documentacao
 type: "object"
 required: ["idRec", "calendario","vinculo","retentativa"]
+description: '' # @documentacao
 properties:
   vinculo:
     type: "object"
+    title: '' # @documentacao
     required: ["contrato","devedor"]
+    description: '' # @documentacao
     properties:
       objeto:
         $ref: "../atributos/locais/RecBase.vinculo.objeto.yaml"
       devedor:
+        description: '' # @documentacao
         oneOf:
           - $ref: "PessoaFisicaRecorrencia.yaml"
           - $ref: "PessoaJuridicaRecorrencia.yaml"
@@ -15,7 +20,9 @@ properties:
         $ref: "../atributos/locais/RecBase.vinculo.contrato.yaml"
   calendario:
     type: "object"
+    title: '' # @documentacao
     required: ["dataInicial", "periodicidade"]
+    description: '' # @documentacao
     properties:
       dataInicial:
         $ref: "../atributos/herdados/DataInicialRecorrencia.yaml"

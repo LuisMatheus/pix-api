@@ -1,3 +1,5 @@
 type: "string"
 format: "uri"
+title: '' # @documentacao
+description: '' # @documentacao
 example: "pix.example.com/api/loc/1234567"

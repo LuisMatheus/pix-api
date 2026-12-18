@@ -1,2 +1,4 @@
 type: "string"
+title: '' # @documentacao
 pattern: "^[0-9A-Z]{8}$"
+description: '' # @documentacao

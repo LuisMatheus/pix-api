@@ -1,3 +1,4 @@
+title: '' # @documentacao
 type: "object"
 required: ["parametros", "lotes"]
 properties:
@@ -5,6 +6,7 @@ properties:
     $ref: "ParametrosConsultaLote.yaml"
   lotes:
     type: "array"
+    title: '' # @documentacao
     items:
       allOf:
         - $ref: "LoteCobVConsultado.yaml"

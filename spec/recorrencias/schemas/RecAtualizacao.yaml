@@ -1,8 +1,11 @@
 type: "object"
+title: '' # @documentacao
 required: ["atualizacao"]
 properties:
   atualizacao:
     type: "array"
+    title: '' # @documentacao
+    description: '' # @documentacao
     items:
       type: "object"
       required: ["status", "data"]

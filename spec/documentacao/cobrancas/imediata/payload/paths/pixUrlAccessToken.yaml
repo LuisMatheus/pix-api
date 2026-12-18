@@ -1,12 +1,3 @@
-"#/get":
-  summary: Recuperar o payload JSON que representa a cobrança imediata.
-  description: |
-    ## Endpoint (location) que serve um payload que representa uma cobrança imediata.
-
-    No momento que o usuário devedor efetua a leitura de um QR Code dinâmico gerado pelo recebedor, esta URL será acessada e seu conteúdo consiste em uma estrutura JWS.
-    As informações sobre a segurança no acesso às urls encontram-se no Manual de Segurança do Pix disponível em nesse __[link](https://www.bcb.gov.br/estabilidadefinanceira/comunicacaodados)__.
-"#/get/servers/0/variables/endpointOpcional":
-  description: Prefixo opcional do PSP, por exemplo qr/v2, sem barras nas extremidades.
 "#/get/servers/0/variables/fdqnPSPRecebedor":
   description: Endpoint base para que os usuários devedores possam acessar o payload JSON que representa a cobrança imediata.
 "#/get/responses/200":
@@ -25,4 +16,11 @@
 
     Em termos de funcionalidade, o fragmento que interessa ao devedor é o `payload`, que apresenta estrutura conforme especificada pelo `schema` do presente endpoint, contendo detalhes concernentes à cobrança.
 "#/get/responses/400":
-  description: Requisição com formato inválido.
+  description: "Requisição com formato inválido."
+"#/get":
+  summary: "Recuperar o payload JSON que representa a cobrança imediata."
+  description: |
+    ## Endpoint (location) que serve um payload que representa uma cobrança imediata.
+
+    No momento que o usuário devedor efetua a leitura de um QR Code dinâmico gerado pelo recebedor, esta URL será acessada e seu conteúdo consiste em uma estrutura JWS.
+    As informações sobre a segurança no acesso às urls encontram-se no Manual de Segurança do Pix disponível em nesse __[link](https://www.bcb.gov.br/estabilidadefinanceira/comunicacaodados)__.

@@ -1,7 +1,10 @@
 type: "string"
+title: '' # @documentacao
+description: '' # @documentacao
 enum:
   - "ATIVA"
   - "CONCLUIDA"
+  - "CONCLUIDA_POR_OUTRO_ARRANJO"
   - "REMOVIDA_PELO_USUARIO_RECEBEDOR"
   - "REMOVIDA_PELO_PSP"
   - "REMOVIDA_PELO_PSP_BOLETO"

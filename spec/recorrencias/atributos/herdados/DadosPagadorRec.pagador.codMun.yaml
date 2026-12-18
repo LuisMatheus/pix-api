@@ -1,2 +1,4 @@
-allOf:
-  - $ref: "../../../base/identificacao/CodigoMunicipio.yaml"
+title: '' # @documentacao
+description: '' # @documentacao
+type: "string"
+pattern: "/^\\d{7}$/"

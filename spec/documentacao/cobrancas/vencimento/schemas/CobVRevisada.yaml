@@ -1,5 +1,5 @@
-title: Cobrança com vencimento revisada
-description: Dados enviados para revisão da cobrança com vencimento via API Pix
 "#/allOf/0/properties/calendario":
-  title: Calendário
-  description: Os campos aninhados sob o identificador calendário organizam informações a respeito de controle de tempo da cobrança.
+  title: "Calendário"
+  description: "Os campos aninhados sob o identificador calendário organizam informações a respeito de controle de tempo da cobrança."
+title: "Cobrança com vencimento revisada"
+description: "Dados enviados para revisão da cobrança com vencimento via API Pix"

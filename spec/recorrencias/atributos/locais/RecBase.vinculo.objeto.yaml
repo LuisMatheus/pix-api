@@ -1,4 +1,6 @@
 type: "string"
+title: '' # @documentacao
+description: '' # @documentacao
 maxLength: 35
 example: 
   - "Conta de energia Av. Paulista, 1804"

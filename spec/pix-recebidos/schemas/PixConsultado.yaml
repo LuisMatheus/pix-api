@@ -1,4 +1,5 @@
 type: "object"
+title: '' # @documentacao
 allOf:
   - $ref: "Pix.yaml"
   - type: "object"

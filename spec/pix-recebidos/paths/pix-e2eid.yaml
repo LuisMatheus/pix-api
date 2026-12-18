@@ -7,10 +7,13 @@ parameters:
 get:
   tags:
     - "Pix"
+  summary: '' # @documentacao
   security:
     - OAuth2: [pix.read]
+  description: '' # @documentacao
   responses:
     "200":
+      description: '' # @documentacao
       content:
         "application/json":
           schema:

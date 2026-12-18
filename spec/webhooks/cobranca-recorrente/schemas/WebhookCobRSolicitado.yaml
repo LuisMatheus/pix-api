@@ -1,5 +1,6 @@
 type: "object"
 required: ["webhookUrl"]
+title: '' # @documentacao
 properties:
   webhookUrl:
     $ref: "../atributos/locais/WebhookCobRSolicitado.webhookUrl.yaml"

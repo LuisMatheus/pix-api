@@ -1,10 +1,12 @@
 type: "object"
+title: '' # @documentacao
 required: ["parametros", "cobsr"]
 properties:
   parametros:
     $ref: "ParametrosConsultaCobR.yaml"
   cobsr:
     type: "array"
+    title: '' # @documentacao
     items:
       allOf:
         - $ref: "CobRCompleta.yaml"

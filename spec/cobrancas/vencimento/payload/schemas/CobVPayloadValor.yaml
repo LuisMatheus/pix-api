@@ -1,5 +1,7 @@
 type: "object"
+title: '' # @documentacao
 required: ["final"]
+description: '' # @documentacao
 properties:
   original:
     $ref: "../../../../base/valores/ValorOriginalCobranca.yaml"

@@ -1,5 +1,7 @@
 type: "object"
+title: '' # @documentacao
 required: ["idRec", "calendario", "valor", "recebedor"]
+description: '' # @documentacao
 allOf:
   - type: "object"
     properties:

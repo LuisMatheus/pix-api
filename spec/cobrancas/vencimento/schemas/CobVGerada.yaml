@@ -1,4 +1,6 @@
 type: "object"
+title: '' # @documentacao
+description: '' # @documentacao
 required:
   [
     "location",
@@ -16,6 +18,8 @@ allOf:
     properties:
       calendario:
         required: ["validadeAposVencimento"]
+        title: '' # @documentacao
+        description: '' # @documentacao
         allOf:
           - $ref: "../../comum/schemas/CobCriacao.yaml"
           - $ref: "CobDataDeVencimento.yaml"
@@ -27,8 +31,6 @@ allOf:
   - $ref: "../../../comum/identificacao/schemas/DadosRecebedor.yaml"
   - type: "object"
     properties:
-      location:
-        {}
       loc:
         required: ["id", "txid", "tipoCob", "criacao"]
         allOf:
@@ -49,4 +51,4 @@ allOf:
       tributo:
         allOf:
           - $ref: "../../../tributos/schemas/TributoInformadoCompleto.yaml"
-  - $ref: "../../../tributos/schemas/ValorLiquidoEstimado.yaml"
+  - $ref: "ValorLiquidoEstimadoCobV.yaml"

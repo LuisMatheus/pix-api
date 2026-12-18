@@ -1,9 +1,10 @@
 "#/parameters/1":
-  description: Data prevista para liquidação da ordem de pagamento correspondente. Trata-se de uma data, no formato `YYYY-MM-DD`, segundo ISO 8601.
-"#/post":
-  summary: Solicitar retentativa de cobrança.
-  description: Endpoint para solicitar retentativa de uma cobrança recorrente.
+  description: "Data prevista para liquidação da ordem de pagamento correspondente. Trata-se de uma data, no formato `YYYY-MM-DD`, segundo ISO 8601."
 "#/post/responses/201":
-  description: Cobrança recorrente.
+  description: "Cobrança recorrente."
 "#/post/responses/400":
-  description: Requisição com formato inválido.
+  description: "Requisição com formato inválido."
+"#/post":
+  summary: "Solicitar retentativa de cobrança."
+  description: |-
+    Endpoint para solicitar retentativa de uma cobrança recorrente.

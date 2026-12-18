@@ -1,1 +1,7 @@
-description: Dados para geração da cobrança.
+description: |
+  Dados para geração da cobrança.
+  
+  Ações complementares para o `PATCH`:
+  - os campos `tributo.cbs.corrigido` e `tributo.ibs.corrigido` devem ser removidos ao se modificar o campo `valor.original` ou `tributo.documentoFiscal`;
+  - os campos `tributo.cbs.emAberto` e `tributo.ibs.emAberto` devem ser removidos ao se modificar o campo `tributo.documentoFiscal`;
+  - o campo `tributo.documentoFiscal.origem` deverá ser preenchido com o valor `API_PIX` ao se modificar o campo `tributo.documentoFiscal`.

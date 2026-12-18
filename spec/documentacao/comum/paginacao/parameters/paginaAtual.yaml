@@ -1,3 +1,3 @@
 "#/schema":
-  title: Página atual
-  description: Página a ser retornada pela consulta. Se não for informada, o PSP assumirá que será 0.
+  title: "Página atual"
+  description: "Página a ser retornada pela consulta. Se não for informada, o PSP assumirá que será 0."

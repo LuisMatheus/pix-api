@@ -1,2 +1,4 @@
-allOf:
-  - $ref: "../../../base/valores/ValorDecimal.yaml"
+type: "string"
+title: '' # @documentacao
+pattern: "\\d{1,10}\\.\\d{2}"
+description: '' # @documentacao

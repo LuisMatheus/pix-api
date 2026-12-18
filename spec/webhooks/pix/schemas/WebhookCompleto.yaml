@@ -1,5 +1,6 @@
 type: "object"
 required: ["webhookUrl", "cnpj", "criacao"]
+title: '' # @documentacao
 properties:
   webhookUrl:
     $ref: "../atributos/locais/WebhookCompleto.webhookUrl.yaml"

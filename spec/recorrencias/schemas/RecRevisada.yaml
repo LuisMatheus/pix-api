@@ -1,6 +1,9 @@
 type: "object"
+title: '' # @documentacao
+description: '' # @documentacao
 allOf:
   - type: "object"
+    title: '' # @documentacao
     properties:
       status:
         $ref: "../atributos/enums/RecRevisada.status.yaml"
@@ -10,14 +13,17 @@ allOf:
         type: "object"
         properties:
           devedor:
+            description: '' # @documentacao
             oneOf:
               -  type: "object"
                  required: ["nome"]
+                 title: '' # @documentacao
                  properties:
                   nome:
                     $ref: "../atributos/locais/NomeUsuarioRecorrencia.yaml"
               -  type: "object"
                  required: ["nome"]
+                 title: '' # @documentacao
                  properties:
                   nome:
                     $ref: "../atributos/locais/NomeUsuarioRecorrencia.yaml"
@@ -30,6 +36,8 @@ allOf:
     properties:
       calendario:
         type: "object"
+        title: '' # @documentacao
+        description: '' # @documentacao
         properties:
           dataInicial:
             $ref: "../atributos/herdados/DataInicialRecorrencia.yaml"

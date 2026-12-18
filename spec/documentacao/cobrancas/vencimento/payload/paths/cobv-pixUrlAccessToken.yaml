@@ -2,16 +2,7 @@
   description: |
     Código baseado na Tabela de Códigos de Municípios do __[IBGE](https://www.ibge.gov.br/explica/codigos-dos-municipios.php)__ que apresenta a lista dos municípios brasileiros associados a um código composto de 7 dígitos, sendo os dois primeiros referentes ao código da Unidade da Federação.
 "#/parameters/2":
-  description: Data de pagamento pretendida. Trata-se de uma data, no formato `YYYY-MM-DD`, segundo ISO 8601.
-"#/get":
-  summary: Recuperar o payload JSON que representa a cobrança com vencimento.
-  description: |
-    ## Endpoint (location) que serve um payload que representa uma cobrança com vencimento.
-
-    No momento que o usuário devedor efetua a leitura de um QR Code dinâmico gerado pelo recebedor, esta URL será acessada e seu conteúdo consiste em uma estrutura JWS.
-    As informações sobre a segurança no acesso às urls encontram-se no Manual de Segurança do Pix disponível em nesse __[link](https://www.bcb.gov.br/estabilidadefinanceira/comunicacaodados)__.
-"#/get/servers/0/variables/endpointOpcional":
-  description: Prefixo opcional do PSP, por exemplo qr/v2, sem barras nas extremidades.
+  description: "Data de pagamento pretendida. Trata-se de uma data, no formato `YYYY-MM-DD`, segundo ISO 8601."
 "#/get/servers/0/variables/fdqnPSPRecebedor":
   description: Endpoint base para que os usuários devedores possam acessar o payload JSON que representa a cobrança com vencimento.
 "#/get/responses/200":
@@ -30,4 +21,11 @@
 
     Em termos de funcionalidade, o fragmento que interessa ao devedor é o `payload`, que apresenta estrutura conforme especificada pelo `schema` do presente endpoint, contendo detalhes concernentes à cobrança.
 "#/get/responses/400":
-  description: Requisição com formato inválido.
+  description: "Requisição com formato inválido."
+"#/get":
+  summary: "Recuperar o payload JSON que representa a cobrança com vencimento."
+  description: |
+    ## Endpoint (location) que serve um payload que representa uma cobrança com vencimento.
+
+    No momento que o usuário devedor efetua a leitura de um QR Code dinâmico gerado pelo recebedor, esta URL será acessada e seu conteúdo consiste em uma estrutura JWS.
+    As informações sobre a segurança no acesso às urls encontram-se no Manual de Segurança do Pix disponível em nesse __[link](https://www.bcb.gov.br/estabilidadefinanceira/comunicacaodados)__.

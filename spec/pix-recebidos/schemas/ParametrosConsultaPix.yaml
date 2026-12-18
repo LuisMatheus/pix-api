@@ -1,4 +1,6 @@
 type: "object"
+title: '' # @documentacao
+description: '' # @documentacao
 required: ["inicio", "fim", "paginacao"]
 properties:
   inicio:
@@ -11,10 +13,13 @@ properties:
       - pattern: "[a-zA-Z0-9]{1,35}"
   txIdPresente:
     type: "boolean"
+    description: '' # @documentacao
   devolucaoPresente:
     type: "boolean"
+    description: '' # @documentacao
   finalidadeMED:
     type: "boolean"
+    description: '' # @documentacao
   cpf:
     $ref: "../atributos/herdados/CpfConsultaPix.yaml"
   cnpj:

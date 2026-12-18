@@ -1,4 +1,6 @@
 type: "integer"
 format: "int32"
-example: 3600
-default: 86400
+title: '' # @documentacao
+description: '' # @documentacao
+example: "3600"
+default: "86400"

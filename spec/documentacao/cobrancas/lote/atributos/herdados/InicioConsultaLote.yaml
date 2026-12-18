@@ -1,1 +1,2 @@
-{}
+title: "Data de Início"
+description: "Data inicial utilizada na consulta. Respeita RFC 3339."

@@ -1,8 +1,16 @@
-title: Tributos Detalhados
-description: Informações completas sobre tributos.
+"#/properties/documentoFiscal/properties/chaveDeAcesso":
+  title: "Chave de Acesso para o Documento Fiscal"
+"#/properties/documentoFiscal/properties/origem":
+  title: "Origem da informação do Documento Fiscal"
+  description: "Indica a origem da informação do Documento Fiscal."
+"#/properties/documentoFiscal":
+  title: "Documento Fiscal"
+  description: "Informações detalhadas acerca da documentação fiscal."
 "#/properties/cbs":
-  title: CBS
+  title: "CBS"
   description: "CBS (Contribuição sobre Bens e Serviços): Tributo federal incidente sobre operações de bens e serviços, cujo valor absoluto será informado para fins de split tributário."
 "#/properties/ibs":
-  title: IBS
+  title: "IBS"
   description: "IBS (Imposto sobre Bens e Serviços): Tributo estadual/municipal incidente sobre operações de bens e serviços, cujo valor absoluto será informado para fins de split tributário."
+title: "Tributos Detalhados"
+description: "Informações completas sobre tributos."

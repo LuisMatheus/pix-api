@@ -1,5 +1,7 @@
 type: "object"
+title: '' # @documentacao
 required: ["recebedor"]
+description: '' # @documentacao
 allOf:
   - type: "object"
     properties:

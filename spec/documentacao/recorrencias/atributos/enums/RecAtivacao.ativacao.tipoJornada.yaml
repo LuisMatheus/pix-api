@@ -1,4 +1,4 @@
-title: Jornada de ativação
+title: "Jornada de ativação"
 description: |
   Dado relacionado ao caminho percorrido pelo processo de adesão a recorrência pelo usuário pagador, os valores possíveis são:
     - JORNADA_1: Usuário pagador aceitou a recorrência através de notificação externa ao ecossistema

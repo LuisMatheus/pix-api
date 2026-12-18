@@ -1,10 +1,12 @@
 type: "object"
-required: ["parametros", "pix"]
+title: '' # @documentacao
+required: ["parametros", "cobs"]
 properties:
   parametros:
     $ref: "ParametrosConsultaPix.yaml"
   pix:
     type: "array"
+    title: '' # @documentacao
     items:
       allOf:
         - $ref: "PixConsultado.yaml"

@@ -7,12 +7,15 @@ parameters:
 put:
   tags:
     - "Cob"
+  summary: '' # @documentacao
   security:
     - OAuth2: [cob.write]
+  description: '' # @documentacao
   requestBody:
     $ref: "../requestBodies/CobBody.yaml"
   responses:
     "201":
+      description: '' # @documentacao
       content:
         "application/json":
           schema:
@@ -27,6 +30,7 @@ put:
             retorno4:
               $ref: "../examples/cobResponse7.yaml"
     "400":
+      description: '' # @documentacao
       content:
         application/problem+json:
           schema:
@@ -43,12 +47,14 @@ put:
 patch:
   tags:
     - "Cob"
+  summary: '' # @documentacao
   security:
     - OAuth2: [cob.write]
   requestBody:
     $ref: "../requestBodies/CobBodyRevisada.yaml"
   responses:
     "200":
+      description: '' # @documentacao
       content:
         "application/json":
           schema:
@@ -57,6 +63,7 @@ patch:
             retorno1:
               $ref: "../examples/cobResponse3.yaml"
     "400":
+      description: '' # @documentacao
       content:
         application/problem+json:
           schema:
@@ -79,10 +86,13 @@ get:
         $ref: "../../../base/identificacao/Revisao.yaml"
   tags:
     - "Cob"
+  summary: '' # @documentacao
   security:
     - OAuth2: [cob.read]
+  description: '' # @documentacao
   responses:
     "200":
+      description: '' # @documentacao
       content:
         "application/json":
           schema:

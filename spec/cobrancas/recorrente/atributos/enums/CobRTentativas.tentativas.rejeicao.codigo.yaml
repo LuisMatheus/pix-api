@@ -1,4 +1,6 @@
 type: "string"
+title: '' # @documentacao
+description: '' # @documentacao
 maxLength: 4
 enum:
   - AB10

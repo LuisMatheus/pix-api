@@ -1,4 +1,6 @@
 type: "object"
+title: '' # @documentacao
+description: '' # @documentacao
 required: ["informado","segregado"]
 allOf:
   - $ref: "RegistroCategoriaTributoCompleto.yaml"

@@ -1,4 +1,6 @@
 type: "object"
+title: '' # @documentacao
+description: '' # @documentacao
 required: ["inicio", "fim", "paginacao"]
 properties:
   inicio:
@@ -7,8 +9,10 @@ properties:
     $ref: "../atributos/herdados/FimConsultaLocationRecorrencia.yaml"
   idRecPresente:
     type: "boolean"
+    description: '' # @documentacao
   recebedor:
     type: "object"
+    title: '' # @documentacao
     properties:
       convenio:
         $ref: "../../../recorrencias/atributos/locais/Convenio.yaml"

@@ -1,5 +1,7 @@
 type: "object"
+title: '' # @documentacao
 required: ["id", "tipoCob"]
+description: '' # @documentacao
 properties:
   id:
     $ref: "../../../base/locations/PayloadLocationId.yaml"

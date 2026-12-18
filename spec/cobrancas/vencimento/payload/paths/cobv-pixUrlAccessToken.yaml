@@ -6,13 +6,15 @@ parameters:
       type: "string"
   - name: "codMun"
     in: "query"
+    description: '' # @documentacao
     schema:
       $ref: "../../../../base/identificacao/CodigoMunicipio.yaml"
   - name: "DPP"
     in: "query"
+    description: '' # @documentacao
     schema:
-      allOf:
-        - $ref: "../../../../base/datas/Data.yaml"
+      type: "string"
+      format: "date"
       example: "2021-04-01"
 get:
   tags:
@@ -20,14 +22,16 @@ get:
   servers:
     - url: https://{fdqnPSPRecebedor}/{endpointOpcional}
       variables:
-        endpointOpcional:
-          default: ''
         fdqnPSPRecebedor:
           default: example.com
+          description: '' # @documentacao
+  summary: '' # @documentacao
+  description: '' # @documentacao
 
   security: []
   responses:
     "200":
+      description: '' # @documentacao
 
       content:
         "application/jose":
@@ -39,6 +43,7 @@ get:
             retorno2:
               $ref: "../examples/cobPayload5.yaml"
     "400":
+      description: '' # @documentacao
       content:
         application/problem+json:
           schema:

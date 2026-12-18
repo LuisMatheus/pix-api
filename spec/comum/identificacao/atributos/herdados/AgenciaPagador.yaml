@@ -1,2 +1,4 @@
-allOf:
-  - $ref: "../../../../base/bancario/Agencia.yaml"
+type: "string"
+title: '' # @documentacao
+description: '' # @documentacao
+maxLength: 4

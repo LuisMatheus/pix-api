@@ -1,5 +1,7 @@
 type: "object"
+title: '' # @documentacao
 required: ["idSolicRec"]
+description: '' # @documentacao
 properties:
   idSolicRec:
     $ref: "../atributos/locais/SolicRecId.idSolicRec.yaml"

@@ -1,10 +1,12 @@
 type: "object"
+title: '' # @documentacao
 required: ["parametros", "recs"]
 properties:
   parametros:
     $ref: "ParametrosConsultaRec.yaml"
   recs:
     type: "array"
+    title: '' # @documentacao
     items:
       allOf:
         - $ref: "RecCompletaPesquisada.yaml"

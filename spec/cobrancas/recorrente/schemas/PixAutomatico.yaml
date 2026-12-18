@@ -1,4 +1,5 @@
 type: "object"
+title: '' # @documentacao
 required: ["txid","endToEndId", "valor", "horario"]
 properties:
   endToEndId:
@@ -11,6 +12,8 @@ properties:
     $ref: "../../../pix-recebidos/atributos/herdados/ValorPix.yaml"
   componentesValor:
     type: "object"
+    title: '' # @documentacao
+    description: '' # @documentacao
     anyOf:
       - $ref: "../../../pix-recebidos/schemas/PixValorOriginal.yaml"
       - $ref: "../../../pix-recebidos/schemas/PixValorJuros.yaml"
@@ -23,6 +26,7 @@ properties:
     $ref: "../../../pix-recebidos/atributos/locais/InformacaoPagadorPix.yaml"
   devolucoes:
     type: "array"
+    title: '' # @documentacao
     items:
       $ref: "DevolucaoPixAutomatico.yaml"
   tributo:

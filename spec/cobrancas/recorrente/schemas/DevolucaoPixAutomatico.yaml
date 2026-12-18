@@ -1,4 +1,5 @@
 type: "object"
+title: '' # @documentacao
 required: ["id", "rtrId", "valor", "horario", "status"]
 properties:
   id:
@@ -12,7 +13,18 @@ properties:
   descricao:
     $ref: "../../../pix-recebidos/devolucoes/atributos/locais/DescricaoDevolucao.yaml"
   horario:
-    $ref: "../../../pix-recebidos/devolucoes/schemas/HorarioDevolucao.yaml"
+    type: "object"
+    properties:
+      solicitacao:
+        type: "string"
+        format: "date-time"
+        title: '' # @documentacao
+        description: '' # @documentacao
+      liquidacao:
+        type: "string"
+        format: "date-time"
+        title: '' # @documentacao
+        description: '' # @documentacao
   status:
     $ref: "../../../pix-recebidos/devolucoes/atributos/enums/DevolucaoStatus.yaml"
   motivo:

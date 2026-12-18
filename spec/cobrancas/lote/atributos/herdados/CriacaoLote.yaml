@@ -1,2 +1,4 @@
-allOf:
-  - $ref: "../../../../base/datas/DataHoraCriacao.yaml"
+type: "string"
+format: "date-time"
+title: '' # @documentacao
+description: '' # @documentacao

@@ -1,4 +1,5 @@
 type: "object"
+title: '' # @documentacao
 properties:
   status:
     $ref: "../atributos/enums/CobRStatus.status.yaml"

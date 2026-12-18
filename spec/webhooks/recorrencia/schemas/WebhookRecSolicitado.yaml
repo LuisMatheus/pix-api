@@ -1,3 +1,4 @@
 type: "object"
+title: '' # @documentacao
 allOf:
   - $ref: "WebhookRecBase.yaml"

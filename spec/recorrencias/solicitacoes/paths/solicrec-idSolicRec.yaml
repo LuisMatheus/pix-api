@@ -4,13 +4,17 @@ parameters:
     required: true
     schema:
       type: "string"
+      title: '' # @documentacao
 get:
   tags:
     - "SolicRec"
+  summary: '' # @documentacao
   security:
     - OAuth2: [solicrec.read]
+  description: '' # @documentacao
   responses:
     "200":
+      description: '' # @documentacao
       content:
         "application/json":
           schema:
@@ -29,12 +33,15 @@ get:
 patch:
   tags:
     - "SolicRec"
+  summary: '' # @documentacao
   security:
     - OAuth2: [solicrec.write]
+  description: '' # @documentacao
   requestBody:
     $ref: "../requestBodies/SolicRecBodyRevisada.yaml"
   responses:
     "201":
+      description: '' # @documentacao
       content:
         "application/json":
           schema:
@@ -43,6 +50,7 @@ patch:
             response1:
               $ref: "../examples/solicRecResponse3.yaml"
     "400":
+      description: '' # @documentacao
       content:
         application/problem+json:
           schema:
@@ -56,4 +64,3 @@ patch:
       $ref: "../../../comum/erros/responses/NaoEncontrado.yaml"
     "503":
       $ref: "../../../comum/erros/responses/ServicoIndisponivel.yaml"
-

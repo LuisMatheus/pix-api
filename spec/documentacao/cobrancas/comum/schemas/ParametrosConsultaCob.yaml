@@ -1,4 +1,4 @@
-title: Parâmetros de Consulta de Cobrança
-description: "[DEPRECADO] Parâmetros utilizados para a realização de uma consulta de cobranças."
 "#/properties/locationPresente":
-  description: Filtro pela existência de location vinculada.
+  description: "Filtro pela existência de location vinculada."
+title: "Parâmetros de Consulta de Cobrança"
+description: "[DEPRECADO] Parâmetros utilizados para a realização de uma consulta de cobranças."

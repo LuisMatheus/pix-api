@@ -1,1 +1,7 @@
-title: Devolução
+"#/properties/horario/properties/solicitacao":
+  title: "Horário de solicitação"
+  description: "Horário no qual a devolução foi solicitada no PSP."
+"#/properties/horario/properties/liquidacao":
+  title: "Horário de liquidacao"
+  description: "Horário no qual a devolução foi liquidada no PSP."
+title: "Devolução"

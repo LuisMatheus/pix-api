@@ -1,7 +1,8 @@
 "#/parameters/0/schema":
-  title: Id da location cadastrada para servir um payload
-"#/get":
-  summary: Recuperar location do payload.
-  description: Recupera a location do payload
+  title: "Id da location cadastrada para servir um payload"
 "#/get/responses/200":
-  description: Dados da location do Payload.
+  description: "Dados da location do Payload."
+"#/get":
+  summary: "Recuperar location do payload."
+  description: |-
+    Recupera a location do payload

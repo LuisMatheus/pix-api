@@ -1,10 +1,74 @@
+description: '' # @documentacao
+title: '' # @documentacao
 type: "object"
 oneOf:
   - type: "object"
     properties:
       saque:
-        $ref: "../../../atributos/herdados/Saque.yaml"
+        type: "object"
+        title: '' # @documentacao
+        required:
+          ["valor", "modalidadeAgente", "prestadorDoServicoDeSaque"]
+        description: '' # @documentacao
+        properties:
+          valor:
+            type: "string"
+            title: '' # @documentacao
+            pattern: "\\d{1,10}\\.\\d{2}"
+            description: '' # @documentacao
+          modalidadeAlteracao:
+            type: "integer"
+            format: "int32"
+            minimum: 0
+            maximum: 1
+            default: 0
+            title: '' # @documentacao
+            description: '' # @documentacao
+          modalidadeAgente:
+            type: "string"
+            title: '' # @documentacao
+            description: '' # @documentacao
+            enum:
+              - "AGTEC"
+              - "AGTOT"
+              - "AGPSS"
+              - "AGFSS"
+          prestadorDoServicoDeSaque:
+            type: "string"
+            title: '' # @documentacao
+            pattern: "^[0-9A-Z]{8}$"
+            description: '' # @documentacao
   - type: "object"
     properties:
       troco:
-        $ref: "../../../atributos/herdados/Troco.yaml"
+        type: "object"
+        title: '' # @documentacao
+        required:
+          ["valor", "modalidadeAgente", "prestadorDoServicoDeSaque"]
+        description: '' # @documentacao
+        properties:
+          valor:
+            type: "string"
+            title: '' # @documentacao
+            pattern: "\\d{1,10}\\.\\d{2}"
+            description: '' # @documentacao
+          modalidadeAlteracao:
+            type: "integer"
+            format: "int32"
+            minimum: 0
+            maximum: 1
+            default: 0
+            title: '' # @documentacao
+            description: '' # @documentacao
+          modalidadeAgente:
+            type: "string"
+            title: '' # @documentacao
+            description: '' # @documentacao
+            enum:
+              - "AGTEC"
+              - "AGTOT"
+          prestadorDoServicoDeSaque:
+            type: "string"
+            title: '' # @documentacao
+            pattern: "^[0-9A-Z]{8}$"
+            description: '' # @documentacao

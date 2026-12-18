@@ -1,18 +1,20 @@
-"#/put":
-  summary: Criar cobrança recorrente.
-  description: Endpoint para criar uma cobrança recorrente.
 "#/put/responses/201":
-  description: Cobrança imediata recorrente.
+  description: "Cobrança imediata recorrente."
 "#/put/responses/400":
-  description: Requisição com formato inválido.
-"#/patch":
-  summary: Revisar cobrança recorrente.
+  description: "Requisição com formato inválido."
+"#/put":
+  summary: "Criar cobrança recorrente."
+  description: |-
+    Endpoint para criar uma cobrança recorrente.
 "#/patch/responses/200":
-  description: Cobrança recorrente revisada.
+  description: "Cobrança recorrente revisada."
 "#/patch/responses/400":
-  description: Requisição com formato inválido.
-"#/get":
-  summary: Consultar cobrança recorrente.
-  description: Endpoint para consultar uma cobrança recorrente através de um determinado txid.
+  description: "Requisição com formato inválido."
+"#/patch":
+  summary: "Revisar cobrança recorrente."
 "#/get/responses/200":
-  description: Dados da cobrança recorrente.
+  description: "Dados da cobrança recorrente."
+"#/get":
+  summary: "Consultar cobrança recorrente."
+  description: |-
+    Endpoint para consultar uma cobrança recorrente através de um determinado txid.

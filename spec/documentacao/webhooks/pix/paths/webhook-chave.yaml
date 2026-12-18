@@ -1,12 +1,9 @@
-"#/put":
-  summary: Configurar o Webhook Pix.
-  description: |
-    Endpoint para configuração do serviço de notificações acerca de Pix recebidos.
-    Somente Pix associados a um txid serão notificados.
 "#/put/responses/200":
   description: Webhook para notificações acerca de Pix recebidos associados a um txid.
 "#/put/responses/400":
-  description: Requisição com formato inválido.
+  description: "Requisição com formato inválido."
+"#/put/callbacks/listaPix/{$request.body#~1webhookUrl}~1pix/post/responses/200":
+  description: "Notificação recebida com sucesso"
 "#/put/callbacks/listaPix/{$request.body#~1webhookUrl}~1pix/post":
   description: |
     O callback deve ser acionado sempre que um ou mais Pix associados a um txid forem recebidos
@@ -25,21 +22,24 @@
     Pix associados a uma mesma chave para economizar acionamentos múltiplos.
     Este serviço está protegido por uma camada de autenticação mTLS. Para maiores detalhes,
     verificar o [Manual de padrões para iniciação do Pix](https://www.bcb.gov.br/estabilidadefinanceira/pix).
-"#/put/callbacks/listaPix/{$request.body#~1webhookUrl}~1pix/post/responses/200":
-  description: Notificação recebida com sucesso
+"#/put":
+  summary: Configurar o Webhook Pix.
+  description: |
+    Endpoint para configuração do serviço de notificações acerca de Pix recebidos.
+    Somente Pix associados a um txid serão notificados.
+"#/get/responses/200":
+  description: "Dados do webhook."
 "#/get":
-  summary: Exibir informações acerca do Webhook Pix.
+  summary: "Exibir informações acerca do Webhook Pix."
   description: |
     Endpoint para recuperação de informações sobre o Webhook Pix.
-"#/get/responses/200":
-  description: Dados do webhook.
+"#/delete/responses/204":
+  description: "Webhook para notificações Pix foi cancelado."
 "#/delete":
-  summary: Cancelar o webhook Pix.
+  summary: "Cancelar o webhook Pix."
   description: |
     Endpoint para cancelamento do webhook. Não é a única forma pela qual um webhook pode ser
     removido.
 
     O PSP recebedor está livre para remover unilateralmente um webhook que esteja associado
     a uma chave que não pertence mais a este usuário recebedor.
-"#/delete/responses/204":
-  description: Webhook para notificações Pix foi cancelado.

@@ -1,4 +1,6 @@
 type: "object"
+title: '' # @documentacao
+description: '' # @documentacao
 required: ["tipoCob"]
 properties:
   tipoCob:

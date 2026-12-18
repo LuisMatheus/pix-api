@@ -1,4 +1,6 @@
 type: "object"
+title: '' # @documentacao
+description: '' # @documentacao
 allOf:
   - $ref: "PayloadLocationRecGerada.yaml"
   - type: "object"

@@ -1,6 +1,8 @@
 type: "object"
+title: '' # @documentacao
 required:
   ["idRec","txid", "status", "valor", "recebedor", "calendario"]
+description: '' # @documentacao
 allOf:
   - type: "object"
     properties:
@@ -26,6 +28,7 @@ allOf:
     properties:
       pix:
         type: "array"
+        title: '' # @documentacao
         items:
           allOf:
             - $ref: "PixAutomaticoConsultado.yaml"
@@ -35,4 +38,4 @@ allOf:
     properties:
       tributo:
         $ref: "../../../tributos/schemas/TributoCompleto.yaml"
-  - $ref: "../../../tributos/schemas/ValorLiquidoEstimado.yaml"
+  - $ref: "ValorLiquidoEstimadoCobR.yaml"

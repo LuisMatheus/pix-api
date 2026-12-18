@@ -1,4 +1,4 @@
-title: Cobrança Recorrente Completa
-description: Dados completos da cobrança recorrente via API Pix
 "#/allOf/7/properties/pix":
-  title: Pix recebidos
+  title: "Pix recebidos"
+title: "Cobrança Recorrente Completa"
+description: "Dados completos da cobrança recorrente via API Pix"

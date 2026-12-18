@@ -13,13 +13,17 @@ get:
     - name: "cpf"
       in: "query"
       schema:
-        allOf:
-          - $ref: "../../../base/identificacao/CPF.yaml"
+        type: "string"
+        title: '' # @documentacao
+        pattern: "/^\\d{11}$/"
+        description: '' # @documentacao
     - name: "cnpj"
       in: "query"
       schema:
-        allOf:
-          - $ref: "../../../base/identificacao/CNPJ.yaml"
+        type: "string"
+        title: '' # @documentacao
+        pattern: "^[0-9A-Z]{14}$"
+        description: '' # @documentacao
     - name: "locationPresente"
       in: "query"
       schema:
@@ -28,19 +32,26 @@ get:
       in: "query"
       schema:
         type: "string"
+        title: '' # @documentacao
+        description: '' # @documentacao
     - name: "loteCobVId"
       in: "query"
       schema:
         type: "integer"
         format: "int32"
+        title: '' # @documentacao
+        description: '' # @documentacao
     - $ref: "../../../comum/paginacao/parameters/paginaAtual.yaml"
     - $ref: "../../../comum/paginacao/parameters/itensPorPagina.yaml"
   tags:
     - "CobV"
+  summary: '' # @documentacao
   security:
     - OAuth2: [cobv.read]
+  description: '' # @documentacao
   responses:
     "200":
+      description: '' # @documentacao
       content:
         "application/json":
           schema:

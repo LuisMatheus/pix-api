@@ -14,10 +14,13 @@ get:
     - $ref: "../../../comum/paginacao/parameters/itensPorPagina.yaml"
   tags:
     - "Webhook"
+  summary: '' # @documentacao
   security:
     - OAuth2: [webhook.read]
+  description: '' # @documentacao
   responses:
     "200":
+      description: '' # @documentacao
       content:
         "application/json":
           schema:

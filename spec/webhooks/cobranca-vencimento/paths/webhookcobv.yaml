@@ -1,14 +1,17 @@
 put:
   tags:
     - WebhookCobV
+  summary: '' # @documentacao
+  description: '' # @documentacao
   security:
     - OAuth2: [webhookcobv.write]
   requestBody:
     $ref: "../requestBodies/WebhookCobVConfigBody.yaml"
   responses:
     "200":
-      {}
+      description: '' # @documentacao
     "400":
+      description: '' # @documentacao
       content:
         application/problem+json:
           schema:
@@ -20,22 +23,26 @@ put:
     "503":
       $ref: "../../../comum/erros/responses/ServicoIndisponivel.yaml"
   callbacks:
-    cobr:
+    cobv:
       "{$request.body#/webhookUrl}/cobv":
         post:
+          description: '' # @documentacao
           security: []
           requestBody:
             $ref: "../requestBodies/WebhookCobVBody.yaml"
           responses:
             "200":
-              {}
+              description: '' # @documentacao
 get:
   tags:
     - WebhookCobV
+  summary: '' # @documentacao
+  description: '' # @documentacao
   security:
     - OAuth2: [webhookcobv.read]
   responses:
     "200":
+      description: '' # @documentacao
       content:
         "application/json":
           schema:
@@ -49,11 +56,13 @@ get:
 delete:
   tags:
     - WebhookCobV
+  summary: '' # @documentacao
+  description: '' # @documentacao
   security:
     - OAuth2: [webhookcobv.write]
   responses:
     "204":
-      {}
+      description: '' # @documentacao
     "403":
       $ref: "../../../comum/erros/responses/AcessoNegado.yaml"
     "404":

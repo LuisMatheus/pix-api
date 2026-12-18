@@ -1,8 +1,11 @@
 type: "object"
+title: '' # @documentacao
 required: ["atualizacao"]
 properties:
   atualizacao:
     type: "array"
+    title: '' # @documentacao
+    description: '' # @documentacao
     items:
       type: "object"
       required: ["status", "data"]
@@ -13,12 +16,15 @@ properties:
           $ref: "../atributos/herdados/CobRAtualizacao.atualizacao.data.yaml"
   encerramento:
     type: "object"
+    title: '' # @documentacao
     oneOf:
       - type: "object"
         properties:
           cancelamento:
             type: "object"
+            title: '' # @documentacao
             required: ["solicitante", "codigo", "descricao"]
+            description: '' # @documentacao
             properties:
               solicitante:
                 $ref: "../atributos/enums/CobRAtualizacao.encerramento.cancelamento.solicitante.yaml"
@@ -30,9 +36,37 @@ properties:
         properties:
           rejeicao:
             type: "object"
+            title: '' # @documentacao
             required: ["codigo", "descricao"]
+            description: '' # @documentacao
             properties:
               codigo:
-                $ref: "../atributos/enums/CobRAtualizacao.encerramento.rejeicao.codigo.yaml"
+                type: "string"
+                title: '' # @documentacao
+                description: '' # @documentacao
+                maxLength: 4
+                enum:
+                  - AB10
+                  - AC05
+                  - AC06
+                  - AM02
+                  - AM09
+                  - CRNC
+                  - DENC
+                  - DS27
+                  - DTED
+                  - DTNT
+                  - FBRD
+                  - FCD2
+                  - GRER
+                  - IRNT
+                  - MIDI
+                  - MSUC
+                  - NIEC
+                  - NIPA
+                  - NITX
+                  - QUNT
+                  - RC09
+                  - UDEI
               descricao:
                 $ref: "../atributos/locais/CobRAtualizacao.encerramento.rejeicao.descricao.yaml"

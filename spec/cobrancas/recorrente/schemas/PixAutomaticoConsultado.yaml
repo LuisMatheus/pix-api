@@ -1,4 +1,5 @@
 type: "object"
+title: '' # @documentacao
 allOf:
   - $ref: "PixAutomatico.yaml"
   - type: "object"
@@ -8,4 +9,6 @@ allOf:
   - type: "object"
     properties:
       txid:
-        $ref: "../../../base/identificacao/TxId.yaml"
+        allOf:
+          - $ref: "../../../base/identificacao/TxId.yaml"
+          - pattern: "[a-zA-Z0-9]{26,35}"

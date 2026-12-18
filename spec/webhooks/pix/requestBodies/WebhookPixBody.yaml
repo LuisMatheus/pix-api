@@ -1,3 +1,4 @@
+description: '' # @documentacao
 required: true
 content:
   "application/json":
@@ -9,5 +10,7 @@ content:
             allOf:
               - $ref: "../../../pix-recebidos/schemas/PixConsultado.yaml"
           example:
-            - x-pix-exemplo: pixWebhook1
-            - x-pix-exemplo: pixWebhook2
+            - allOf:
+                - $ref: "#/components/examples/pixWebhook1/value"
+            - allOf:
+                - $ref: "#/components/examples/pixWebhook2/value"

@@ -1,11 +1,13 @@
 type: "object"
+title: '' # @documentacao
 required: ["parametros", "cobs"]
 properties:
   parametros:
     $ref: "../../comum/schemas/ParametrosConsultaCob.yaml"
   cobs:
     type: "array"
+    title: '' # @documentacao
     items:
       allOf:
         - $ref: "CobVCompleta.yaml"
-        - required: ["status", "txid"]
+        - required: ["status", "txid", "idCob"]

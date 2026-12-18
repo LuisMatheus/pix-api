@@ -10,7 +10,8 @@ value:
     original: "106.07"
   tributo:
     documentoFiscal:
-      chaveDeAcesso: "asmfaskfajkfaskfjaskfjk2124124124dwwg8"
+      chaveDeAcesso: "asmfaskfajkfaskfjaskfjk2124124124dwwg8sgsdgsdg"
+      origem: "API_PIX"
     cbs:
       informado:
         valor: "3.71"

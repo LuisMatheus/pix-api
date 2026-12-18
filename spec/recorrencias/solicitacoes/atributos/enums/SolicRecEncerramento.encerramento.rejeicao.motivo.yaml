@@ -1,3 +1,5 @@
 type: "string"
+title: '' # @documentacao
+description: '' # @documentacao
 enum:
   - "DADOS_BANCARIOS_INVALIDOS"

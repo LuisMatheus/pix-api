@@ -35,7 +35,7 @@ Para localizar outros comandos do projeto, veja o [guia dos scripts](../scripts/
 
 ## Testes unitários
 
-O Redocly valida os exemplos de `requestBodies` e `responses` contra os respectivos schemas. A suíte também verifica os corpos montados a partir de exemplos de propriedades ou de dados de cobrança usados em callbacks. A saída informa o caminho do exemplo e marca divergências como `TODO`. Os sete exemplos compostos de consulta e o callback de Pix têm verificações específicas que reprovam a suíte se houver divergência. A suíte também verifica CPF, identificador Pix, valor e paginação. A expressão de CPF com barras delimitadoras permanece registrada como `TODO`.
+O Redocly valida os exemplos de `requestBodies` e `responses` contra os respectivos schemas. A suíte também verifica os corpos montados a partir de exemplos de propriedades ou de dados de cobrança usados em callbacks. A saída informa o caminho do exemplo e marca divergências como `TODO`. A suíte confere as referências dos sete exemplos de consulta e do callback de Pix, além de CPF, identificador Pix, valor e paginação. Entre as pendências oficiais da 2.11.0 estão a expressão de CPF com barras delimitadoras e exemplos com divergências de paginação ou comprimento do `endToEndId`.
 
 Para reprovar a execução quando um exemplo divergir do schema, ative o modo estrito.
 

@@ -3,17 +3,13 @@ value:
   loc:
     id: 789
   devedor:
-    logradouro: "Alameda Souza, Numero 80, Bairro Braz"
-    cidade: "Recife"
-    uf: "PE"
-    cep: "70011750"
-    cpf: "12345678909"
-    nome: "Francisco da Silva"
+    cnpj: "56989000019533"
+    nome: "Empresa de Alimentos SA"
   valor:
     original: "123.45"
   tributo:
     documentoFiscal:
-      chaveDeAcesso: "lddlg2glkkl620fs9908093235"
+      chaveDeAcesso: "lddlg2glkkl620fs9908093235kasjfh123981298djhj"
     cbs:
       informado:
         valor: "4.32"

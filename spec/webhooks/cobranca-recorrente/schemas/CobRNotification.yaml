@@ -1,5 +1,7 @@
 type: "object"
+title: '' # @documentacao
 required: ["idRec", "txid", "status", "atualizacao"]
+description: '' # @documentacao
 allOf:
   - type: "object"
     properties:
@@ -16,7 +18,9 @@ allOf:
     properties:
       valor:
         type: "object"
+        title: '' # @documentacao
         required: ["original"]
+        description: '' # @documentacao
         properties:
           original:
             $ref: "../../../base/valores/ValorOriginalCobranca.yaml"
@@ -24,11 +28,12 @@ allOf:
     properties:
       tributo:
         $ref: "../../../tributos/schemas/TributoCompleto.yaml"
-  - $ref: "../../../tributos/schemas/ValorLiquidoEstimado.yaml"
+  - $ref: "../../../cobrancas/recorrente/schemas/ValorLiquidoEstimadoCobR.yaml"
   - type: "object"
     properties:
       pix:
         type: "array"
+        title: '' # @documentacao
         items:
           allOf:
             - $ref: "../../../cobrancas/recorrente/schemas/PixAutomaticoConsultado.yaml"

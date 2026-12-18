@@ -9,21 +9,22 @@ value:
     original: "50.33"
   tributo:
     documentoFiscal:
-      chaveDeAcesso: "kjsyriedcncfgfkdks7shs62j39sd83"
+      chaveDeAcesso: "hdfhkjsyriedcncfgfkdks7shs62j39sd832523523523"
+      origem: "API_PIX"
     cbs:
       informado:
         valor: "1.76"
         data: "2024-05-20T14:47:29.470Z"
       corrigido:
         valor: "1.80"
-        data: "2024-06-20T09:00:00.000Z"
+        data: "2024-05-20T14:50:00.000Z"
     ibs:
       informado:
         valor: "3.52"
         data: "2024-05-20T14:47:29.470Z"
       corrigido:
         valor: "3.60"
-        data: "2024-06-20T09:00:00.000Z"
+        data: "2024-05-20T14:50:00.000Z"
   valorLiquidoEstimado: "44.93"
   status: ATIVA
   politicaRetentativa: PERMITE_3R_7D

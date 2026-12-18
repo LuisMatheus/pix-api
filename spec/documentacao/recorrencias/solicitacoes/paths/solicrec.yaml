@@ -1,7 +1,7 @@
-"#/post":
-  summary: Criar solicitação de confirmação de recorrência.
-  description: Criar solicitação de confirmação de recorrência.
 "#/post/responses/201":
-  description: Solicitação de recorrência criada
+  description: "Solicitação de recorrência criada"
 "#/post/responses/400":
-  description: Requisição com formato inválido.
+  description: "Requisição com formato inválido."
+"#/post":
+  summary: "Criar solicitação de confirmação de recorrência."
+  description: "Criar solicitação de confirmação de recorrência."

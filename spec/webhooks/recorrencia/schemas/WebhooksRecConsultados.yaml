@@ -1,10 +1,12 @@
 type: "object"
+title: '' # @documentacao
 required: ["webhooksrec"]
 properties:
   parametros:
     $ref: "../../comum/schemas/ParametrosConsultaWebhooks.yaml"
   webhooksrec:
     type: "array"
+    title: '' # @documentacao
     items:
       allOf:
         - $ref: "WebhookRecCompleto.yaml"

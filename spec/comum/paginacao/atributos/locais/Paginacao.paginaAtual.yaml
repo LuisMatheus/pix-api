@@ -1,2 +1,4 @@
 type: "integer"
+title: '' # @documentacao
+description: '' # @documentacao
 minimum: 0

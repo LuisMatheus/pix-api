@@ -4,6 +4,7 @@ parameters:
     required: true
     schema:
       type: "string"
+      title: '' # @documentacao
 get:
   tags:
     - "Rec"
@@ -12,12 +13,16 @@ get:
       in: "query"
       required: false
       schema:
-        allOf:
-          - $ref: "../../base/identificacao/TxId.yaml"
+        type: "string"
+        title: '' # @documentacao
+        pattern: "[a-zA-Z0-9]{26,35}"
+  summary: '' # @documentacao
   security:
     - OAuth2: [rec.read]
+  description: '' # @documentacao
   responses:
     "200":
+      description: '' # @documentacao
       content:
         "application/json":
           schema:
@@ -44,12 +49,15 @@ get:
 patch:
   tags:
     - "Rec"
+  summary: '' # @documentacao
   security:
     - OAuth2: [rec.write]
+  description: '' # @documentacao
   requestBody:
     $ref: "../requestBodies/RecBodyRevisada.yaml"
   responses:
     "200":
+      description: '' # @documentacao
       content:
         "application/json":
           schema:
@@ -58,6 +66,7 @@ patch:
             retorno1:
               $ref: "../examples/recResponse1.yaml"
     "400":
+      description: '' # @documentacao
       content:
         application/problem+json:
           schema:

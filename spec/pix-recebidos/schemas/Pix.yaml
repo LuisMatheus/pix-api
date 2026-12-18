@@ -1,4 +1,5 @@
 type: "object"
+title: '' # @documentacao
 required: ["endToEndId", "valor", "horario"]
 properties:
   endToEndId:
@@ -11,6 +12,8 @@ properties:
     $ref: "../atributos/herdados/ValorPix.yaml"
   componentesValor:
     type: "object"
+    title: '' # @documentacao
+    description: '' # @documentacao
     anyOf:
       - $ref: "PixValorOriginal.yaml"
       - $ref: "PixValorSaque.yaml"
@@ -27,6 +30,7 @@ properties:
     $ref: "../atributos/locais/InformacaoPagadorPix.yaml"
   devolucoes:
     type: "array"
+    title: '' # @documentacao
     items:
       $ref: "../devolucoes/schemas/Devolucao.yaml"
   tributo:

@@ -1,4 +1,4 @@
-title: Natureza da Devolução Solicitada
+title: "Natureza da Devolução Solicitada"
 description: |
   Indica qual é a natureza da devolução solicitada. Uma solicitação de devolução pelo usuário recebedor pode ser relacionada a um Pix
    comum (com código: `MD06` da pacs.004), ou a um Pix de Saque ou Troco (com códigos possíveis: `MD06` e `SL02` da pacs.004). Na ausência 

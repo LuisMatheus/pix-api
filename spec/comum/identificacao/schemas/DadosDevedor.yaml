@@ -1,6 +1,7 @@
 type: "object"
 properties:
   devedor:
+    description: '' # @documentacao
     oneOf:
       - $ref: "PessoaFisica.yaml"
       - $ref: "PessoaJuridica.yaml"

@@ -1,7 +1,7 @@
 openapi: 3.0.0
 info:
   title: API Pix
-  version: "2.11.0-rc1"
+  version: "2.11.0"
   license:
     name: Apache 2.0
     url: http://www.apache.org/licenses/LICENSE-2.0
@@ -152,6 +152,7 @@ paths:
     $ref: "recorrencias/solicitacoes/paths/solicrec.yaml"
   "/solicrec/{idSolicRec}":
     $ref: "recorrencias/solicitacoes/paths/solicrec-idSolicRec.yaml"
+
   "/cobr/{txid}":
     $ref: "cobrancas/recorrente/paths/cobr-txid.yaml"
   "/cobr":
@@ -425,8 +426,6 @@ components:
     WebhookCobVBody:
       $ref: "webhooks/cobranca-vencimento/requestBodies/WebhookCobVBody.yaml"
   schemas:
-    ValorDecimal:
-      $ref: "base/valores/ValorDecimal.yaml"
     TxId:
       $ref: "base/identificacao/TxId.yaml"
     EndToEndId:
@@ -445,34 +444,16 @@ components:
       $ref: "base/locations/PayloadLocationRecId.yaml"
     Revisao:
       $ref: "base/identificacao/Revisao.yaml"
-    ChavePix:
-      $ref: "base/identificacao/ChavePix.yaml"
-    ChavePixCobranca:
-      $ref: "base/identificacao/ChavePixCobranca.yaml"
-    CodigoMunicipio:
-      $ref: "base/identificacao/CodigoMunicipio.yaml"
-    EmailUsuario:
-      $ref: "base/identificacao/EmailUsuario.yaml"
-    IspbParticipante:
-      $ref: "base/bancario/IspbParticipante.yaml"
-    NomeUsuario:
-      $ref: "base/identificacao/NomeUsuario.yaml"
     PessoaFisica:
       $ref: "comum/identificacao/schemas/PessoaFisica.yaml"
     PessoaJuridica:
       $ref: "comum/identificacao/schemas/PessoaJuridica.yaml"
-    NomeUsuarioRecorrencia:
-      $ref: "recorrencias/atributos/locais/NomeUsuarioRecorrencia.yaml"
     PessoaFisicaRecorrencia:
       $ref: "recorrencias/schemas/PessoaFisicaRecorrencia.yaml"
     PessoaJuridicaRecorrencia:
       $ref: "recorrencias/schemas/PessoaJuridicaRecorrencia.yaml"
-    IdentificadorCPF:
-      $ref: "base/identificacao/CPF.yaml"
     CPF:
       $ref: "comum/identificacao/schemas/CPF.yaml"
-    IdentificadorCNPJ:
-      $ref: "base/identificacao/CNPJ.yaml"
     CNPJ:
       $ref: "comum/identificacao/schemas/CNPJ.yaml"
     DadosComplementaresPessoa:
@@ -525,12 +506,7 @@ components:
       $ref: "cobrancas/comum/schemas/CobCriacao.yaml"
     CobVValor:
       $ref: "cobrancas/vencimento/schemas/CobVValor.yaml"
-    ModalidadeAlteracao:
-      $ref: "cobrancas/imediata/atributos/locais/ModalidadeAlteracao.yaml"
-    ModalidadeAlteracaoSaque:
-      $ref: "cobrancas/imediata/atributos/locais/ModalidadeAlteracaoSaque.yaml"
-    ModalidadeAlteracaoTroco:
-      $ref: "cobrancas/imediata/atributos/locais/ModalidadeAlteracaoTroco.yaml"
+
     CobValor:
       $ref: "cobrancas/imediata/schemas/CobValor.yaml"
     CobPayloadValor:
@@ -565,10 +541,6 @@ components:
       $ref: "recorrencias/schemas/RecEncerramento.yaml"
     RecId:
       $ref: "base/identificacao/RecId.yaml"
-    Convenio:
-      $ref: "recorrencias/atributos/locais/Convenio.yaml"
-    DataInicialRecorrencia:
-      $ref: "recorrencias/atributos/herdados/DataInicialRecorrencia.yaml"
     RecBase:
       $ref: "recorrencias/schemas/RecBase.yaml"
     SolicRecId:
@@ -587,8 +559,6 @@ components:
       $ref: "recorrencias/solicitacoes/schemas/SolicRecRevisada.yaml"
     SolicRecCompleta:
       $ref: "recorrencias/solicitacoes/schemas/SolicRecCompleta.yaml"
-    DocumentoFiscal:
-      $ref: "tributos/schemas/DocumentoFiscal.yaml"
     TributoCompleto:
       $ref: "tributos/schemas/TributoCompleto.yaml"
     TributoCompletoPix:
@@ -613,8 +583,16 @@ components:
       $ref: "tributos/schemas/ValorTributoDetalheCompleto.yaml"
     ValorTributoDetalheSolicitado:
       $ref: "tributos/schemas/ValorTributoDetalheSolicitado.yaml"
-    ValorLiquidoEstimado:
-      $ref: "tributos/schemas/ValorLiquidoEstimado.yaml"
+    ValorLiquidoEstimadoCob:
+      $ref: "cobrancas/imediata/schemas/ValorLiquidoEstimadoCob.yaml"
+    ValorLiquidoEstimadoCobV:
+      $ref: "cobrancas/vencimento/schemas/ValorLiquidoEstimadoCobV.yaml"
+    ValorLiquidoEstimadoPayloadCob:
+      $ref: "cobrancas/imediata/payload/schemas/ValorLiquidoEstimadoPayloadCob.yaml"
+    ValorLiquidoEstimadoPayloadCobV:
+      $ref: "cobrancas/vencimento/payload/schemas/ValorLiquidoEstimadoPayloadCobV.yaml"
+    ValorLiquidoEstimadoCobR:
+      $ref: "cobrancas/recorrente/schemas/ValorLiquidoEstimadoCobR.yaml"
     CobRGerada:
       $ref: "cobrancas/recorrente/schemas/CobRGerada.yaml"
     CobRCompleta:
@@ -675,10 +653,6 @@ components:
       $ref: "cobrancas/vencimento/payload/schemas/CobVPayload.yaml"
     CobPayload:
       $ref: "cobrancas/imediata/payload/schemas/CobPayload.yaml"
-    LocalizacaoPayloadCobranca:
-      $ref: "locations/cobranca/atributos/herdados/LocalizacaoPayloadCobranca.yaml"
-    LocalizacaoPayload:
-      $ref: "base/locations/LocalizacaoPayload.yaml"
     PayloadLocation:
       $ref: "locations/cobranca/schemas/PayloadLocation.yaml"
     PayloadLocationSolicitada:
@@ -709,20 +683,12 @@ components:
       $ref: "cobrancas/recorrente/schemas/CobsRConsultadas.yaml"
     RecsConsultadas:
       $ref: "recorrencias/schemas/RecsConsultadas.yaml"
-    HorarioProcessamentoPix:
-      $ref: "pix-recebidos/atributos/herdados/HorarioProcessamentoPix.yaml"
     Pix:
       $ref: "pix-recebidos/schemas/Pix.yaml"
     PixAutomatico:
       $ref: "cobrancas/recorrente/schemas/PixAutomatico.yaml"
     PixValorOriginal:
       $ref: "pix-recebidos/schemas/PixValorOriginal.yaml"
-    ModalidadeAgenteSaque:
-      $ref: "base/enums/ModalidadeAgenteSaque.yaml"
-    ModalidadeAgenteTroco:
-      $ref: "base/enums/ModalidadeAgenteTroco.yaml"
-    PrestadorDoServicoDeSaque:
-      $ref: "base/bancario/PrestadorDoServicoDeSaque.yaml"
     PixValorSaque:
       $ref: "pix-recebidos/schemas/PixValorSaque.yaml"
     PixValorTroco:
@@ -735,10 +701,6 @@ components:
       $ref: "pix-recebidos/schemas/PixValorDesconto.yaml"
     PixValorAbatimento:
       $ref: "pix-recebidos/schemas/PixValorAbatimento.yaml"
-    HorarioDevolucao:
-      $ref: "pix-recebidos/devolucoes/schemas/HorarioDevolucao.yaml"
-    RtrId:
-      $ref: "base/identificacao/RtrId.yaml"
     Devolucao:
       $ref: "pix-recebidos/devolucoes/schemas/Devolucao.yaml"
     DevolucaoPixAutomatico:
@@ -773,14 +735,6 @@ components:
       $ref: "comum/erros/schemas/Violacao.yaml"
     Problema:
       $ref: "comum/erros/schemas/Problema.yaml"
-    Data:
-      $ref: "base/datas/Data.yaml"
-    DataCriacao:
-      $ref: "base/datas/DataCriacao.yaml"
-    DataHora:
-      $ref: "base/datas/DataHora.yaml"
-    DataHoraCriacao:
-      $ref: "base/datas/DataHoraCriacao.yaml"
     Inicio:
       $ref: "base/consulta/Inicio.yaml"
     Fim:

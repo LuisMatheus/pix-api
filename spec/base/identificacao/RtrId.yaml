@@ -1,4 +1,6 @@
 type: "string"
+title: '' # @documentacao
+description: '' # @documentacao
 example: "D12345678202009091000abcde123456"
 pattern: "[a-zA-Z0-9]{32}"
 minLength: 32

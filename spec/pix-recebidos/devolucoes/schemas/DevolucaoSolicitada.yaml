@@ -6,4 +6,7 @@ properties:
   natureza:
     $ref: "../atributos/enums/DevolucaoSolicitadaNatureza.yaml"
   descricao:
-    $ref: "../atributos/locais/DescricaoDevolucao.yaml"
+    type: "string"
+    title: '' # @documentacao
+    description: '' # @documentacao
+    maxLength: 140

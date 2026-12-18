@@ -1,4 +1,5 @@
 type: "string"
+title: '' # @documentacao
 enum:
   - "JORNADA_2"
   - "JORNADA_3"

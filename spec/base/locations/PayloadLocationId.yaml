@@ -1,3 +1,5 @@
 type: "integer"
 format: "int64"
+title: '' # @documentacao
+description: '' # @documentacao
 readOnly: true

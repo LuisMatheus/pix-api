@@ -1,4 +1,6 @@
 type: "object"
+title: '' # @documentacao
+description: '' # @documentacao
 properties:
   inicio:
     $ref: "../atributos/herdados/InicioConsultaWebhooks.yaml"

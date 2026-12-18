@@ -1,12 +1,18 @@
-title: Histórico de Atualização da Cobrança Recorrente
 "#/properties/atualizacao":
-  title: Histórico de Status
-  description: Histórico das mudanças de status das cobranças recorrentes.
-"#/properties/encerramento":
-  title: Detalhamento do encerramento da cobrança.
+  title: "Histórico de Status"
+  description: "Histórico das mudanças de status das cobranças recorrentes."
 "#/properties/encerramento/oneOf/0/properties/cancelamento":
-  title: Informações sobre o cancelamento da cobrança
-  description: Informações sobre o cancelamento da cobrança
+  title: "Informações sobre o cancelamento da cobrança"
+  description: "Informações sobre o cancelamento da cobrança"
+"#/properties/encerramento/oneOf/1/properties/rejeicao/properties/codigo":
+  title: "Código da rejeição"
+  description: |
+    Código da rejeição. Corresponde ao código de rejeição presente no catálogo de mensagens. 
+  
+    Os códigos: `AB10`, `AC06`, `AM02`, `DS27`, `DTNT`, `FBRD`, `IRNT`, `NIEC`, `NIPA`, `QUNT` e `RC09` estão em desuso.
 "#/properties/encerramento/oneOf/1/properties/rejeicao":
-  title: Informações sobre a rejeição da cobrança
-  description: Informações sobre a rejeição da cobrança
+  title: "Informações sobre a rejeição da cobrança"
+  description: "Informações sobre a rejeição da cobrança"
+"#/properties/encerramento":
+  title: "Detalhamento do encerramento da cobrança."
+title: "Histórico de Atualização da Cobrança Recorrente"

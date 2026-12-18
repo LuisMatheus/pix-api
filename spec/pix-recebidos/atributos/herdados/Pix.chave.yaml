@@ -1,2 +1,4 @@
-allOf:
-  - $ref: "../../../base/identificacao/ChavePix.yaml"
+type: "string"
+title: '' # @documentacao
+description: '' # @documentacao
+maxLength: 77

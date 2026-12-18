@@ -1,6 +1,8 @@
 type: "object"
+required: ["logradouro", "cidade", "uf", "cep"]
 properties:
   recebedor:
+    description: '' # @documentacao
     oneOf:
       - $ref: "PessoaFisica.yaml"
       - type: "object"

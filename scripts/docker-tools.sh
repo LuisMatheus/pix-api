@@ -83,6 +83,7 @@ docker run --rm "$@" \
         tools_dir=$(mktemp -d /tmp/pix-api-tools.XXXXXX)
         cd "$tools_dir"
         cp /input/package.json /input/package-lock.json /input/redocly*.yaml .
+        cp /input/.redocly.lint-ignore.yaml .
         cp -R /input/scripts /input/tests .
         ln -s /input/spec spec
         npm ci --ignore-scripts --no-audit --no-fund >&2

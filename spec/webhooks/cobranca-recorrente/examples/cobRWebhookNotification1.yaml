@@ -8,7 +8,7 @@ value:
       - status: ATIVA
         data: '2024-08-20T12:34:21.300Z'
       tentativas:
-      - dataLiquidacao: '2024-20-08'
+      - dataLiquidacao: '2024-08-20'
         tipo: AGND
         status: SOLICITADA
         endToEndId: E12345678202406201221abcdef12345
@@ -16,7 +16,8 @@ value:
          original: "100.00"
       tributo:
         documentoFiscal:
-          chaveDeAcesso: "lkkajfakfjkasjfaks8678126487126878"
+          chaveDeAcesso: "lkkajfakfjkasjfaks8678126487126878kjsldkjskldgj"
+          origem: "API_PIX"
         cbs:
           informado:
             valor: "2.94"

@@ -1,10 +1,14 @@
 type: "object"
+title: '' # @documentacao
+description: '' # @documentacao
 required: ["txid", "calendario", "revisao", "status", "valor", "chave"]
 allOf:
   - type: "object"
     properties:
       calendario:
         required: ["expiracao"]
+        title: '' # @documentacao
+        description: '' # @documentacao
         allOf:
           - $ref: "../../comum/schemas/CobCriacao.yaml"
           - $ref: "CobExpiracao.yaml"
@@ -15,6 +19,7 @@ allOf:
   - type: "object"
     properties:
       devedor:
+        description: '' # @documentacao
         oneOf:
           - $ref: "../../../comum/identificacao/schemas/PessoaFisica.yaml"
           - $ref: "../../../comum/identificacao/schemas/PessoaJuridica.yaml"
@@ -44,4 +49,4 @@ allOf:
       tributo:
         allOf:
           - $ref: "../../../tributos/schemas/TributoInformadoCompleto.yaml"
-  - $ref: "../../../tributos/schemas/ValorLiquidoEstimado.yaml"
+  - $ref: "ValorLiquidoEstimadoCob.yaml"

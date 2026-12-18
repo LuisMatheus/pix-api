@@ -1,14 +1,17 @@
 put:
   tags:
     - WebhookRec
+  summary: '' # @documentacao
+  description: '' # @documentacao
   security:
     - OAuth2: [webhookrec.write]
   requestBody:
     $ref: "../requestBodies/WebhookRecConfigBody.yaml"
   responses:
     "200":
-      {}
+      description: '' # @documentacao
     "400":
+      description: '' # @documentacao
       content:
         application/problem+json:
           schema:
@@ -26,19 +29,23 @@ put:
     rec:
       "{$request.body#/webhookUrl}/rec":
         post:
+          description: '' # @documentacao
           security: []
           requestBody:
             $ref: "../requestBodies/WebhookRecBody.yaml"
           responses:
             "200":
-              {}
+              description: '' # @documentacao
 get:
   tags:
     - WebhookRec
+  summary: '' # @documentacao
+  description: '' # @documentacao
   security:
     - OAuth2: [webhookrec.read]
   responses:
     "200":
+      description: '' # @documentacao
       content:
         "application/json":
           schema:
@@ -55,11 +62,13 @@ get:
 delete:
   tags:
     - WebhookRec
+  summary: '' # @documentacao
+  description: '' # @documentacao
   security:
     - OAuth2: [webhookrec.write]
   responses:
     "204":
-      {}
+      description: '' # @documentacao
     "403":
       $ref: "../../../comum/erros/responses/AcessoNegado.yaml"
     "404":

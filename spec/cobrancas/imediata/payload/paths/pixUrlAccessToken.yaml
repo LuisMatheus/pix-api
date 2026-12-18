@@ -10,14 +10,16 @@ get:
   servers:
     - url: https://{fdqnPSPRecebedor}/{endpointOpcional}
       variables:
-        endpointOpcional:
-          default: ''
         fdqnPSPRecebedor:
           default: example.com
+          description: '' # @documentacao
+  summary: '' # @documentacao
+  description: '' # @documentacao
 
   security: []
   responses:
     "200":
+      description: '' # @documentacao
 
       content:
         "application/jose":
@@ -29,6 +31,7 @@ get:
             retorno2:
               $ref: "../../../vencimento/payload/examples/cobPayload4.yaml"
     "400":
+      description: '' # @documentacao
       content:
         application/problem+json:
           schema:

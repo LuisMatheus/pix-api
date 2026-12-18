@@ -1,7 +1,10 @@
 type: "object"
+title: '' # @documentacao
 properties:
   tentativas:
     type: "array"
+    title: '' # @documentacao
+    description: '' # @documentacao
     items:
       type: "object"
       required: ["dataLiquidacao", "tipo", "endToEndId", "status","atualizacao"]
@@ -16,6 +19,8 @@ properties:
           $ref: "../../../base/identificacao/EndToEndId.yaml"
         atualizacao:
           type: "array"
+          title: '' # @documentacao
+          description: '' # @documentacao
           items:
             type: "object"
             required: ["status", "data"]
@@ -26,7 +31,9 @@ properties:
                 $ref: "../atributos/herdados/CobRTentativas.tentativas.atualizacao.data.yaml"
         rejeicao:
           type: "object"
+          title: '' # @documentacao
           required: ["codigo", "descricao"]
+          description: '' # @documentacao
           properties:
             codigo:
               $ref: "../atributos/enums/CobRTentativas.tentativas.rejeicao.codigo.yaml"

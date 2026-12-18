@@ -1,10 +1,10 @@
-title: Recorrência Base
-description: Atributos de Configuração de Recorrência
-"#/properties/vinculo":
-  title: Descrição do Objeto da Recorrência
-  description: Informações sobre o objeto da recorrência.
 "#/properties/vinculo/properties/devedor":
-  description: O objeto devedor organiza as informações sobre o devedor da recorrência.
+  description: "O objeto devedor organiza as informações sobre o devedor da recorrência."
+"#/properties/vinculo":
+  title: "Descrição do Objeto da Recorrência"
+  description: "Informações sobre o objeto da recorrência."
 "#/properties/calendario":
-  title: Informações sobre calendário da recorrência
-  description: Informações sobre calendário da recorrência
+  title: "Informações sobre calendário da recorrência"
+  description: "Informações sobre calendário da recorrência"
+title: "Recorrência Base"
+description: "Atributos de Configuração de Recorrência"

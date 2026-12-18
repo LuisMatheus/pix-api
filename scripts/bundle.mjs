@@ -32,6 +32,10 @@ function specFile(root, source, ref) {
   return target;
 }
 
+function isDocumentationSlot(node) {
+  return isScalar(node) && node.value === '' && node.comment?.trim() === '@documentacao';
+}
+
 function documentationFields(pairs, definition, entry) {
   const fields = {};
   for (const { key, value } of pairs) {
@@ -39,7 +43,9 @@ function documentationFields(pairs, definition, entry) {
     if (!['title', 'summary', 'description'].includes(name)) {
       throw new Error(`${entry}: campo não permitido na documentação: ${name}.`);
     }
-    if (definition.has(name)) throw new Error(`${entry}: ${name} também consta na definição.`);
+    if (definition.has(name) && !isDocumentationSlot(definition.get(name, true))) {
+      throw new Error(`${entry}: ${name} também consta na definição.`);
+    }
     if (!isScalar(value) || typeof value.value !== 'string') throw new Error(`${entry}: ${name} precisa ser texto.`);
     fields[name] = value.value;
   }
@@ -51,7 +57,8 @@ function documentedModules(root) {
   const docs = resolve(root, 'documentacao');
   for (const path of globSync('**/*.yaml', { cwd: docs }).sort()) {
     const file = resolve(docs, path);
-    const { contents } = readYaml(file).document;
+    const mirror = readYaml(file);
+    const { contents } = mirror.document;
     if (!isMap(contents)) throw new Error(`${file}: esperado um mapa de documentação.`);
     const target = resolve(root, path);
     if (!statSync(target, { throwIfNoEntry: false })?.isFile()) throw new Error(`${file}: definição inexistente: ${target}.`);
@@ -84,7 +91,17 @@ function documentedModules(root) {
         throw new Error(`${entry}: esperado um objeto da definição fora de exemplos e sem $ref.`);
       }
       const fields = documentationFields(pairs, definition, entry);
-      edits.push(documentationEdit(source.text, definition, fields));
+      for (const pair of pairs) {
+        const name = pair.key.value;
+        const slot = definition.items.find(item => item.key?.value === name && isDocumentationSlot(item.value));
+        if (!slot) continue;
+        const start = slot.key.range[0];
+        const width = start - lineStart(source.text, start);
+        const replacement = reindent(mirror.text, pair.key.range[0], pair.value.range[2], width);
+        edits.push({ start, end: afterLine(source.text, slot.value.range[1]), replacement });
+        delete fields[name];
+      }
+      if (Object.keys(fields).length) edits.push(documentationEdit(source.text, definition, fields));
     }
     sources.set(target, readYaml(target, replaceRanges(source.text, edits)));
   }
@@ -188,6 +205,13 @@ function indent(text, width) {
   return text.replace(/^(?=[^\r\n])/gm, ' '.repeat(width));
 }
 
+function reindent(text, start, end, width = 0) {
+  const prefix = ' '.repeat(start - lineStart(text, start));
+  const lines = text.slice(start, end).split('\n');
+  const spaces = ' '.repeat(width);
+  return lines.map((line, index) => index && line && line.startsWith(prefix) ? spaces + line.slice(prefix.length) : line).join('\n');
+}
+
 function documentationEdit(text, definition, fields) {
   if (definition.flow) {
     const start = definition.range[0] + 1;
@@ -207,9 +231,7 @@ function readModule({ file, fragment }, source = readYaml(file)) {
   if (!fragment) return source;
 
   const [start, end] = node.range;
-  const prefix = ' '.repeat(start - lineStart(source.text, start));
-  const lines = source.text.slice(start, end).split('\n');
-  const text = lines.map((line, index) => index > 0 && line.startsWith(prefix) ? line.slice(prefix.length) : line).join('\n');
+  const text = reindent(source.text, start, end);
   return { text, document: parseDocument(text) };
 }
 
@@ -293,6 +315,11 @@ export function bundle(root = specRoot) {
       throw new Error(`Referência circular em tipos: ${[...trail, id].map(path => relative(root, path)).join(' → ')}`);
     }
     const { text: fragment, document: node } = readModule(module, documented.get(file));
+    visit(node, {
+      Scalar(_key, scalar) {
+        if (isDocumentationSlot(scalar)) throw new Error(`${file}: campo @documentacao sem texto no YAML de documentação.`);
+      },
+    });
     const refs = referenceEdits(node, pointer, (scalar, pair, map) => {
       if (scalar.value.startsWith('#/')) return;
       const target = moduleTarget(root, file, scalar.value);

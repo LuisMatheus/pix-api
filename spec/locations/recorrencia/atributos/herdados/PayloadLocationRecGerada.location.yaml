@@ -1,3 +1,7 @@
-allOf:
-  - $ref: "../../../../base/locations/LocalizacaoPayload.yaml"
+type: "string"
+title: '' # @documentacao
+description: '' # @documentacao
+maxLength: 77
+format: uri
 example: "pix.example.com/qr/v2/rec/2353c790eefb11eaadc10242ac120002"
+readOnly: true

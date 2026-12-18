@@ -1,12 +1,15 @@
 post:
   tags:
     - "Cob"
+  summary: '' # @documentacao
   security:
     - OAuth2: [cob.write]
+  description: '' # @documentacao
   requestBody:
     $ref: "../requestBodies/CobBody.yaml"
   responses:
     "201":
+      description: '' # @documentacao
       content:
         "application/json":
           schema:
@@ -21,6 +24,7 @@ post:
             retorno4:
               $ref: "../examples/cobResponse7.yaml"
     "400":
+      description: '' # @documentacao
       content:
         application/problem+json:
           schema:
@@ -47,13 +51,17 @@ get:
     - name: "cpf"
       in: "query"
       schema:
-        allOf:
-          - $ref: "../../../base/identificacao/CPF.yaml"
+        type: "string"
+        title: '' # @documentacao
+        pattern: "/^\\d{11}$/"
+        description: '' # @documentacao
     - name: "cnpj"
       in: "query"
       schema:
-        allOf:
-          - $ref: "../../../base/identificacao/CNPJ.yaml"
+        type: "string"
+        title: '' # @documentacao
+        pattern: "^[0-9A-Z]{14}$"
+        description: '' # @documentacao
     - name: "locationPresente"
       in: "query"
       schema:
@@ -62,14 +70,19 @@ get:
       in: "query"
       schema:
         type: "string"
+        title: '' # @documentacao
+        description: '' # @documentacao
     - $ref: "../../../comum/paginacao/parameters/paginaAtual.yaml"
     - $ref: "../../../comum/paginacao/parameters/itensPorPagina.yaml"
   tags:
     - "Cob"
+  summary: '' # @documentacao
   security:
     - OAuth2: [cob.read]
+  description: '' # @documentacao
   responses:
     "200":
+      description: '' # @documentacao
       content:
         "application/json":
           schema:

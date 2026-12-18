@@ -1,4 +1,5 @@
 type: "string"
+title: '' # @documentacao
 enum:
   - "CRIADA"
   - "ENVIADA"

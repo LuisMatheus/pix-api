@@ -3,13 +3,13 @@ value:
   loc:
     id: 7768
   devedor:
-    cpf: "12345678909"
-    nome: "Francisco da Silva"
+    cnpj: "56989000019533"
+    nome: "Empresa de Alimentos SA"
   valor:
     original: "123.45"
   tributo:
     documentoFiscal:
-      chaveDeAcesso: "lkjalkjfspjroij2poij523lk2nflqkef"
+      chaveDeAcesso: "lkjalkjfspjroij2poij523lk2nflqkefsgsgsdww4346f"
     cbs:
       informado:
         valor: "4.50"

@@ -1,4 +1,0 @@
-type: "object"
-properties:
-  valorLiquidoEstimado:
-    $ref: "../atributos/herdados/ValorLiquidoEstimado.valorLiquidoEstimado.yaml"

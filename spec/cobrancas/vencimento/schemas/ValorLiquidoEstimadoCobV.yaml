@@ -1,0 +1,8 @@
+type: "object"
+title: '' # @documentacao
+properties:
+  valorLiquidoEstimado:
+    type: "string"
+    title: '' # @documentacao
+    pattern: "\\d{1,10}\\.\\d{2}"
+    description: '' # @documentacao

@@ -31,21 +31,28 @@ get:
     - name: "cpf"
       in: "query"
       schema:
-        allOf:
-          - $ref: "../../base/identificacao/CPF.yaml"
+        type: "string"
+        title: '' # @documentacao
+        pattern: "/^\\d{11}$/"
+        description: '' # @documentacao
     - name: "cnpj"
       in: "query"
       schema:
-        allOf:
-          - $ref: "../../base/identificacao/CNPJ.yaml"
+        type: "string"
+        title: '' # @documentacao
+        pattern: "^[0-9A-Z]{14}$"
+        description: '' # @documentacao
     - $ref: "../../comum/paginacao/parameters/paginaAtual.yaml"
     - $ref: "../../comum/paginacao/parameters/itensPorPagina.yaml"
   tags:
     - "Pix"
+  summary: '' # @documentacao
   security:
     - OAuth2: [pix.read]
+  description: '' # @documentacao
   responses:
     "200":
+      description: '' # @documentacao
       content:
         "application/json":
           schema:

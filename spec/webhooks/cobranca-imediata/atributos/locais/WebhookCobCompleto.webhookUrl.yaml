@@ -1,3 +1,4 @@
 type: "string"
+title: '' # @documentacao
 format: uri
 example: https://pix.example.com/api/webhookcob/

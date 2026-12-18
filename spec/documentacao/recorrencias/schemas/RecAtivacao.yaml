@@ -1,9 +1,9 @@
-title: Dados relacionados à confirmação da ativação da recorrência.
-"#/properties/ativacao":
-  title: Dados relacionados à confirmação da ativação da recorrência.
-  description: Dados relacionados à confirmação da ativação da recorrência.
-"#/properties/ativacao/properties/dadosJornada":
-  title: Dados de confirmação da jornada e início da recorrência
 "#/properties/ativacao/properties/dadosJornada/oneOf/0":
-  title: Cobrança imediata vinculada à Jornada 3
-  description: Dado de preenchimento obrigatório quando utilizada a Jornada 3. Este campo deve ser removido pelo PSP Recebedor quando a ativação for realizada pelas jornadas 1, 2 ou 4.
+  title: "Cobrança imediata vinculada à Jornada 3"
+  description: "Dado de preenchimento obrigatório quando utilizada a Jornada 3. Este campo deve ser removido pelo PSP Recebedor quando a ativação for realizada pelas jornadas 1, 2 ou 4."
+"#/properties/ativacao/properties/dadosJornada":
+  title: "Dados de confirmação da jornada e início da recorrência"
+"#/properties/ativacao":
+  title: "Dados relacionados à confirmação da ativação da recorrência."
+  description: "Dados relacionados à confirmação da ativação da recorrência."
+title: "Dados relacionados à confirmação da ativação da recorrência."

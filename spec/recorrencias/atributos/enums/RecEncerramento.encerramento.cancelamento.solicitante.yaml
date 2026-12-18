@@ -1,4 +1,5 @@
 type: "string"
+title: '' # @documentacao
 enum:
   - PSP_PAGADOR
   - USUARIO_PAGADOR

@@ -255,7 +255,7 @@ __Violações__ para o endpoint `POST|PUT /cobr/{txid}`:
   - Existe uma CobR com status diferente de REJEITADA e CANCELADA referente ao mesmo `cobr.idRec` com `calendario.dataDeVencimento` no mesmo ciclo.
   - O objeto `cobr.tributo` não respeita o _schema_.
   - O objeto `cobr.tributo` não pode ser preenchido quando o `rec.vinculo.devedor` representar pessoa física.
-  - O somatório dos valores dos tributos é maior que o valor da cobrança, considerando, para cada tributo, o valor da categoria `informado`.
+  - O somatório dos campos `cobr.tributo.cbs.informado.valor` e `cobr.tributo.ibs.informado.valor` não pode ser maior ou igual ao `cobr.valor.original` da cobrança.
 
 __Violações__ para o endpoint `PATCH /cobr/{txid}`:
 
@@ -316,9 +316,10 @@ __Violações__ para os endpoints `PUT|PATCH /cob/{txid}`:
   - O `location` referenciado por `loc.id` inexiste.
   - O `location` referenciado por `loc.id` já está sendo utilizado por outra cobrança.
   - O `location` referenciado por `cob.loc.id` apresenta tipo "cobv" (deveria ser "cob").
+  - O objeto `cob.tributo.documentoFiscal` não respeita o _schema_.
   - O objeto `cob.tributo` não respeita o _schema_.
   - O objeto `cob.tributo` não pode ser preenchido quando `cob.devedor` estiver ausente ou representar pessoa física.
-  - O somatório dos valores dos tributos é maior que o valor da cobrança, considerando, para cada tributo, o valor de `corrigido` quando preenchido e, na sua ausência, o valor de `informado`.
+  - O somatório dos campos `cob.tributo.cbs.informado.valor` e `cob.tributo.ibs.informado.valor` não pode ser maior ou igual ao `cob.valor.original` da cobrança.
 
 __Violações__ específicas para o endpoint `PUT /cob/{txid}`:
   - A cobrança já existe, não está no status ATIVA, e a presente requisição busca alterá-la.
@@ -330,9 +331,10 @@ __Violações__ específicas para o endpoint `PATCH /cob/{txid}`:
   (não faz sentido remover uma cobrança ao mesmo tempo em que se realizam
   alterações que não serão aproveitadas).
   - O campo `cob.status` não respeita o _schema_.
-  - O campo `cob.tributo.cbs.informado` somente pode ser alterado enquanto o campo `cob.tributo.cbs.corrigido` não estiver preenchido.
-  - O campo `cob.tributo.ibs.informado` somente pode ser alterado enquanto o campo `cob.tributo.ibs.corrigido` não estiver preenchido.
-
+  - O campo `cob.tributo.cbs.informado` não pode ser alterado se o campo `cob.tributo.cbs.corrigido` estiver preenchido e não houver modificação dos campos `cob.valor.original` ou `cob.tributo.documentoFiscal`.
+  - O campo `cob.tributo.ibs.informado` não pode ser alterado se o campo `cob.tributo.ibs.corrigido` estiver preenchido e não houver modificação dos campos `cob.valor.original` ou `cob.tributo.documentoFiscal`.
+  - O objeto `cob.tributo.documentoFiscal` não pode ser alterado via API Pix quando o `cob.tributo.documentoFiscal.origem` for `PLATAFORMA_PUBLICA`.
+      
 ### `CobConsultaInvalida`
 
 * __Significado__: os parâmetros de consulta à lista de cobranças para pagamento imediato
@@ -403,9 +405,10 @@ __Violações__ para os endpoints `PUT|PATCH /cobv/{txid}`:
   o elemento `cobv.valor.desconto.valorPerc` não está preenchido.
   - O objeto `cobv.valor.desconto` apresenta modalidade nos valores de `3` a `6`, porém
   o elemento `cobv.valor.desconto.descontoDataFixa` está preenchido ou não nulo.
+  - O objeto `cobv.tributo.documentoFiscal` não respeita o _schema_.
   - O objeto `cobv.tributo` não respeita o _schema_.
   - O objeto `cobv.tributo` não pode ser preenchido quando `cobv.devedor` representar pessoa física.
-  - O somatório dos valores dos tributos é maior que o valor da cobrança, considerando, para cada tributo, o valor de `corrigido` quando preenchido e, na sua ausência, o valor de `informado`.
+  - O somatório dos campos `cobv.tributo.cbs.informado.valor` e `cobv.tributo.ibs.informado.valor` não pode ser maior ou igual ao `cobv.valor.original` da cobrança.
 
 __Violações__ específicas para o endpoint `PUT /cobv/{txid}`:
   - A cobrança já existe, não está ATIVA, e a presente requisição busca alterá-la
@@ -417,8 +420,9 @@ __Violações__ específicas para o endpoint `PATCH /cobv/{txid}`:
   (não faz sentido remover uma cobrança ao mesmo tempo em que se realizam
   alterações que não serão aproveitadas).
   - o campo `cobv.status` não respeita o _schema_.
-  - O campo `cobv.tributo.cbs.informado` somente pode ser alterado enquanto o campo `cobv.tributo.cbs.corrigido` não estiver preenchido.
-  - O campo `cobv.tributo.ibs.informado` somente pode ser alterado enquanto o campo `cobv.tributo.ibs.corrigido` não estiver preenchido.
+  - O campo `cobv.tributo.cbs.informado` não pode ser alterado se o campo `cobv.tributo.cbs.corrigido` estiver preenchido e não houver modificação dos campos `cobv.valor.original` ou `cobv.tributo.documentoFiscal`.
+  - O campo `cobv.tributo.ibs.informado` não pode ser alterado se o campo `cobv.tributo.ibs.corrigido` estiver preenchido e não houver modificação dos campos `cobv.valor.original` ou `cobv.tributo.documentoFiscal`.
+  - O objeto `cobv.tributo.documentoFiscal` não pode ser alterado via API Pix quando o `cobv.tributo.documentoFiscal.origem` for `PLATAFORMA_PUBLICA`.
 
 ### `CobVConsultaInvalida`
 
@@ -671,9 +675,9 @@ __Violações__ para o endpoint `PUT /webhookcobr`:
 * __Significado__: os parâmetros de consulta à lista de webhooks ativados não respeitam o schema
 ou não fazem sentido semanticamente.
 * __HTTP Status Code__: [400](https://tools.ietf.org/html/rfc7231#section-6.5.1).
-* __endpoints__: `GET /webhookcob`.
+* __endpoints__: `GET /webhookcobr`.
 
-__Violações__ específicas para o endpoint `GET /webhookcob`:
+__Violações__ específicas para o endpoint `GET /webhookcobr`:
   - algum dos parâmetros informados para a consulta não respeita o _schema_.
   - o _timestamp_ representado pelo parâmetro `fim` é anterior ao timestamp
   representado pelo parâmetro `inicio`.

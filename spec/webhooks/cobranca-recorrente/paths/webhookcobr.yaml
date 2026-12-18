@@ -1,14 +1,17 @@
 put:
   tags:
     - WebhookCobR
+  summary: '' # @documentacao
+  description: '' # @documentacao
   security:
     - OAuth2: [webhookcobr.write]
   requestBody:
     $ref: "../requestBodies/WebhookCobRConfigBody.yaml"
   responses:
     "200":
-      {}
+      description: '' # @documentacao
     "400":
+      description: '' # @documentacao
       content:
         application/problem+json:
           schema:
@@ -26,19 +29,23 @@ put:
     cobr:
       "{$request.body#/webhookUrl}/cobr":
         post:
+          description: '' # @documentacao
           security: []
           requestBody:
             $ref: "../requestBodies/WebhookCobRBody.yaml"
           responses:
             "200":
-              {}
+              description: '' # @documentacao
 get:
   tags:
     - WebhookCobR
+  summary: '' # @documentacao
+  description: '' # @documentacao
   security:
     - OAuth2: [webhookcobr.read]
   responses:
     "200":
+      description: '' # @documentacao
       content:
         "application/json":
           schema:
@@ -55,11 +62,13 @@ get:
 delete:
   tags:
     - WebhookCobR
+  summary: '' # @documentacao
+  description: '' # @documentacao
   security:
     - OAuth2: [webhookcobr.write]
   responses:
     "204":
-      {}
+      description: '' # @documentacao
     "403":
       $ref: "../../../comum/erros/responses/AcessoNegado.yaml"
     "404":

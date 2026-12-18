@@ -1,4 +1,6 @@
 type: "object"
+title: '' # @documentacao
+description: '' # @documentacao
 required: ["inicio", "fim", "paginacao"]
 properties:
   inicio:
@@ -15,6 +17,7 @@ properties:
     $ref: "../atributos/locais/StatusConsultaCobrancaRecorrente.yaml"
   recebedor:
     type: "object"
+    title: '' # @documentacao
     properties:
       convenio:
         $ref: "../../../recorrencias/atributos/locais/Convenio.yaml"

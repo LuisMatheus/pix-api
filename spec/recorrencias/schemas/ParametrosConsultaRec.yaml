@@ -1,4 +1,6 @@
 type: "object"
+title: '' # @documentacao
+description: '' # @documentacao
 required: ["inicio", "fim", "paginacao"]
 properties:
   inicio:
@@ -11,10 +13,12 @@ properties:
     $ref: "../../cobrancas/comum/atributos/herdados/FiltroCnpjDoDevedor.yaml"
   locationPresente:
     type: "boolean"
+    description: '' # @documentacao
   status:
     $ref: "../atributos/locais/StatusConsultaRecorrencia.yaml"
   recebedor:
     type: "object"
+    title: '' # @documentacao
     properties:
       convenio:
         $ref: "../atributos/locais/Convenio.yaml"

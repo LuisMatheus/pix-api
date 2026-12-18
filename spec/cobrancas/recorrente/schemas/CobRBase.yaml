@@ -1,23 +1,32 @@
 type: "object"
+title: '' # @documentacao
 required: ["ajusteDiaUtil"]
+description: '' # @documentacao
 properties:
   infoAdicional:
     $ref: "../atributos/locais/CobRBase.infoAdicional.yaml"
   calendario:
     type: "object"
+    title: '' # @documentacao
     required: ["dataDeVencimento"]
+    description: '' # @documentacao
     properties:
       dataDeVencimento:
         $ref: "../atributos/herdados/CobRBase.calendario.dataDeVencimento.yaml"
   valor:
     type: "object"
+    title: '' # @documentacao
     required: ["original"]
+    description: '' # @documentacao
     properties:
       original:
         $ref: "../../../base/valores/ValorOriginalCobranca.yaml"
   ajusteDiaUtil:
     type: "boolean"
+    title: '' # @documentacao
     default: true
+    description: '' # @documentacao
   recebedor:
+    description: '' # @documentacao
     allOf:
       - $ref: "../../../comum/identificacao/schemas/DadosBancariosRecebedor.yaml"

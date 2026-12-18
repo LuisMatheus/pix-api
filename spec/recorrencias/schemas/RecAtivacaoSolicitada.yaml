@@ -1,13 +1,19 @@
 type: "object"
+title: '' # @documentacao
 properties:
   ativacao:
     type: "object"
+    title: '' # @documentacao
+    description: '' # @documentacao
     properties:
       dadosJornada:
         type: "object"
+        title: '' # @documentacao
         oneOf:
           - type: "object"
+            title: '' # @documentacao
             required: ["txid"]
+            description: '' # @documentacao
             properties:
               txid:
                 $ref: "../../base/identificacao/TxId.yaml"

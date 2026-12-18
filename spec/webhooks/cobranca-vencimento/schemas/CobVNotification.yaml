@@ -1,4 +1,6 @@
 type: "object"
+title: '' # @documentacao
 required: ["txid", "status"]
+description: '' # @documentacao
 allOf:
   - $ref: "../../../cobrancas/vencimento/schemas/CobVCompleta.yaml"

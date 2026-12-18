@@ -4,18 +4,22 @@ parameters:
     required: true
     schema:
       type: "string"
+      title: '' # @documentacao
 put:
   tags:
     - "LoteCobV"
+  summary: '' # @documentacao
   security:
     - OAuth2: [lotecobv.write]
+  description: '' # @documentacao
 
   requestBody:
     $ref: "../requestBodies/LoteCobVBody.yaml"
   responses:
     "202":
-      {}
+      description: '' # @documentacao
     "400":
+      description: '' # @documentacao
       content:
         application/problem+json:
           schema:
@@ -32,14 +36,17 @@ put:
 patch:
   tags:
     - "LoteCobV"
+  summary: '' # @documentacao
   security:
     - OAuth2: [lotecobv.write]
+  description: '' # @documentacao
   requestBody:
     $ref: "../requestBodies/LoteCobVBodyRevisado.yaml"
   responses:
     "202":
-      {}
+      description: '' # @documentacao
     "400":
+      description: '' # @documentacao
       content:
         application/problem+json:
           schema:
@@ -56,10 +63,13 @@ patch:
 get:
   tags:
     - "LoteCobV"
+  summary: '' # @documentacao
   security:
     - OAuth2: [lotecobv.read]
+  description: '' # @documentacao
   responses:
     "200":
+      description: '' # @documentacao
       content:
         "application/json":
           schema:

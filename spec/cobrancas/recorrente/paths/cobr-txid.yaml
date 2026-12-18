@@ -7,12 +7,15 @@ parameters:
 put:
   tags:
     - "CobR"
+  summary: '' # @documentacao
   security:
     - OAuth2: [cobr.write]
+  description: '' # @documentacao
   requestBody:
     $ref: "../requestBodies/CobRBody.yaml"
   responses:
     "201":
+      description: '' # @documentacao
       content:
         "application/json":
           schema:
@@ -21,6 +24,7 @@ put:
             response1:
               $ref: "../examples/cobRResponse2.yaml"
     "400":
+      description: '' # @documentacao
       content:
         application/problem+json:
           schema:
@@ -37,12 +41,14 @@ put:
 patch:
   tags:
     - "CobR"
+  summary: '' # @documentacao
   security:
     - OAuth2: [cobr.write]
   requestBody:
     $ref: "../requestBodies/CobRBodyRevisada.yaml"
   responses:
     "200":
+      description: '' # @documentacao
       content:
         "application/json":
           schema:
@@ -51,6 +57,7 @@ patch:
             response1:
               $ref: "../examples/cobRResponse4.yaml"
     "400":
+      description: '' # @documentacao
       content:
         application/problem+json:
           schema:
@@ -67,10 +74,13 @@ patch:
 get:
   tags:
     - "CobR"
+  summary: '' # @documentacao
   security:
     - OAuth2: [cobr.read]
+  description: '' # @documentacao
   responses:
     "200":
+      description: '' # @documentacao
       content:
         "application/json":
           schema:

@@ -1,3 +1,4 @@
 type: string
 format: uri
+description: '' # @documentacao
 example: "https://pix.bcb.gov.br/api/v2/error/NaoEncontrado"

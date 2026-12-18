@@ -1,7 +1,9 @@
 "#/parameters/0/schema":
-  title: Id da location cadastrada para servir um payload
+  title: "Id da location cadastrada para servir um payload"
+"#/delete/responses/200":
+  description: "cobrança representada pelo txid informado desvinculada com sucesso."
 "#/delete":
-  summary: Desvincular uma cobrança de uma location.
+  summary: "Desvincular uma cobrança de uma location."
   description: |
     Endpoint utilizado para desvincular uma cobrança de uma location.
 
@@ -9,5 +11,3 @@
     se apresentava anteriormente à chamada. Adicionalmente, a entidade `cob` ou `cobv` associada ao
     txid desvinculado também passará a não mais apresentar um _location_. Esta operação
     não altera o `status` da `cob` ou `cobv` em questão.
-"#/delete/responses/200":
-  description: cobrança representada pelo txid informado desvinculada com sucesso.

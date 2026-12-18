@@ -1,6 +1,5 @@
-title: Pix Automático
 "#/properties/componentesValor":
-  title: Informações sobre o valor do Pix
+  title: "Informações sobre o valor do Pix"
   description: |-
     O objetivo dessa estrutura é explicar os elementos de composição do valor do Pix, incluindo informações sobre as multas, juros, descontos e abatimentos quando o Pix for relativo a cobranças com vencimento.
 
@@ -158,4 +157,5 @@ title: Pix Automático
       ...
       ```
 "#/properties/devolucoes":
-  title: Devoluções
+  title: "Devoluções"
+title: "Pix Automático"

@@ -1,4 +1,5 @@
 type: "string"
+title: '' # @documentacao
 enum:
   - "NAO_PERMITE"
   - "PERMITE_3R_7D"

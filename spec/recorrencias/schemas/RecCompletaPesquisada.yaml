@@ -1,5 +1,7 @@
 type: "object"
+title: '' # @documentacao
 required: ["status","recebedor"]
+description: '' # @documentacao
 allOf:
   - type: "object"
     properties:
@@ -30,6 +32,8 @@ allOf:
     properties:
       solicitacao:
         type: "array"
+        title: '' # @documentacao
+        description: '' # @documentacao
         items:
           allOf:
             - $ref: "../solicitacoes/schemas/SolicRecCompleta.yaml"

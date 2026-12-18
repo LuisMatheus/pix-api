@@ -2,3 +2,5 @@ type: "integer"
 format: "int32"
 minimum: 0
 maximum: 1
+title: '' # @documentacao
+description: '' # @documentacao

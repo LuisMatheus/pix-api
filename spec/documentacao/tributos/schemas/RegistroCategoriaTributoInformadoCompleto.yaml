@@ -1,5 +1,5 @@
-title: Registro de tributo informado criado
-description: Detalhamento dos valores informados do tributo, segregados por categoria.
 "#/properties/informado":
-  title: Tributo informado
-  description: Categoria de tributo informado.
+  title: "Tributo informado"
+  description: "Categoria de tributo informado."
+title: "Registro de tributo informado criado"
+description: "Detalhamento dos valores informados do tributo, segregados por categoria."

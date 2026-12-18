@@ -1,3 +1,4 @@
 type: "string"
+title: '' # @documentacao
 enum:
   - "CANCELADA"

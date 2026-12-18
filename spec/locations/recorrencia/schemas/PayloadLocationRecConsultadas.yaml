@@ -1,10 +1,12 @@
 type: "object"
+title: '' # @documentacao
 required: ["parametros", "loc"]
 properties:
   parametros:
     $ref: "ParametrosConsultaPayloadLocationRec.yaml"
   loc:
     type: "array"
+    title: '' # @documentacao
     items:
       allOf:
         - $ref: "PayloadLocationRecCompleta.yaml"

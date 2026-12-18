@@ -1,11 +1,11 @@
-"#/get":
-  summary: Consultar Pix recebidos.
-  description: Endpoint para consultar Pix recebidos
 "#/get/parameters/6/schema":
-  title: CPF
-  description: Filtro pelo CPF do pagador. Não pode ser utilizado ao mesmo tempo que o CNPJ.
+  title: "CPF"
+  description: "Filtro pelo CPF do pagador. Não pode ser utilizado ao mesmo tempo que o CNPJ."
 "#/get/parameters/7/schema":
-  title: CNPJ
-  description: Filtro pelo CNPJ do pagador. Não pode ser utilizado ao mesmo tempo que o CPF.
+  title: "CNPJ"
+  description: "Filtro pelo CNPJ do pagador. Não pode ser utilizado ao mesmo tempo que o CPF."
 "#/get/responses/200":
-  description: lista dos Pix recebidos de acordo com o critério de busca.
+  description: "lista dos Pix recebidos de acordo com o critério de busca."
+"#/get":
+  summary: "Consultar Pix recebidos."
+  description: "Endpoint para consultar Pix recebidos"

@@ -1,1 +1,2 @@
-{}
+title: "Data de Fim"
+description: "Data de fim utilizada na consulta. Respeita RFC 3339."

@@ -1,2 +1,3 @@
-allOf:
-  - $ref: "../../../../base/bancario/Conta.yaml"
+type: "string"
+description: '' # @documentacao
+maxLength: 20

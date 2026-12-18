@@ -1,2 +1,4 @@
-allOf:
-  - $ref: "../../../../base/identificacao/CNPJ.yaml"
+type: "string"
+title: '' # @documentacao
+pattern: "^[0-9A-Z]{14}$"
+description: '' # @documentacao

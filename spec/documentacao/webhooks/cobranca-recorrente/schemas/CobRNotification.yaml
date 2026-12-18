@@ -1,7 +1,7 @@
-title: Cobrança Recorrente Notificada
-description: Dados enviados para notificação da cobrança recorrente via API Pix
 "#/allOf/5/properties/valor":
-  title: Valor da cobrança recorrente
-  description: Valor da cobrança recorrente. Deve ser preenchido quando houver informação de tributo preenchida.
+  title: "Valor da cobrança recorrente"
+  description: "Valor da cobrança recorrente. Deve ser preenchido quando houver informação de tributo preenchida."
 "#/allOf/8/properties/pix":
-  title: Pix recebidos
+  title: "Pix recebidos"
+title: "Cobrança Recorrente Notificada"
+description: "Dados enviados para notificação da cobrança recorrente via API Pix"

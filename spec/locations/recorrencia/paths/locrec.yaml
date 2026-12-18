@@ -1,10 +1,13 @@
 post:
   tags:
     - "PayloadLocationRec"
+  summary: '' # @documentacao
   security:
     - OAuth2: [payloadlocationrec.write]
+  description: '' # @documentacao
   responses:
     "201":
+      description: '' # @documentacao
       headers:
         location:
           schema:
@@ -40,15 +43,20 @@ get:
       in: "query"
       schema:
         type: "string"
+        title: '' # @documentacao
         maxLength: 60
+        description: '' # @documentacao
     - $ref: "../../../comum/paginacao/parameters/paginaAtual.yaml"
     - $ref: "../../../comum/paginacao/parameters/itensPorPagina.yaml"
   tags:
     - "PayloadLocationRec"
+  summary: '' # @documentacao
   security:
     - OAuth2: [payloadlocationrec.read]
+  description: '' # @documentacao
   responses:
     "200":
+      description: '' # @documentacao
       content:
         "application/json":
           schema:

@@ -1,6 +1,7 @@
 type: "object"
 properties:
   devedor:
+    description: '' # @documentacao
     allOf:
       - type: "object"
         properties:

@@ -1,7 +1,11 @@
 "#/parameters/0/schema":
-  title: Identificador do lote de cobranças com vencimento, em formato de texto.
+  title: "Identificador do lote de cobranças com vencimento, em formato de texto."
+"#/put/responses/202":
+  description: "Lote de cobranças com vencimento solicitado para criação."
+"#/put/responses/400":
+  description: "Requisição com formato inválido."
 "#/put":
-  summary: Criar/Alterar lote de cobranças com vencimento.
+  summary: "Criar/Alterar lote de cobranças com vencimento."
   description: |-
     Endpoint utilizado para criar ou alterar um lote de cobranças com vencimento.
 
@@ -28,12 +32,12 @@
 
     Uma cobrança, uma vez criada via `PUT /lotecobv/{id}`,
     não pode ser associada a um novo lote posteriormente.
-"#/put/responses/202":
-  description: Lote de cobranças com vencimento solicitado para criação.
-"#/put/responses/400":
-  description: Requisição com formato inválido.
+"#/patch/responses/202":
+  description: "Solicitação de revisão do Lote de cobranças encaminhada para processamento."
+"#/patch/responses/400":
+  description: "Requisição com formato inválido."
 "#/patch":
-  summary: Utilizado para revisar cobranças específicas dentro de um lote de cobranças com vencimento.
+  summary: "Utilizado para revisar cobranças específicas dentro de um lote de cobranças com vencimento."
   description: |-
     Endpoint utilizado para revisar cobranças específicas dentro de um lote de cobranças com vencimento. 
 
@@ -42,12 +46,9 @@
 
     Não se pode, entretanto, utilizar esse endpoint para agregar ou remover solicitações de
     alteração ou criação de cobranças conforme constam na requisição originária do lote.
-"#/patch/responses/202":
-  description: Solicitação de revisão do Lote de cobranças encaminhada para processamento.
-"#/patch/responses/400":
-  description: Requisição com formato inválido.
-"#/get":
-  summary: Consultar um lote específico de cobranças com vencimento.
-  description: Endpoint para consultar um lote de cobranças com vencimento.
 "#/get/responses/200":
-  description: Lote de cobranças com vencimento.
+  description: "Lote de cobranças com vencimento."
+"#/get":
+  summary: "Consultar um lote específico de cobranças com vencimento."
+  description: |-
+    Endpoint para consultar um lote de cobranças com vencimento.

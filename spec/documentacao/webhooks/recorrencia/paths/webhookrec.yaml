@@ -1,25 +1,25 @@
+"#/put/responses/200":
+  description: Webhook para notificações.
+"#/put/responses/400":
+  description: "Requisição com formato inválido."
+"#/put/callbacks/rec/{$request.body#~1webhookUrl}~1rec/post/responses/200":
+  description: "Notificação recebida com sucesso"
+"#/put/callbacks/rec/{$request.body#~1webhookUrl}~1rec/post":
+  description: ""
 "#/put":
   summary: Configurar Webhook.
   description: |
     Endpoint para configuração do serviço de notificações acerca de recorrências. Somente recorrências associadas ao usuário recebedor serão notificadas.
-"#/put/responses/200":
-  description: Webhook para notificações.
-"#/put/responses/400":
-  description: Requisição com formato inválido.
-"#/put/callbacks/rec/{$request.body#~1webhookUrl}~1rec/post":
-  description: ""
-"#/put/callbacks/rec/{$request.body#~1webhookUrl}~1rec/post/responses/200":
-  description: Notificação recebida com sucesso
+"#/get/responses/200":
+  description: "Dados do webhook."
 "#/get":
-  summary: Exibir informações acerca do Webhook.
+  summary: "Exibir informações acerca do Webhook."
   description: |
     Endpoint para recuperação de informações sobre o Webhook.
-"#/get/responses/200":
-  description: Dados do webhook.
+"#/delete/responses/204":
+  description: "Webhook para notificações foi cancelado."
 "#/delete":
-  summary: Cancelar o Webhook.
+  summary: "Cancelar o Webhook."
   description: |
     Endpoint para cancelamento do webhook. Não é a única forma pela qual um webhook pode ser
     removido.
-"#/delete/responses/204":
-  description: Webhook para notificações foi cancelado.

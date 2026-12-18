@@ -1,5 +1,5 @@
-title: Recorrência Completa Pesquisada
-description: Atributos de Configuração de Recorrência
 "#/allOf/9/properties/solicitacao":
-  title: Solicitações vinculadas
-  description: Solicitações vinculadas
+  title: "Solicitações vinculadas"
+  description: "Solicitações vinculadas"
+title: "Recorrência Completa Pesquisada"
+description: "Atributos de Configuração de Recorrência"

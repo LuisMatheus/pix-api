@@ -1,11 +1,32 @@
 type: "object"
+title: '' # @documentacao
+description: '' # @documentacao
 required: ["cbs", "ibs"]
 properties:
   documentoFiscal:
-    $ref: "DocumentoFiscal.yaml"
+    type: "object"
+    title: '' # @documentacao
+    description: '' # @documentacao
+    required: ["chaveDeAcesso","origem"]
+    properties:
+      chaveDeAcesso:
+        type: "string"
+        title: '' # @documentacao
+        pattern: "^[a-zA-Z0-9]{44,50}$"
+      origem:
+        type: "string"
+        title: '' # @documentacao
+        description: '' # @documentacao
+        enum: 
+          - "API_PIX"
+          - "PLATAFORMA_PUBLICA"
   cbs:
+    title: '' # @documentacao
+    description: '' # @documentacao
     allOf:
       - $ref: "RegistroCategoriaTributoInformadoCompleto.yaml"
   ibs:
+    title: '' # @documentacao
+    description: '' # @documentacao
     allOf:
       - $ref: "RegistroCategoriaTributoInformadoCompleto.yaml"

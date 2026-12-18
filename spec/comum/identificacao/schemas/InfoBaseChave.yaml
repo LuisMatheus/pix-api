@@ -1,5 +1,6 @@
 type: "object"
 required: ["tipo", "chave"]
+title: '' # @documentacao
 properties:
   tipo:
     $ref: "../atributos/enums/InfoBaseChave.tipo.yaml"

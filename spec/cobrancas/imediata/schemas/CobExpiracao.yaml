@@ -1,4 +1,5 @@
 type: "object"
+title: '' # @documentacao
 properties:
   expiracao:
     $ref: "../atributos/locais/CobExpiracao.expiracao.yaml"

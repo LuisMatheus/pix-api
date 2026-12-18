@@ -1,4 +1,4 @@
-title: Natureza da Devolução
+title: "Natureza da Devolução"
 description: |
   Indica qual é a natureza da devolução. Uma devolução pode ser relacionada a um Pix comum (com códigos possíveis: `MD06` e `FR01` da pacs.004 e `REFU` da pacs.008). Na ausência deste campo a natureza deve ser interpretada como 
   sendo de um Pix comum (`ORIGINAL`).

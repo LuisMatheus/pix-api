@@ -1,6 +1,6 @@
-title: Parâmetros de Consulta de Recorrências
-description: Parâmetros utilizados para a realização de uma consulta de recorrências.
 "#/properties/locationPresente":
-  description: Filtro pela existência de location vinculada.
+  description: "Filtro pela existência de location vinculada."
 "#/properties/recebedor":
-  title: Recebedor
+  title: "Recebedor"
+title: "Parâmetros de Consulta de Recorrências"
+description: "Parâmetros utilizados para a realização de uma consulta de recorrências."

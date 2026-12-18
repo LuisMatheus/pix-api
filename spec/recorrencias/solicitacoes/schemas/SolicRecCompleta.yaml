@@ -1,5 +1,7 @@
 type: "object"
+title: '' # @documentacao
 required: ["rec"]
+description: '' # @documentacao
 allOf:
   - $ref: "../../identidade/schemas/SolicRecId.yaml"
   - $ref: "SolicRecBase.yaml"

@@ -1,2 +1,4 @@
 type: "string"
+title: '' # @documentacao
+description: '' # @documentacao
 enum: ["EM_PROCESSAMENTO", "DEVOLVIDO", "NAO_REALIZADO"]

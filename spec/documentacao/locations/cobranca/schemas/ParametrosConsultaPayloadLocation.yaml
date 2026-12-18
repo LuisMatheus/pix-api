@@ -1,4 +1,4 @@
-title: Parâmetros de consulta de locations
-description: Parâmetros utilizados para a realização de uma consulta de locations.
 "#/properties/txIdPresente":
-  description: Filtro pela existência de txid.
+  description: "Filtro pela existência de txid."
+title: "Parâmetros de consulta de locations"
+description: "Parâmetros utilizados para a realização de uma consulta de locations."

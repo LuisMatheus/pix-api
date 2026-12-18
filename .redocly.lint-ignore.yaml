@@ -1,0 +1,7 @@
+# A API Pix 2.11.0 declara estes servidores com a variável endpointOpcional sem definição.
+# Preserve os três pontos para manter a igualdade com o OpenAPI oficial do Banco Central.
+openapi.yaml:
+  no-undefined-server-variable:
+    - '#/paths/~1{pixUrlAccessToken}/get/servers/0/url'
+    - '#/paths/~1cobv~1{pixUrlAccessToken}/get/servers/0/url'
+    - '#/paths/~1rec~1{recUrlAccessToken}/get/servers/0/url'

@@ -1,6 +1,10 @@
 type: "object"
+title: '' # @documentacao
+description: '' # @documentacao
 required: ["informado"]
 properties:
   informado:
+    title: '' # @documentacao
+    description: '' # @documentacao
     allOf:
       - $ref: "ValorTributoDetalheSolicitado.yaml"

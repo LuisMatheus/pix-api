@@ -1,5 +1,7 @@
 type: "object"
-required: ["idRec", "status", "atualizacao"]
+title: '' # @documentacao
+required: ["idRec","status",atualizacao"]
+description: '' # @documentacao
 allOf:
   - type: "object"
     properties:

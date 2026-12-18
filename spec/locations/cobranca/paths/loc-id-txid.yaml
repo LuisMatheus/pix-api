@@ -4,13 +4,17 @@ parameters:
     required: true
     schema:
       type: "string"
+      title: '' # @documentacao
 delete:
   tags:
     - PayloadLocation
+  summary: '' # @documentacao
+  description: '' # @documentacao
   security:
     - OAuth2: [payloadlocation.write]
   responses:
     "200":
+      description: '' # @documentacao
       content:
         "application/json":
           schema:

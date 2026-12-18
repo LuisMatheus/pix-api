@@ -1,2 +1,4 @@
-allOf:
-  - $ref: "../../../../base/identificacao/CPF.yaml"
+type: "string"
+title: '' # @documentacao
+pattern: "/^\\d{11}$/"
+description: '' # @documentacao

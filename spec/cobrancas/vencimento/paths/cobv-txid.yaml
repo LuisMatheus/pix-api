@@ -7,12 +7,15 @@ parameters:
 put:
   tags:
     - "CobV"
+  summary: '' # @documentacao
   security:
     - OAuth2: [cobv.write]
+  description: '' # @documentacao
   requestBody:
     $ref: "../requestBodies/CobVBody.yaml"
   responses:
     "201":
+      description: '' # @documentacao
       content:
         "application/json":
           schema:
@@ -21,6 +24,7 @@ put:
             retorno1:
               $ref: "../examples/cobResponse4.yaml"
     "400":
+      description: '' # @documentacao
       content:
         application/problem+json:
           schema:
@@ -37,12 +41,14 @@ put:
 patch:
   tags:
     - "CobV"
+  summary: '' # @documentacao
   security:
     - OAuth2: [cobv.write]
   requestBody:
     $ref: "../requestBodies/CobVBodyRevisada.yaml"
   responses:
     "200":
+      description: '' # @documentacao
       content:
         "application/json":
           schema:
@@ -51,6 +57,7 @@ patch:
             retorno1:
               $ref: "../examples/cobResponse4.yaml"
     "400":
+      description: '' # @documentacao
       content:
         application/problem+json:
           schema:
@@ -73,10 +80,13 @@ get:
         $ref: "../../../base/identificacao/Revisao.yaml"
   tags:
     - "CobV"
+  summary: '' # @documentacao
   security:
     - OAuth2: [cobv.read]
+  description: '' # @documentacao
   responses:
     "200":
+      description: '' # @documentacao
       content:
         "application/json":
           schema:

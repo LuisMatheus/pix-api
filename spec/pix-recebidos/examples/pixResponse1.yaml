@@ -7,7 +7,8 @@ value:
   infoPagador: "Reforma da casa"
   tributo:
     documentoFiscal:
-      chaveDeAcesso: "laos93846878sdjadhjda6768adkj14814"
+      chaveDeAcesso: "laos93846878sdjadhjda6768adkj14814ksdjgksldjg"
+      origem: "API_PIX"
     cbs:
       segregado:
         valor: "3.50"

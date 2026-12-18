@@ -4,5 +4,7 @@ required: false
 schema:
   type: "integer"
   format: "int32"
+  title: '' # @documentacao
   minimum: 0
   default: 0
+  description: '' # @documentacao

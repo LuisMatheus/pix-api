@@ -4,6 +4,9 @@ value:
     criacao: "2025-11-20T14:22:10.000Z"
     apresentacao: "2025-12-01T09:30:00Z"
     expiracao: 3600
+  devedor:
+    cnpj: "12345678000195"
+    nome: "Empresa de Serviços SA"
   txid: "a1b2c3d4e5f6478890abcdef12345678"
   revisao: 3
   status: "ATIVA"
@@ -19,7 +22,7 @@ value:
       valor: "Assinatura Mensal"
   tributo:
     documentoFiscal:
-      chaveDeAcesso: "nchsgsgddkgjdhsueyrgkasjdh"
+      chaveDeAcesso: "nchsgsgddkgjdhsueyrgkasjdhaksjkfsjklfssdgsdghd"
     cbs:
       informado:
         valor: "20.00"

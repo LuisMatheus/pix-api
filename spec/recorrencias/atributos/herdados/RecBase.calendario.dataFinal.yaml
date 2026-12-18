@@ -1,3 +1,5 @@
-allOf:
-  - $ref: "../../../base/datas/Data.yaml"
+type: "string"
+format: "date"
+title: '' # @documentacao
+description: '' # @documentacao
 example: "2023-04-01"

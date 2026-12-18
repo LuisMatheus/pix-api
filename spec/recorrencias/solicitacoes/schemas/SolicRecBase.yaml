@@ -1,10 +1,13 @@
 type: "object"
+title: '' # @documentacao
 required: ["calendario", "pagador", "idRec","destinatario"]
+description: '' # @documentacao
 properties:
   idRec:
     $ref: "../../../base/identificacao/RecId.yaml"
   calendario:
     type: "object"
+    title: '' # @documentacao
     required: ["dataExpiracaoSolicitacao"]
     properties:
       dataExpiracaoSolicitacao:

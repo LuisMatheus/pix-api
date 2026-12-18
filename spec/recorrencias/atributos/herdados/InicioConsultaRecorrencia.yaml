@@ -1,3 +1,5 @@
-allOf:
-  - $ref: "../../../base/consulta/Inicio.yaml"
+type: "string"
+format: "date-time"
+title: '' # @documentacao
+description: '' # @documentacao
 example: "2020-04-01T00:00:00Z"

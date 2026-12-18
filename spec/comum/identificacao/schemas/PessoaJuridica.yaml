@@ -1,5 +1,6 @@
 type: "object"
 required: ["cnpj", "nome"]
+title: '' # @documentacao
 properties:
   cnpj:
     $ref: "../atributos/herdados/CnpjDoUsuario.yaml"

@@ -1,4 +1,6 @@
 type: "object"
+title: '' # @documentacao
+description: '' # @documentacao
 required: ["id", "location", "tipoCob", "criacao"]
 properties:
   id:

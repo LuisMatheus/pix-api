@@ -95,6 +95,50 @@ test('a montagem insere os valores dos exemplos declarados com x-pix-exemplo', (
   assert.throws(() => bundle(root), /x-pix-exemplo aponta para um exemplo sem value: Amostra/);
 });
 
+test('a montagem preserva a posição e o estilo do texto oficial no YAML', (t) => {
+  mkdirSync('reports', { recursive: true });
+  const root = mkdtempSync(join('reports', 'test-bundle-documentacao-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const write = (file, text) => writeFileSync(join(root, file), text);
+  write('openapi.yaml', `openapi: 3.0.0
+paths: {}
+components:
+  schemas:
+    Modelo:
+      $ref: modelo.yaml
+`);
+  write('modelo.yaml', `type: object
+description: '' # @documentacao
+properties:
+  exemplo:
+    type: string
+    title: '' # @documentacao
+`);
+  mkdirSync(join(root, 'documentacao'));
+  write('documentacao/modelo.yaml', `description: >-
+  Primeira linha
+  e continuação.
+"#/properties/exemplo":
+  title: 'Exemplo'
+`);
+  assert.equal(bundle(root), `openapi: 3.0.0
+paths: {}
+components:
+  schemas:
+    Modelo:
+      type: object
+      description: >-
+        Primeira linha
+        e continuação.
+      properties:
+        exemplo:
+          type: string
+          title: 'Exemplo'
+`);
+  write('documentacao/modelo.yaml', '{}\n');
+  assert.throws(() => bundle(root), /campo @documentacao sem texto/);
+});
+
 test('a montagem resolve bases registradas e atributos do domínio', (t) => {
   mkdirSync('reports', { recursive: true });
   const root = mkdtempSync(join('reports', 'test-bundle-tipos-'));

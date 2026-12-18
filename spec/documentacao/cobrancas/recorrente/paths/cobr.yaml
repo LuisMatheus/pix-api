@@ -1,27 +1,29 @@
-"#/post":
-  summary: Criar cobrança recorrente.
-  description: Endpoint para criar uma cobrança recorrente, neste caso, o txid deve ser definido pelo PSP.
 "#/post/responses/201":
-  description: Cobrança recorrente criada.
+  description: "Cobrança recorrente criada."
 "#/post/responses/400":
-  description: Requisição com formato inválido.
-"#/get":
-  summary: Consultar lista de cobranças recorrentes.
-  description: Endpoint para consultar cobranças recorrentes através de parâmetros como início, fim, idRec, cpf, cnpj, status e convênio.
+  description: "Requisição com formato inválido."
+"#/post":
+  summary: "Criar cobrança recorrente."
+  description: |-
+    Endpoint para criar uma cobrança recorrente, neste caso, o txid deve ser definido pelo PSP.
 "#/get/parameters/2/schema":
-  title: ID Recorrência
-  description: Filtro pelo Identificador da Recorrência.
+  title: "ID Recorrência"
+  description: "Filtro pelo Identificador da Recorrência."
 "#/get/parameters/3/schema":
-  title: CPF
-  description: Filtro pelo CPF do devedor. Não pode ser utilizado ao mesmo tempo que o CNPJ.
+  title: "CPF"
+  description: "Filtro pelo CPF do devedor. Não pode ser utilizado ao mesmo tempo que o CNPJ."
 "#/get/parameters/4/schema":
-  title: CNPJ
-  description: Filtro pelo CNPJ do devedor. Não pode ser utilizado ao mesmo tempo que o CPF.
+  title: "CNPJ"
+  description: "Filtro pelo CNPJ do devedor. Não pode ser utilizado ao mesmo tempo que o CPF."
 "#/get/parameters/5/schema":
-  title: Status do registro da cobrança recorrente.
-  description: Filtro pelo status da cobrança recorrente.
+  title: "Status do registro da cobrança recorrente."
+  description: "Filtro pelo status da cobrança recorrente."
 "#/get/parameters/6/schema":
-  title: Convênio
-  description: Filtro pelo convênio associado.
+  title: "Convênio"
+  description: "Filtro pelo convênio associado."
 "#/get/responses/200":
-  description: Lista de cobranças recorrentes.
+  description: "Lista de cobranças recorrentes."
+"#/get":
+  summary: "Consultar lista de cobranças recorrentes."
+  description: |-
+    Endpoint para consultar cobranças recorrentes através de parâmetros como início, fim, idRec, cpf, cnpj, status e convênio.

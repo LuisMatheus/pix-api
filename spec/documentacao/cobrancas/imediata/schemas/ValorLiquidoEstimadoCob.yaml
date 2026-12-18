@@ -1,0 +1,27 @@
+"#/properties/valorLiquidoEstimado":
+  title: "Valor Líquido Estimado."
+  description: |-
+    Valor estimado da cobrança, deduzidos os valores de CBS e IBS.
+
+    O `valorLiquidoEstimado` será calculado:
+    - se houver `tributo` pela fórmula:
+      - `valorLiquidoEstimado = valor.original - (CBS + IBS)`
+    - senão: 
+      - `valorLiquidoEstimado = valor.original`
+
+    Os valores `CBS` e `IBS` acima referenciados são calculados conforme:
+    - `CBS`: 
+      - Se houver o campo `tributo.cbs.emAberto.valor` será dado pela fórmula:
+        - `CBS = mínimo(referenciaCBS, tributo.cbs.emAberto.valor)`
+      - senão: 
+        - `CBS = referenciaCBS`
+      - onde:
+        - `referenciaCBS` será o valor do campo `tributo.cbs.corrigido.valor`, se este existir; senão, `tributo.cbs.informado.valor`.
+    - `IBS`: 
+      - Se houver o campo `tributo.ibs.emAberto.valor` será dado pela fórmula:
+        - `IBS = mínimo(referenciaIBS, tributo.ibs.emAberto.valor)`
+      - senão:
+        - `IBS = referenciaIBS`
+      - onde:
+        - `referenciaIBS` será o valor do campo `tributo.ibs.corrigido.valor`, se este existir; senão, `tributo.ibs.informado.valor`.
+title: "Valor estimado da cobrança, deduzidos os valores de CBS e IBS, para cobranças imediatas."

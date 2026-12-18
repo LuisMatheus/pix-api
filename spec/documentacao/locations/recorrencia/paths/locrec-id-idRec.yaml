@@ -1,7 +1,9 @@
 "#/parameters/0/schema":
-  title: Id da location cadastrada para servir um payload
+  title: "Id da location cadastrada para servir um payload"
+"#/delete/responses/200":
+  description: "Entidade representada pelo recurso informado desvinculada com sucesso."
 "#/delete":
-  summary: Desvincular uma recorrência de uma location.
+  summary: "Desvincular uma recorrência de uma location."
   description: |
     Endpoint utilizado para desvincular uma recorrência de uma location.
 
@@ -9,5 +11,3 @@
     se apresentava anteriormente à chamada. Adicionalmente, a entidade associada ao
     recurso desvinculado também passará a não mais apresentar um _location_. Esta operação
     não altera o `status` do recurso em questão.
-"#/delete/responses/200":
-  description: Entidade representada pelo recurso informado desvinculada com sucesso.

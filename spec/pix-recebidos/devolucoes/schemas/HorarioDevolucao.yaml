@@ -1,6 +1,0 @@
-type: "object"
-properties:
-  solicitacao:
-    $ref: "../atributos/herdados/HorarioDevolucao.solicitacao.yaml"
-  liquidacao:
-    $ref: "../atributos/herdados/HorarioDevolucao.liquidacao.yaml"

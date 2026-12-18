@@ -12,9 +12,12 @@
 
 O branch `master` da API pode ser visualizado __[aqui](https://luismatheus.github.io/pix-api/)__.
 
-# Release atual: 2.11.0-rc1
+# Release atual: 2.11.0
 
-* A release atual da API Pix pode ser encontrada neste __[link](https://github.com/bacen/pix-api/releases/tag/2.11.0-rc1)__.
+* A release atual da API Pix pode ser encontrada neste __[link](https://github.com/bacen/pix-api/releases/tag/2.11.0)__.
+* Na atualização para 2.11.0, o bundle foi comparado byte a byte com o `openapi.yaml` servido pelo Swagger oficial do Banco Central. [Contrato em produção](https://bacen.github.io/pix-api/openapi.yaml)
+
+O `openapi.yaml` gerado corresponde ao arquivo da tag oficial `2.11.0`. O lint estrutural tem exceções pontuais para os três servidores de payload que declaram `endpointOpcional` na URL. [Especificação oficial](https://github.com/bacen/pix-api/blob/2.11.0/openapi.yaml) · [Exceções do Redocly](.redocly.lint-ignore.yaml)
 
 ## PSP de referência
 
@@ -72,13 +75,15 @@ Abra `spec/openapi.yaml` no VS Code e siga os `$ref` relativos para navegar até
 
 Para adicionar um modelo ou uma operação, crie o arquivo YAML no domínio e registre um único `$ref` para ele na chave pública correspondente em `spec/openapi.yaml`. Em `info.x-pix-descricao`, a ordem dos arquivos Markdown define o texto de abertura publicado no Redoc.
 
-Guarde cada tipo compartilhado em um arquivo de `spec/base/<assunto>/`. Enums compartilhados ficam em `spec/base/enums/`. [Agencia.yaml](spec/base/bancario/Agencia.yaml)
+Guarde cada tipo compartilhado em um arquivo de `spec/base/<assunto>/`. Enums compartilhados ficam em `spec/base/enums/`. [PrestadorDoServicoDeSaque.yaml](spec/base/bancario/PrestadorDoServicoDeSaque.yaml)
 
-Dentro de cada domínio, use `atributos/locais/` para definições próprias, `atributos/herdados/` para especializações de outros tipos e `atributos/enums/` para enums locais. Procure manter até três definições por cadeia de herança. Em lotes, `InicioConsultaLote` reutiliza `Inicio`, que reutiliza `DataHora`. [InicioConsultaLote.yaml](spec/cobrancas/lote/atributos/herdados/InicioConsultaLote.yaml)
+Dentro de cada domínio, use `atributos/locais/` para definições próprias, `atributos/herdados/` para especializações de outros tipos e `atributos/enums/` para enums locais. Procure manter até três definições por cadeia de herança. [InicioConsultaLote.yaml](spec/cobrancas/lote/atributos/herdados/InicioConsultaLote.yaml)
 
 Edite regras como `type`, `pattern`, `default` e `required` nos arquivos de definição. Os exemplos continuam nos arquivos que já os declaram. Cada definição tem um YAML de documentação com o mesmo nome e caminho em `spec/documentacao/`. Esse arquivo reúne os títulos, resumos e descrições da definição. [Definição de `/cob`](spec/cobrancas/imediata/paths/cob.yaml) · [Documentação de `/cob`](spec/documentacao/cobrancas/imediata/paths/cob.yaml)
 
 Para documentar o objeto inteiro, escreva `title`, `summary` e `description` diretamente no YAML de documentação. Para um objeto interno, use `#` seguido de um ponteiro JSON. Por exemplo, `"#/post/responses/201"` identifica a resposta `201` do `POST /cob`. Parâmetros em listas usam índices a partir de zero. Ao reordenar uma lista, atualize os índices na documentação. Em nomes com `/` ou `~`, use `~1` ou `~0`, respectivamente.
+
+Uma linha como `description: '' # @documentacao` reserva a posição do campo no contrato gerado. Edite o texto no YAML de documentação. O bundle insere o campo ali com as aspas e o estilo de quebra de linha do YAML de documentação.
 
 ```yaml
 "#/post":
@@ -141,7 +146,7 @@ Abra [http://localhost:8000](http://localhost:8000). O container acompanha as al
 
 ### Editar exemplos de listas no VS Code
 
-Os arquivos `pixResponse1.yaml`, `pixResponse2.yaml` e `pixResponse3.yaml` em `spec/pix-recebidos/examples/` descrevem exemplos individuais. A lista `getPix1.yaml` usa entradas como `- x-pix-exemplo: pixResponse1`. O bundle copia o `value` do exemplo registrado em `components.examples` para o item da lista. Após acrescentar ou remover itens de um exemplo de página única, atualize `quantidadeTotalDeItens`.
+Os arquivos `pixResponse1.yaml`, `pixResponse2.yaml` e `pixResponse3.yaml` em `spec/pix-recebidos/examples/` descrevem exemplos individuais. A lista `getPix1.yaml` segue o formato oficial e referencia os itens por `allOf` e `$ref` em `components.examples`. Os testes de contrato conferem essas referências e registram divergências do exemplo oficial como `TODO`. [getPix1.yaml](spec/pix-recebidos/examples/getPix1.yaml)
 
 Rode `npm run bundle` para publicar os dados completos no YAML e `npm run test:unit` para verificar os exemplos das consultas.
 
@@ -156,6 +161,8 @@ npm run lint
 ```
 
 Os dois perfis de lint emitem avisos `no-identical-paths` para os pares de rotas de gestão e de QR Code em `/cobv` e `/rec`. As chaves seguem o YAML do Bacen. A validação estrita do padrão OpenAPI rejeita os dois pares, mesmo que as URLs completas usem bases distintas. O lint adicional também verifica escopos OAuth2. A configuração em `redocly.yaml` desativa três regras relativas a propriedades obrigatórias sem definição e a exemplos nos modelos e nos corpos das mensagens.
+
+O Redocly aplica três exceções pontuais à regra `no-undefined-server-variable` porque as URLs oficiais de QR Code usam `endpointOpcional` sem declarar a variável. [Exceções do lint](.redocly.lint-ignore.yaml)
 
 Para executar essas regras, `npm run lint` executa diretamente o Redocly com as regras habilitadas em `redocly.yaml`, salva o relatório em `reports/lint.json` e retorna erro se elas identificarem erros no contrato. Para exibir os resultados no terminal, execute `npm run lint:full`.
 

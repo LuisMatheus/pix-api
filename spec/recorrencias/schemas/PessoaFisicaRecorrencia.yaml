@@ -1,5 +1,6 @@
 type: "object"
 required: ["cpf", "nome"]
+title: '' # @documentacao
 properties:
   cpf:
     $ref: "../../comum/identificacao/atributos/herdados/CpfDoUsuario.yaml"

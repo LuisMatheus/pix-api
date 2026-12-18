@@ -1,6 +1,6 @@
-title: Detalhamento do encerramento da solicitação de recorrência.
-"#/properties/encerramento":
-  title: Detalhamento do encerramento da solicitação de recorrência.
 "#/properties/encerramento/properties/rejeicao":
-  title: Informações sobre a rejeição da solicitação de recorrência
-  description: Informações sobre a rejeição da solicitação de recorrência
+  title: "Informações sobre a rejeição da solicitação de recorrência"
+  description: "Informações sobre a rejeição da solicitação de recorrência"
+"#/properties/encerramento":
+  title: "Detalhamento do encerramento da solicitação de recorrência."
+title: "Detalhamento do encerramento da solicitação de recorrência."

@@ -1,2 +1,4 @@
-allOf:
-  - $ref: "../../../../base/bancario/IspbParticipante.yaml"
+type: "string"
+title: '' # @documentacao
+description: '' # @documentacao
+pattern: "^[0-9A-Z]{8}$"

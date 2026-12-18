@@ -1,13 +1,17 @@
 type: "object"
+title: '' # @documentacao
 properties:
   encerramento:
     type: "object"
+    title: '' # @documentacao
     oneOf:
       - type: "object"
         properties:
           rejeicao:
             type: "object"
+            title: '' # @documentacao
             required: ["codigo", "descricao"]
+            description: '' # @documentacao
             properties:
               codigo:
                 $ref: "../atributos/enums/RecEncerramento.encerramento.rejeicao.codigo.yaml"
@@ -17,7 +21,9 @@ properties:
         properties:
           cancelamento:
             type: "object"
+            title: '' # @documentacao
             required: ["solicitante", "codigo", "descricao"]
+            description: '' # @documentacao
             properties:
               solicitante:
                 $ref: "../atributos/enums/RecEncerramento.encerramento.cancelamento.solicitante.yaml"

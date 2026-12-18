@@ -1,9 +1,9 @@
-title: Detalhamento do encerramento da recorrência.
-"#/properties/encerramento":
-  title: Detalhamento do encerramento da recorrência.
 "#/properties/encerramento/oneOf/0/properties/rejeicao":
-  title: Informações sobre a rejeição da recorrência
-  description: Informações sobre a rejeição da recorrência
+  title: "Informações sobre a rejeição da recorrência"
+  description: "Informações sobre a rejeição da recorrência"
 "#/properties/encerramento/oneOf/1/properties/cancelamento":
-  title: Informações sobre o cancelamento da recorrência
-  description: Informações sobre o cancelamento da recorrência
+  title: "Informações sobre o cancelamento da recorrência"
+  description: "Informações sobre o cancelamento da recorrência"
+"#/properties/encerramento":
+  title: "Detalhamento do encerramento da recorrência."
+title: "Detalhamento do encerramento da recorrência."

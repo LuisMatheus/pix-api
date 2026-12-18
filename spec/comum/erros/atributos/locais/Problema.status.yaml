@@ -1,2 +1,3 @@
 type: integer
+description: '' # @documentacao
 example: 404

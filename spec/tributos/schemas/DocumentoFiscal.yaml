@@ -1,5 +1,0 @@
-type: "object"
-required: ["chaveDeAcesso"]
-properties:
-  chaveDeAcesso:
-    $ref: "../atributos/locais/DocumentoFiscal.chaveDeAcesso.yaml"

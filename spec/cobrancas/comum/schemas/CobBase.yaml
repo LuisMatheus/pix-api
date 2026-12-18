@@ -1,4 +1,6 @@
 type: "object"
+title: '' # @documentacao
+description: '' # @documentacao
 properties:
   chave:
     $ref: "../../../base/identificacao/ChavePixCobranca.yaml"
@@ -6,6 +8,8 @@ properties:
     $ref: "../atributos/locais/CobBase.solicitacaoPagador.yaml"
   infoAdicionais:
     type: "array"
+    title: '' # @documentacao
+    description: '' # @documentacao
     maximum: 50
     items:
       type: "object"

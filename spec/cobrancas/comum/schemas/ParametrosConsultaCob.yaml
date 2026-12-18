@@ -1,4 +1,6 @@
 type: "object"
+title: '' # @documentacao
+description: '' # @documentacao
 required: ["inicio", "fim", "paginacao"]
 properties:
   inicio:
@@ -11,6 +13,7 @@ properties:
     $ref: "../atributos/herdados/FiltroCnpjDoDevedor.yaml"
   locationPresente:
     type: "boolean"
+    description: '' # @documentacao
   status:
     $ref: "../atributos/locais/StatusConsultaCobranca.yaml"
   paginacao:

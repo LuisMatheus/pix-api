@@ -1,16 +1,16 @@
 "#/parameters/0/schema":
-  title: Id da location cadastrada para servir um payload
-"#/get":
-  summary: Consultar recorrência.
-  description: Consultar recorrência.
+  title: "Id da location cadastrada para servir um payload"
 "#/get/parameters/0/schema":
-  title: TxId da cobrança associada a recorrência.
+  title: "TxId da cobrança associada a recorrência."
 "#/get/responses/200":
-  description: Dados da recorrência.
-"#/patch":
-  summary: Revisar recorrência.
-  description: Revisar recorrência.
+  description: "Dados da recorrência."
+"#/get":
+  summary: "Consultar recorrência."
+  description: "Consultar recorrência."
 "#/patch/responses/200":
-  description: Recorrência revisada.
+  description: "Recorrência revisada."
 "#/patch/responses/400":
-  description: Requisição com formato inválido.
+  description: "Requisição com formato inválido."
+"#/patch":
+  summary: "Revisar recorrência."
+  description: "Revisar recorrência."

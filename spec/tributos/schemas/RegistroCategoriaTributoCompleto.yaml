@@ -1,15 +1,25 @@
 type: "object"
+title: '' # @documentacao
+description: '' # @documentacao
 required: ["informado"]
 properties:
   segregado:
+    title: '' # @documentacao
+    description: '' # @documentacao
     allOf:
       - $ref: "ValorTributoDetalheCompleto.yaml"
   emAberto:
+    title: '' # @documentacao
+    description: '' # @documentacao
     allOf:
       - $ref: "ValorTributoDetalheCompleto.yaml"
   corrigido:
+    title: '' # @documentacao
+    description: '' # @documentacao
     allOf:
       - $ref: "ValorTributoDetalheCompleto.yaml"
   informado:
+    title: '' # @documentacao
+    description: '' # @documentacao
     allOf:
       - $ref: "ValorTributoDetalheCompleto.yaml"

@@ -8,11 +8,8 @@ value:
   revisao: 0
   loc:
     id: 789
-    location: "https://pix.example.com/qr/c2/cobv/9d36b84fc70b478fb95c12729b90ca25"
+    location: "pix.example.com/qr/c2/cobv/9d36b84fc70b478fb95c12729b90ca25"
     tipoCob: "cobv"
-    txid: "7978c0c97ea847e78e8849634473c1f1"
-    criacao: "2020-09-09T20:15:00.358Z"
-  location: "https://pix.example.com/qr/c2/cobv/9d36b84fc70b478fb95c12729b90ca25"
   status: "ATIVA"
   devedor:
     logradouro: "Alameda Souza, Numero 80, Bairro Braz"
@@ -32,15 +29,16 @@ value:
     original: "123.45"
   tributo:
     documentoFiscal:
-      chaveDeAcesso: "kkjkasjfkafjkjjjuuuuyyyyee345fsfg"
+      chaveDeAcesso: "kkjkasjfkafjkjjjuuuuyyyyee345fsfglkaslkjalkfjalk"
+      origem: "API_PIX"
     cbs:
       informado:
         valor: "4.32"
-        data: "2020-12-31T09:15:00.000Z"
+        data: "2020-09-09T20:15:00.358Z"
     ibs:
       informado:
         valor: "8.13"
-        data: "2020-12-31T09:15:00.000Z"
+        data: "2020-09-09T20:15:00.358Z"
   valorLiquidoEstimado: "111.00"
   chave: "5f84a4c5-c5cb-4599-9f13-7eb4d419dacc"
   solicitacaoPagador: "Cobrança dos serviços prestados."

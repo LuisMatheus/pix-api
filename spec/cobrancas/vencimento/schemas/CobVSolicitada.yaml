@@ -1,9 +1,13 @@
 type: "object"
+title: '' # @documentacao
+description: '' # @documentacao
 required: ["valor", "chave", "devedor", "calendario"]
 allOf:
   - type: "object"
     properties:
       calendario:
+        title: '' # @documentacao
+        description: '' # @documentacao
         allOf:
           - $ref: "CobDataDeVencimento.yaml"
   - $ref: "../../../comum/identificacao/schemas/DadosDevedor.yaml"
